@@ -60,7 +60,7 @@ Most interior design studios stop at mood boards or 3D renders, leaving homeowne
 - **Instructor:** Luca Thomson (Founder & Principal Interior Architect, Nami Home)
 - **Format:** 3-week practical online sprint (6 modules, 10–15 minute focused lessons) taught in Hungarian:
   - Modules 1–4: iPad SketchUp modeling from anywhere (clean site survey base, spatial planning, lighting coves, bespoke kitchens, clean VR export).
-  - Modules 5–6: Free Twinmotion Community Edition (0 HUF) on PC/Mac for photorealistic renders and 1:1 VR walkthroughs—eliminating ~3,500 HUF/m² external visualization fees—plus upcoming AI concept variation bonus.
+  - Modules 5–6: Free Twinmotion Community Edition (0 HUF) on PC/Mac for real-time lighting/material exploration and 1:1 VR client walkthroughs (accelerating client approvals and reducing revision loops), plus upcoming AI concept variation bonus.
 - **Live Thematic Workshop (Budapest / Online):** *"Egyedi Konyhatervezés & 1:1 VR Workshop — Asztalosműhely szemmel"* (1-day intensive covering kitchen ergonomics, monolithic stone islands, carpentry/MEP pitfalls, and live 1:1 VR; accessible even without an iPad).
 - **Free Lead Magnet:** 10-page Hungarian PDF cheatsheet (*"SketchUp iPad + Twinmotion 1:1 VR Gyorspuska"*) unlocked immediately upon GDPR-compliant VIP waitlist signup at `/assets/downloads/nami-home-sketchup-ipad-twinmotion-gyorspuska.pdf`.
 

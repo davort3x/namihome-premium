@@ -238,7 +238,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=16" />
+  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=17" />
   <script type="application/ld+json">
 {json_ld}
   </script>
@@ -301,8 +301,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
           <li>Budapest, {'Magyarország & Európa' if is_hu else 'Hungary & Europe'}</li>
           <li><a href="{PHONE_HREF}">{PHONE_DISPLAY}</a></li>
           <li><a href="{wa_href}" target="_blank" rel="noopener noreferrer">WhatsApp (Luca Thomson)</a></li>
-          <li><a href="mailto:info@namihome.design">info@namihome.design</a></li>
-          <li><a href="mailto:info@namihome.hu">info@namihome.hu</a></li>
+          <li><a href="mailto:{'info@namihome.hu' if is_hu else 'info@namihome.design'}">{'info@namihome.hu' if is_hu else 'info@namihome.design'}</a></li>
           <li><a href="https://www.instagram.com/namihome_design" target="_blank" rel="noopener noreferrer">Instagram</a></li>
           <li><a href="https://www.pinterest.com/namihomedesign" target="_blank" rel="noopener noreferrer">Pinterest</a></li>
           <li><a href="https://www.linkedin.com/in/namihome" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
@@ -325,10 +324,10 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
       <p style="margin-top:1rem; color:var(--ink-muted); font-size:0.95rem;">
         {'Foglalj online videóhívást vagy budapesti stúdió-találkozót, vagy írj közvetlenül Lucának WhatsApp-on a ' + PHONE_DISPLAY + ' számon.' if is_hu else 'Schedule a video call or Budapest studio meeting, or message Luca directly on WhatsApp at ' + PHONE_DISPLAY + '.'}
       </p>
-      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:2rem;">
-        <a href="https://calendly.com/namihome-info/30min" target="_blank" rel="noopener noreferrer" class="btn btn--dark-solid">{'Időpont foglalása (Calendly)' if is_hu else 'Open Calendly'}</a>
+      <div class="modal-actions">
+        <a href="https://calendly.com/namihome-info/30min" target="_blank" rel="noopener noreferrer" class="btn btn--dark-solid">{'Időpont foglalása (Calendly)' if is_hu else 'Book a Call (Calendly)'}</a>
         <a href="{wa_href}" target="_blank" rel="noopener noreferrer" class="btn btn--dark">WhatsApp · {PHONE_DISPLAY}</a>
-        <a href="{'/hu/kapcsolat/' if is_hu else '/contact/'}" class="btn btn--dark">{'Írásos megkeresés' if is_hu else 'Written Brief'}</a>
+        <a href="{'/hu/kapcsolat/' if is_hu else '/contact/'}" class="btn btn--dark">{'Üzenet küldése' if is_hu else 'Send us a message'}</a>
       </div>
     </div>
   </div>
@@ -347,7 +346,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
     <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="Next">›</button>
   </div>
 
-  <script src="/app.min.js?v=12" defer></script>
+  <script src="/app.min.js?v=13" defer></script>
   {extra_scripts}
 </body>
 </html>'''
@@ -889,7 +888,7 @@ def page_contact(lang):
             <div style="margin-top:2.5rem; padding-top:2rem; border-top:1px solid var(--rule-light); display:grid; gap:1.25rem;">
               <div><p class="label-caps label-caps--dark">{'Stúdió & Terület' if is_hu else 'Studio & Coverage'}</p><p style="margin-top:0.35rem;">Budapest, {'Magyarország · Európa' if is_hu else 'Hungary · Europe'}</p></div>
               <div><p class="label-caps label-caps--dark">{'Telefon & WhatsApp (Luca Thomson)' if is_hu else 'Phone & WhatsApp (Luca Thomson)'}</p><p style="margin-top:0.35rem;"><a href="{PHONE_HREF}" style="text-decoration:underline;">{PHONE_DISPLAY}</a> · <a href="{wa_href}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp →</a></p></div>
-              <div><p class="label-caps label-caps--dark">E-mail</p><p style="margin-top:0.35rem;"><a href="mailto:info@namihome.design" style="text-decoration:underline;">info@namihome.design</a> · <a href="mailto:info@namihome.hu" style="text-decoration:underline;">info@namihome.hu</a></p></div>
+              <div><p class="label-caps label-caps--dark">E-mail</p><p style="margin-top:0.35rem;"><a href="mailto:{'info@namihome.hu' if is_hu else 'info@namihome.design'}" style="text-decoration:underline;">{'info@namihome.hu' if is_hu else 'info@namihome.design'}</a></p></div>
               <div class="btn-pair">
                 <button type="button" class="btn btn--dark" data-open-booking>{'30 perces Calendly hívás' if is_hu else 'Schedule Calendly Call'}</button>
                 <a href="{wa_href}" target="_blank" rel="noopener noreferrer" class="btn btn--dark-solid">WhatsApp</a>
@@ -936,7 +935,7 @@ def page_privacy(lang):
           <h2>1. Adatkezelő adatai</h2>
           <p><strong>Nami Home Design</strong> · Képviselő: Luca Thomson<br />
           Székhely / Stúdió: Budapest, Magyarország<br />
-          E-mail: <a href="mailto:info@namihome.hu" style="text-decoration:underline;">info@namihome.hu</a> / <a href="mailto:info@namihome.design" style="text-decoration:underline;">info@namihome.design</a><br />
+          E-mail: <a href="mailto:info@namihome.hu" style="text-decoration:underline;">info@namihome.hu</a><br />
           Telefon / WhatsApp: <a href="{PHONE_HREF}" style="text-decoration:underline;">{PHONE_DISPLAY}</a></p>
         </div>
         <div>
@@ -968,7 +967,7 @@ def page_privacy(lang):
           <h2>1. Data Controller</h2>
           <p><strong>Nami Home Design</strong> · Principal: Luca Thomson<br />
           Studio Location: Budapest, Hungary (European Union)<br />
-          Email: <a href="mailto:info@namihome.design" style="text-decoration:underline;">info@namihome.design</a> / <a href="mailto:info@namihome.hu" style="text-decoration:underline;">info@namihome.hu</a><br />
+          Email: <a href="mailto:info@namihome.design" style="text-decoration:underline;">info@namihome.design</a><br />
           Phone / WhatsApp: <a href="{PHONE_HREF}" style="text-decoration:underline;">{PHONE_DISPLAY}</a></p>
         </div>
         <div>
@@ -1267,35 +1266,38 @@ def page_calculator(lang, preset='hub'):
         <div class="atelier-grid">
           <!-- LEFT: 3 HAIRLINE-STRUCTURED INSTRUMENT BANDS -->
           <div class="atelier-left">
-            <!-- Band 1: Dimensions + Metadata (Left) & Live Schematic (Right) Side-by-Side -->
+            <!-- Band 1: Compact Dimensions + Metadata (Left) & Larger Live Architectural Schematic (Right) -->
             <div class="atelier-panel atelier-split">
               <div class="atelier-split__inputs">
                 <div>
-                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
-                    <span style="font-size:0.62rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--clay);">{'01 · Méretek' if is_hu else '01 · Dimensions'}</span>
-                    <span style="font-size:0.6rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(231,224,212,0.38);">{'Valós idejű számítás' if is_hu else 'Live calculation'}</span>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+                    <span style="font-size:0.65rem; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; color:#c9ab8b;">{'01 · Méretek' if is_hu else '01 · Dimensions'}</span>
+                    <span style="font-size:0.62rem; letter-spacing:0.16em; text-transform:uppercase; color:rgba(242,236,226,0.58);">{'Valós idejű számítás' if is_hu else 'Live calculation'}</span>
                   </div>
                   <div class="arch-row-3">
-                    <div class="arch-field"><label for="dimA"><span id="lblDimA">{'Hosszúság' if is_hu else 'Length'}</span><span class="u-len" style="color:var(--clay);">m</span></label><input id="dimA" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0.5" value="5.2" /></div>
-                    <div class="arch-field"><label for="dimB"><span id="lblDimB">{'Szélesség' if is_hu else 'Width'}</span><span class="u-len" style="color:var(--clay);">m</span></label><input id="dimB" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0.5" value="4.0" /></div>
-                    <div class="arch-field"><label for="dimC"><span id="lblDimC">{'Levonás' if is_hu else 'Deductions'}</span><span id="unitDimC" class="u-area" style="color:var(--clay);">m²</span></label><input id="dimC" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0" value="1.8" /></div>
+                    <div class="arch-field"><label for="dimA"><span id="lblDimA">{'Hosszúság' if is_hu else 'Length'}</span><span class="u-len" style="color:#c9ab8b;">m</span></label><input id="dimA" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0.5" value="5.2" /></div>
+                    <div class="arch-field"><label for="dimB"><span id="lblDimB">{'Szélesség' if is_hu else 'Width'}</span><span class="u-len" style="color:#c9ab8b;">m</span></label><input id="dimB" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0.5" value="4.0" /></div>
+                    <div class="arch-field"><label for="dimC"><span id="lblDimC">{'Levonás' if is_hu else 'Deductions'}</span><span id="unitDimC" class="u-area" style="color:#c9ab8b;">m²</span></label><input id="dimC" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0" value="1.8" /></div>
                   </div>
                 </div>
 
-                <div class="arch-row-3" style="padding-top:0.7rem; border-top:1px solid rgba(231,224,212,0.08);">
-                  <div class="arch-field"><label for="roomLabel">{'Helyiség' if is_hu else 'Space / Zone'}</label><input id="roomLabel" class="arch-input" value="{'Szülői fürdőszoba' if is_hu else 'Master Bathroom'}" /></div>
-                  <div class="arch-field"><label for="brandLabel">{'Márka' if is_hu else 'Brand'}</label><input id="brandLabel" class="arch-input" placeholder="Marazzi / Haro" /></div>
-                  <div class="arch-field"><label for="skuLabel">{'Felület / SKU' if is_hu else 'Finish / SKU'}</label><input id="skuLabel" class="arch-input" value="Honed Roman Travertine" /></div>
+                <div class="arch-row-2" style="padding-top:0.8rem; border-top:1px solid rgba(231,224,212,0.12);">
+                  <div class="arch-field"><label for="roomLabel">{'Helyiség' if is_hu else 'Room / Zone'}</label><input id="roomLabel" class="arch-input" value="{'Szülői fürdőszoba' if is_hu else 'Master Bathroom'}" /></div>
+                  <div class="arch-field"><label for="skuLabel">{'Felület / Anyag' if is_hu else 'Surface / Material'}</label><input id="skuLabel" class="arch-input" value="Honed Roman Travertine" /></div>
+                </div>
+                <div class="arch-field" style="padding-top:0.2rem;">
+                  <label for="brandLabel"><span>{'Márka / Forgalmazó' if is_hu else 'Brand / Showroom'}</span><span style="color:rgba(242,236,226,0.45);">{'Opcionális' if is_hu else 'Optional'}</span></label>
+                  <input id="brandLabel" class="arch-input" placeholder="{'Pl. Marazzi, Florim, Haro...' if is_hu else 'e.g. Marazzi, Florim, Haro...'}" />
                 </div>
               </div>
 
               <div class="blueprint-card">
                 <div class="blueprint-card__top">
-                  <span style="color:var(--light-55);">{'Élő tervrajz' if is_hu else 'Live Schematic'}</span>
-                  <span id="bpMeta" class="tabular" style="color:var(--clay);"></span>
+                  <span style="color:rgba(242,236,226,0.74); font-weight:500;">{'Élő tervrajz' if is_hu else 'Live Schematic'}</span>
+                  <span id="bpMeta" class="tabular" style="color:#c9ab8b;"></span>
                 </div>
-                <div style="flex:1; display:flex; align-items:center; justify-content:center;">
-                  <svg id="blueprintSvg" viewBox="0 0 360 156" style="width:100%; max-height:152px; height:auto;" aria-label="Architectural laying schematic"></svg>
+                <div style="flex:1; display:flex; align-items:center; justify-content:center; padding-block:0.25rem;">
+                  <svg id="blueprintSvg" viewBox="0 0 400 198" style="width:100%; max-height:198px; height:auto;" aria-label="Architectural laying schematic"></svg>
                 </div>
               </div>
             </div>
@@ -1304,28 +1306,43 @@ def page_calculator(lang, preset='hub'):
             <div class="atelier-panel atelier-panel--pad">
               <div class="pat-header">
                 <div style="display:flex; align-items:baseline; gap:0.85rem; flex-wrap:wrap;">
-                  <span style="font-size:0.62rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--clay);">{'02 · Fektetési geometria' if is_hu else '02 · Laying Geometry'}</span>
-                  <span id="wasteReadout" class="tabular" style="font-size:0.72rem; color:rgba(231,224,212,0.55);"></span>
+                  <span style="font-size:0.65rem; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; color:#c9ab8b;">{'02 · Fektetési geometria' if is_hu else '02 · Laying Geometry'}</span>
+                  <span id="wasteReadout" class="tabular" style="font-size:0.74rem; color:rgba(242,236,226,0.74);"></span>
                 </div>
-                <div style="display:flex; align-items:center; gap:0.65rem; min-width:190px; flex:0 1 220px;">
-                  <span style="font-size:0.58rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(231,224,212,0.4); white-space:nowrap;">{'Ráhagyás' if is_hu else 'Waste'}</span>
+                <div style="display:flex; align-items:center; gap:0.65rem; min-width:190px; flex:0 1 230px;">
+                  <span style="font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(242,236,226,0.68); white-space:nowrap;">{'Ráhagyás' if is_hu else 'Waste'}</span>
                   <input id="wasteRange" class="arch-range" type="range" min="5" max="25" value="15" />
-                  <span id="wastePctTag" class="tabular" style="font-size:0.72rem; color:#e7e0d4; width:2.2rem; text-align:right;">15%</span>
+                  <span id="wastePctTag" class="tabular" style="font-size:0.76rem; color:#f4efe6; font-weight:500; width:2.3rem; text-align:right;">15%</span>
                 </div>
               </div>
               <div id="patternGrid" class="pat-grid"></div>
             </div>
 
-            <!-- Band 3: Format Presets + Inline Technical Parameters -->
-            <div class="atelier-panel atelier-panel--pad" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:0.95rem;">
+            <!-- Band 3: Format Presets + Custom Tile Size + Clean Inline Technical Parameters -->
+            <div class="atelier-panel atelier-panel--pad" style="display:flex; flex-direction:column; gap:1.1rem;">
               <div>
-                <span style="display:block; font-size:0.62rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--clay); margin-bottom:0.65rem;">{'03 · Formátum & csomag paraméterek' if is_hu else '03 · Format & Pack Parameters'}</span>
+                <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.75rem; margin-bottom:0.7rem;">
+                  <span style="font-size:0.65rem; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; color:#c9ab8b;">{'03 · Formátum & csomag paraméterek' if is_hu else '03 · Format & Pack Parameters'}</span>
+                  <span id="customSizeHint" style="font-size:0.62rem; letter-spacing:0.14em; text-transform:uppercase; color:rgba(242,236,226,0.52);">{'Válassz vagy adj meg egyedit' if is_hu else 'Pick preset or custom cm'}</span>
+                </div>
                 <div id="formatChips" class="chip-row"></div>
+                <div id="customTileRow" class="custom-size-bar" hidden>
+                  <div class="arch-row-2">
+                    <div class="arch-field">
+                      <label for="customTileW"><span>{'Lap szélessége' if is_hu else 'Tile Width'}</span><span style="color:#c9ab8b;">cm</span></label>
+                      <input id="customTileW" class="arch-input arch-input--num tabular" type="number" step="0.5" min="2" max="320" value="45" />
+                    </div>
+                    <div class="arch-field">
+                      <label for="customTileL"><span>{'Lap hossza' if is_hu else 'Tile Length'}</span><span style="color:#c9ab8b;">cm</span></label>
+                      <input id="customTileL" class="arch-input arch-input--num tabular" type="number" step="0.5" min="2" max="320" value="90" />
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="arch-row-3" style="padding-top:0.75rem; border-top:1px solid rgba(231,224,212,0.08);">
-                <div class="arch-field"><label for="packYield">{'Doboz / Csomag' if is_hu else 'Box / Pack'} (<span class="u-area">m²</span>)</label><input id="packYield" class="arch-input tabular" type="number" step="0.01" value="1.44" /></div>
-                <div class="arch-field"><label for="extraParam" id="lblExtraParam">{'Fuga (mm)' if is_hu else 'Grout Joint (mm)'}</label><input id="extraParam" class="arch-input tabular" type="number" step="0.5" value="2.0" /></div>
-                <div class="arch-field"><label for="unitPrice">{'Egységár' if is_hu else 'Unit Price'} (<span id="priceCurTag">{'Ft' if is_hu else '€'}</span>)</label><input id="unitPrice" class="arch-input tabular" type="number" step="1" value="{'38000' if is_hu else '95'}" /></div>
+              <div class="arch-row-3" style="padding-top:0.85rem; border-top:1px solid rgba(231,224,212,0.12);">
+                <div class="arch-field"><label for="packYield"><span>{'Doboz / Csomag' if is_hu else 'Box / Pack'}</span><span class="u-area" style="color:#c9ab8b;">m²</span></label><input id="packYield" class="arch-input tabular" type="number" step="0.01" value="1.44" /></div>
+                <div class="arch-field"><label for="extraParam"><span id="lblExtraParam">{'Fugaszélesség' if is_hu else 'Grout Joint'}</span><span id="unitExtraParam" style="color:#c9ab8b;">mm</span></label><input id="extraParam" class="arch-input tabular" type="number" step="0.5" value="2.0" /></div>
+                <div class="arch-field"><label for="unitPrice"><span>{'Egységár' if is_hu else 'Unit Price'}</span><span id="priceCurTag" style="color:#c9ab8b;">{'Ft' if is_hu else '€'}</span></label><input id="unitPrice" class="arch-input tabular" type="number" step="1" value="{'38000' if is_hu else '95'}" /></div>
               </div>
             </div>
           </div>
@@ -1394,12 +1411,12 @@ def page_calculator(lang, preset='hub'):
               {('''<div id="postExportTrigger" class="post-export-toast no-print" hidden>
                 <button type="button" id="postExportClose" class="post-export-toast__close" aria-label="Bezárás">×</button>
                 <strong style="display:block; color:#b5987a; font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:0.28rem;">Tervezőknek · Ingyenes 10 oldalas Gyorspuska</strong>
-                Tervezz bárhonnan iPad-en SketchUp-pal &amp; készíts 1:1 VR bejárást ingyenes Twinmotion-nel — 3 500 Ft/m² külső költség nélkül.
+                Tervezz bárhonnan iPad-en SketchUp-pal &amp; mutasd be terveidet élő 1:1 VR-ban ingyenes Twinmotion-nel — gyorsabb ügyfél-jóváhagyásért.
                 <a href="/hu/kurzus/?utm_source=calculator&amp;utm_medium=post_export" data-track="course_cta_click" data-track-label="post_export" style="display:inline-block; margin-top:0.35rem; color:#e7e0d4; text-decoration:underline; text-underline-offset:3px; font-weight:500;">Gyorspuska letöltése &amp; Luca kurzusa →</a>
               </div>''') if is_hu else ''}
 
-              <p style="margin-top:0.8rem; font-size:0.68rem; line-height:1.5; color:rgba(231,224,212,0.44);">
-                <strong style="color:rgba(231,224,212,0.78); font-weight:500;">{'Stúdió tipp:' if is_hu else 'Studio Tip:'}</strong>
+              <p style="margin-top:0.8rem; font-size:0.68rem; line-height:1.5; color:rgba(242,236,226,0.58);">
+                <strong style="color:#f2ece2; font-weight:500;">{'Stúdió tipp:' if is_hu else 'Studio Tip:'}</strong>
                 {'Pontos vágáskiosztással átlagosan 10–15% kő- és burkolatveszteség spórolható meg.' if is_hu else 'Millimeter cut-plans & slab matching typically save 10–15% stone waste.'}
               </p>
             </div>
@@ -1408,7 +1425,7 @@ def page_calculator(lang, preset='hub'):
 
         <!-- SEO Dedicated Calculator Switcher Strip -->
         <nav class="seo-calc-nav no-print" aria-label="{'Szakosított kalkulátorok' if is_hu else 'Dedicated Calculators'}">
-          <span style="color:rgba(231,224,212,0.35);">{'Közvetlen eszközök:' if is_hu else 'Direct Tools:'}</span>
+          <span style="color:rgba(242,236,226,0.48);">{'Közvetlen eszközök:' if is_hu else 'Direct Tools:'}</span>
           {seo_nav_html}
         </nav>
 
@@ -1435,7 +1452,7 @@ def page_calculator(lang, preset='hub'):
           <div style="max-width:48rem;">
             <p class="label-caps" style="color:#b5987a; margin-bottom:0.45rem;">Tervezőknek &amp; Hallgatóknak · Nami Academy</p>
             <p style="font-size:1.02rem; font-weight:300; color:#e7e0d4; line-height:1.6;">
-              Lakberendező vagy, vagy most tanulod a szakmát? Tervezz bárhonnan iPad-en SketchUp-pal, és készíts 1:1 VR bejárást ingyenes Twinmotion-nel — <strong style="color:#b5987a; font-weight:500;">3 500 Ft/m² külső költség nélkül</strong>.
+              Lakberendező vagy, vagy most tanulod a szakmát? Tervezz bárhonnan iPad-en SketchUp-pal, és nyerd el az ügyfelek bizalmát <strong style="color:#b5987a; font-weight:500;">élő 1:1 Twinmotion VR bejárással</strong> — felesleges módosítási körök és íróasztalhoz kötöttség nélkül.
             </p>
           </div>
           <a href="/hu/kurzus/?utm_source=calculator&amp;utm_medium=editorial_banner" data-track="course_cta_click" data-track-label="editorial_banner" class="btn btn--sand btn--sm" style="white-space:normal; text-align:center;">Töltsd le az ingyenes 10 oldalas Gyorspuskát &amp; nézd meg Luca kurzusát →</a>
@@ -1530,7 +1547,7 @@ def page_calculator(lang, preset='hub'):
         'floor': '/assets/renders/oak-and-stone-modern-living-room-17.jpg',
         'wp': '/assets/renders/halo3.jpg',
     }
-    return render_shell(route_key, lang, title, desc, body, extra_graph=extra_graph, solid_header=True, extra_scripts='<script src="/calculator.min.js?v=12" defer></script>', og_image=og_map.get(preset))
+    return render_shell(route_key, lang, title, desc, body, extra_graph=extra_graph, solid_header=True, extra_scripts='<script src="/calculator.min.js?v=13" defer></script>', og_image=og_map.get(preset))
 
 
 def page_kurzus_hu():
@@ -1545,8 +1562,8 @@ def page_kurzus_hu():
          "Hibamentes csoportosítás, textúra-igazítás és könnyű fájlstruktúra előkészítése, hogy a modell egyetlen kattintással hibátlanul megnyíljon Twinmotion-ben."),
         ("05", "PC / Mac · Ingyenes Twinmotion alapok: természetes fény & anyagok",
          "Hogyan hozz ki fotorealisztikus travertint, füstölt tölgyet, mészfestéket és rétegzett esti hangulatfényeket a teljesen ingyenes Twinmotion felületén."),
-        ("06", "PC / Mac · 1:1 VR bejárás, ügyfél-prezentáció & látvány export",
-         "Valós léptékű 1:1 VR séta beállítása, gyors kameraállások és lenyűgöző látványtervek exportálása — 3 500 Ft/m² külső látványtervezői költség nélkül.")
+        ("06", "PC / Mac · 1:1 VR bejárás, élő ügyfél-prezentáció & látvány export",
+         "Valós léptékű 1:1 VR séta beállítása, gyors kameraállások és élő anyag-/fénypróba az ügyféllel — hogy a döntések magabiztosan, felesleges módosítási körök nélkül szülessenek meg.")
     ]
     course_faqs = [
         ("Kell iPad a kurzushoz, vagy PC/Mac-en is elvégezhető?",
@@ -1577,18 +1594,18 @@ def page_kurzus_hu():
           <h1 class="display-lg" style="font-size:clamp(2.25rem, 4.1vw, 3.85rem); line-height:1.08;">
             Tervezz bárhonnan <strong style="font-weight:500;">iPad-en SketchUp-pal</strong> — és keltsd életre 1:1 VR-ban az ingyenes Twinmotion-nel.
           </h1>
-          <p style="margin-top:1.45rem; font-size:1.04rem; color:rgba(231,224,212,0.75); max-width:40rem; line-height:1.75;">
-            Külső látványtervezőre átlagosan <strong style="color:#e7e0d4; font-weight:500;">3 500 Ft/m²</strong> megy el minden projekten — egyetlen 120 m²-es háznál ez <strong style="color:#b5987a; font-weight:500;">420 000 Ft</strong>. Tanuld meg Luca Thomson gyakorlati munkafolyamatát: iPad modellezés bárhonnan + 0 Ft-os Twinmotion 1:1 VR prezentáció.
+          <p style="margin-top:1.45rem; font-size:1.04rem; color:rgba(242,236,226,0.78); max-width:40rem; line-height:1.75;">
+            Ismerős, amikor az ügyfél nem látja át a 2D alaprajzot, ezért hetekig húzódnak a módosítási körök — miközben te az íróasztalhoz vagy kötve? Tanuld meg Luca Thomson mobilis, stúdióban bevált rendszerét: <strong style="color:#f4efe6; font-weight:500;">helyszíni iPad modellezés + élő 1:1 VR bemutatás</strong>, hogy az ügyfél már az első találkozón magabiztosan mondjon igent.
           </p>
           <div style="margin-top:2rem; display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center;">
             <a href="#vip-waitlist" class="btn btn--sand" data-track="course_cta_click" data-track-label="kurzus_hero_cta">Kérem az ingyenes 10 oldalas Gyorspuskát + próbaórát →</a>
-            <a href="#roi-szamolo" class="btn btn--outline-white">Mennyit spórolsz? ↓</a>
+            <a href="#ido-szimulator" class="btn btn--outline-white">Mennyi időt nyerhetsz? ↓</a>
           </div>
 
           <div class="course-stat-row">
             <div><span class="tabular" style="font-size:1.45rem; font-weight:200; color:#e7e0d4;">3 hét · 6 modul</span><p style="font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-55); margin-top:0.25rem;">10–15 perces leckék</p></div>
             <div><span class="tabular" style="font-size:1.45rem; font-weight:200; color:#b5987a;">0 Ft</span><p style="font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-55); margin-top:0.25rem;">Twinmotion + 1:1 VR</p></div>
-            <div><span class="tabular" style="font-size:1.45rem; font-weight:200; color:#e7e0d4;">3 500 Ft/m²</span><p style="font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-55); margin-top:0.25rem;">Megspórolt külső díj</p></div>
+            <div><span class="tabular" style="font-size:1.45rem; font-weight:200; color:#e7e0d4;">1–2 kör</span><p style="font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-55); margin-top:0.25rem;">Gyorsabb jóváhagyás</p></div>
             <div><span class="tabular" style="font-size:1.45rem; font-weight:200; color:#e7e0d4;">10 oldal</span><p style="font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-55); margin-top:0.25rem;">Ingyenes PDF Gyorspuska</p></div>
           </div>
         </div>
@@ -1605,53 +1622,55 @@ def page_kurzus_hu():
       </div>
     </section>
 
-    <!-- 2. INTERAKTÍV ROI-KALKULÁTOR (1 slider, 40–300 m²) -->
-    <section class="band-charcoal" id="roi-szamolo" style="padding-block:4.5rem;">
+    <!-- 2. INTERAKTÍV MUNKAFOLYAMAT & IDŐNYERESÉG SZIMULÁTOR (1 slider, 2–15 projekt/év) -->
+    <section class="band-charcoal" id="ido-szimulator" style="padding-block:4.5rem;">
       <div class="wrap">
         <div class="roi-panel">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem 2rem;">
-            <div style="max-width:38rem;">
-              <p class="label-caps" style="color:#b5987a; margin-bottom:0.55rem;">Interaktív ROI-kalkulátor · Külső látványtervezés helyett</p>
-              <h2 class="display-sm" style="color:#e7e0d4;">Mennyi marad a zsebedben, ha magad készíted a 3D + 1:1 VR látványt?</h2>
+            <div style="max-width:40rem;">
+              <p class="label-caps" style="color:#b5987a; margin-bottom:0.55rem;">Munkafolyamat &amp; Időnyereség · 2D bizonytalanság helyett 1:1 VR tisztánlátás</p>
+              <h2 class="display-sm" style="color:#e7e0d4;">Mennyi időt és felesleges módosítási kört nyersz vissza egy év alatt?</h2>
             </div>
             <div style="text-align:right;">
-              <span style="display:block; font-size:0.64rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--light-55);">Átlagos projektméret</span>
-              <strong id="roiAreaVal" class="tabular" style="font-size:2.1rem; font-weight:200; color:#b5987a; line-height:1.1;">120 m²</strong>
+              <span style="display:block; font-size:0.64rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--light-55);">Éves projektjeid száma</span>
+              <strong id="wfProjVal" class="tabular" style="font-size:2.1rem; font-weight:200; color:#b5987a; line-height:1.1;">6 projekt</strong>
             </div>
           </div>
 
           <div style="margin-top:1.5rem;">
-            <label for="roiAreaRange" class="skip-link">Projekt alapterülete négyzetméterben</label>
-            <input id="roiAreaRange" class="arch-range" type="range" min="40" max="300" step="10" value="120" style="width:100%;" />
-            <div style="display:flex; justify-content:space-between; margin-top:0.5rem; font-size:0.7rem; letter-spacing:0.14em; color:rgba(231,224,212,0.45);" class="tabular">
-              <span>40 m² (garzon)</span>
-              <span>120 m² (családi lakás)</span>
-              <span>200 m² (ház)</span>
-              <span>300 m² (villa)</span>
+            <label for="wfProjRange" class="skip-link">Éves lakberendezési projektek száma</label>
+            <input id="wfProjRange" class="arch-range" type="range" min="2" max="15" step="1" value="6" style="width:100%;" />
+            <div style="display:flex; justify-content:space-between; margin-top:0.5rem; font-size:0.7rem; letter-spacing:0.14em; color:rgba(242,236,226,0.58);" class="tabular">
+              <span>2 projekt (hallgató / induló)</span>
+              <span>6 projekt (szabadúszó)</span>
+              <span>10 projekt (aktív tervező)</span>
+              <span>15 projekt (stúdió)</span>
             </div>
           </div>
 
           <div class="roi-metrics">
             <div class="roi-metric">
-              <p style="font-size:0.64rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--light-55);">1 projekt megtakarítása (3 500 Ft/m²)</p>
-              <p id="roiOneVal" class="roi-metric__val tabular">420 000 Ft</p>
+              <p style="font-size:0.64rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--light-55);">Visszanyert munkaóra / év</p>
+              <p id="wfHoursVal" class="roi-metric__val tabular">108 óra</p>
+              <p style="font-size:0.74rem; color:rgba(242,236,226,0.58); margin-top:0.25rem;">Helyszíni iPad felmérés → dupla rajzolás nélkül</p>
             </div>
             <div class="roi-metric">
-              <p style="font-size:0.64rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--light-55);">Éves megtakarítás (5 projekt / év)</p>
-              <p id="roiYearVal" class="roi-metric__val tabular" style="color:#b5987a;">2 100 000 Ft</p>
+              <p style="font-size:0.64rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--light-55);">Felszabaduló munkanap / év</p>
+              <p id="wfDaysVal" class="roi-metric__val tabular" style="color:#b5987a;">~14 munkanap</p>
+              <p style="font-size:0.74rem; color:rgba(242,236,226,0.58); margin-top:0.25rem;">Kevesebb elhúzódó módosítás, több kreatív fókusz</p>
             </div>
             <div class="roi-metric">
-              <p style="font-size:0.64rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--light-55);">Twinmotion szoftver költség</p>
-              <p class="roi-metric__val tabular">0 Ft</p>
-              <p style="font-size:0.74rem; color:rgba(231,224,212,0.5); margin-top:0.25rem;">Community Edition · 1:1 VR-ral együtt</p>
+              <p style="font-size:0.64rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--light-55);">Ügyfél-jóváhagyás 1:1 VR-ban</p>
+              <p class="roi-metric__val tabular">1–2 kör</p>
+              <p style="font-size:0.74rem; color:rgba(242,236,226,0.58); margin-top:0.25rem;">4–5 bizonytalan 2D kör helyett · 0 Ft Twinmotion</p>
             </div>
           </div>
 
-          <div style="margin-top:1.65rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; padding-top:1.25rem; border-top:1px solid rgba(231,224,212,0.08);">
-            <p style="font-size:0.84rem; color:rgba(231,224,212,0.62);">
-              Már az első saját 3D + VR projekted többszörösen visszahozza a teljes képzés árát — plusz ajándék <strong style="color:#e7e0d4; font-weight:500;">Nami Studio PRO</strong> anyagkalkulátorral.
+          <div style="margin-top:1.65rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; padding-top:1.25rem; border-top:1px solid rgba(231,224,212,0.1);">
+            <p style="font-size:0.84rem; color:rgba(242,236,226,0.74);">
+              Tiszta 3D alapmodell, amelyet élőben megmutathatsz az ügyfélnek — és hibátlanul átadhatsz asztalosnak, kivitelezőnek vagy külső látványtervező partnernek is. Ajándék <strong style="color:#f4efe6; font-weight:500;">Nami Studio PRO</strong> anyagkalkulátorral.
             </p>
-            <a href="#vip-waitlist" class="btn btn--sand btn--sm" data-track="course_cta_click" data-track-label="roi_cta">Kérem az ingyenes Gyorspuskát →</a>
+            <a href="#vip-waitlist" class="btn btn--sand btn--sm" data-track="course_cta_click" data-track-label="workflow_cta">Kérem az ingyenes Gyorspuskát →</a>
           </div>
         </div>
       </div>
@@ -1662,28 +1681,28 @@ def page_kurzus_hu():
       <div class="wrap">
         <div style="max-width:42rem; margin-bottom:3rem;">
           <p class="label-caps label-caps--dark" style="margin-bottom:0.85rem;">Kinek szól a 3 hetes sprint?</p>
-          <h2 class="display-md">Három szint, egy közös cél: gyors, prémium látvány &amp; magabiztos ügyfél-igen.</h2>
+          <h2 class="display-md">Három szint, egy közös cél: helyfüggetlen tervezés &amp; magabiztos ügyfél-igen.</h2>
         </div>
         <div class="audience-3">
           <div class="audience-card">
             <p class="label-caps label-caps--dark" style="margin-bottom:0.65rem;">01 · Hallgatók</p>
             <h3 class="display-sm">Lakberendező &amp; belsőépítész tanulók</h3>
             <p style="margin-top:0.85rem; color:var(--ink-muted); font-size:0.94rem; line-height:1.7;">
-              Akik nem elavult, nehézkes programokkal akarnak hónapokat tölteni, hanem már az első vizsgamunkájukat 1:1 VR sétával és tiszta portfólió-látványokkal szeretnék prezentálni.
+              Akik nem nehézkes, elavult szoftverekkel akarnak hónapokat tölteni, hanem már az első vizsgamunkájukat 1:1 VR sétával és tiszta portfólió-prezentációval szeretnék bemutatni.
             </p>
           </div>
           <div class="audience-card">
             <p class="label-caps label-caps--dark" style="margin-bottom:0.65rem;">02 · Kezdő szabadúszók</p>
             <h3 class="display-sm">Önállóan induló tervezők</h3>
             <p style="margin-top:0.85rem; color:var(--ink-muted); font-size:0.94rem; line-height:1.7;">
-              Akik elegük van abból, hogy projektjük profitját elviszi a 3 500 Ft/m²-es külső látványtervezés, és saját kezükben akarják tartani a módosításokat és a határidőket.
+              Akik ki akarnak tűnni a lapos 2D alaprajzok és moodboardok tömegéből — hogy az ügyfelek már az első találkozón átlássák a teret, kevesebb legyen a bizonytalankodás, és gyorsabban születhessen döntés.
             </p>
           </div>
           <div class="audience-card">
             <p class="label-caps label-caps--dark" style="margin-bottom:0.65rem;">03 · Gyakorló tervezők</p>
             <h3 class="display-sm">Aktív stúdiók &amp; tervezők</h3>
             <p style="margin-top:0.85rem; color:var(--ink-muted); font-size:0.94rem; line-height:1.7;">
-              Akik helyszíni felmérés közben, kávézóban vagy utazás alatt iPad-en modelleznének, majd az ingyenes Twinmotion-nel szintet lépnének a prémium 1:1 VR ügyfélélményre.
+              Akik helyszíni felmérés közben, bemutatóteremben vagy utazás alatt iPad-en modelleznének, és élő, valós idejű fény- és anyagpróbával lépnének a prémium 1:1 VR ügyfélélményre.
             </p>
           </div>
         </div>
@@ -1860,7 +1879,7 @@ def page_kurzus_hu():
         {
             "@type": "Course",
             "name": "iPad SketchUp + Ingyenes Twinmotion 1:1 VR Kurzus — Luca Thomson | Nami Home",
-            "description": "3 hetes gyakorlati magyar nyelvű online sprint belsőépítészeknek és lakberendezőknek: iPad SketchUp modellezés bárhonnan + ingyenes Twinmotion fotorealisztikus látvány és 1:1 VR bejárás 3 500 Ft/m² külső költség nélkül. Élő Egyedi Konyhatervezés Workshoppal és ingyenes 10 oldalas Gyorspuskával.",
+            "description": "3 hetes gyakorlati magyar nyelvű online sprint belsőépítészeknek és lakberendezőknek: helyfüggetlen iPad SketchUp modellezés + ingyenes Twinmotion élő 1:1 VR bejárás a gyorsabb ügyfél-jóváhagyásért. Élő Egyedi Konyhatervezés Workshoppal és ingyenes 10 oldalas Gyorspuskával.",
             "inLanguage": "hu",
             "timeRequired": "P3W",
             "provider": {"@id": f"{DOMAIN}/#organization"},
@@ -1877,7 +1896,7 @@ def page_kurzus_hu():
         }
     ]
     title = "iPad SketchUp + Twinmotion 1:1 VR Kurzus | Nami Home"
-    desc = "Tervezz bárhonnan iPad-en SketchUp-pal és készíts 1:1 VR-t ingyenes Twinmotion-nel 3 500 Ft/m² külső költség nélkül. Ingyenes 10 oldalas PDF!"
+    desc = "Tervezz bárhonnan iPad-en SketchUp-pal és prezentálj élő 1:1 VR-ban ingyenes Twinmotion-nel. 3 hetes sprint + ingyenes 10 oldalas PDF Gyorspuska!"
     return render_shell('kurzus', 'hu', title, desc, body, extra_graph=extra_graph, solid_header=True, hu_only_path='/hu/kurzus/', og_image='/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg')
 
 

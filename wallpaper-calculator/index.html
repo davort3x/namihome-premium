@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/namihome-premium/styles.min.css?v=16" />
+  <link rel="stylesheet" href="/namihome-premium/styles.min.css?v=17" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -275,35 +275,38 @@
         <div class="atelier-grid">
           <!-- LEFT: 3 HAIRLINE-STRUCTURED INSTRUMENT BANDS -->
           <div class="atelier-left">
-            <!-- Band 1: Dimensions + Metadata (Left) & Live Schematic (Right) Side-by-Side -->
+            <!-- Band 1: Compact Dimensions + Metadata (Left) & Larger Live Architectural Schematic (Right) -->
             <div class="atelier-panel atelier-split">
               <div class="atelier-split__inputs">
                 <div>
-                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
-                    <span style="font-size:0.62rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--clay);">01 · Dimensions</span>
-                    <span style="font-size:0.6rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(231,224,212,0.38);">Live calculation</span>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+                    <span style="font-size:0.65rem; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; color:#c9ab8b;">01 · Dimensions</span>
+                    <span style="font-size:0.62rem; letter-spacing:0.16em; text-transform:uppercase; color:rgba(242,236,226,0.58);">Live calculation</span>
                   </div>
                   <div class="arch-row-3">
-                    <div class="arch-field"><label for="dimA"><span id="lblDimA">Length</span><span class="u-len" style="color:var(--clay);">m</span></label><input id="dimA" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0.5" value="5.2" /></div>
-                    <div class="arch-field"><label for="dimB"><span id="lblDimB">Width</span><span class="u-len" style="color:var(--clay);">m</span></label><input id="dimB" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0.5" value="4.0" /></div>
-                    <div class="arch-field"><label for="dimC"><span id="lblDimC">Deductions</span><span id="unitDimC" class="u-area" style="color:var(--clay);">m²</span></label><input id="dimC" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0" value="1.8" /></div>
+                    <div class="arch-field"><label for="dimA"><span id="lblDimA">Length</span><span class="u-len" style="color:#c9ab8b;">m</span></label><input id="dimA" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0.5" value="5.2" /></div>
+                    <div class="arch-field"><label for="dimB"><span id="lblDimB">Width</span><span class="u-len" style="color:#c9ab8b;">m</span></label><input id="dimB" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0.5" value="4.0" /></div>
+                    <div class="arch-field"><label for="dimC"><span id="lblDimC">Deductions</span><span id="unitDimC" class="u-area" style="color:#c9ab8b;">m²</span></label><input id="dimC" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0" value="1.8" /></div>
                   </div>
                 </div>
 
-                <div class="arch-row-3" style="padding-top:0.7rem; border-top:1px solid rgba(231,224,212,0.08);">
-                  <div class="arch-field"><label for="roomLabel">Space / Zone</label><input id="roomLabel" class="arch-input" value="Master Bathroom" /></div>
-                  <div class="arch-field"><label for="brandLabel">Brand</label><input id="brandLabel" class="arch-input" placeholder="Marazzi / Haro" /></div>
-                  <div class="arch-field"><label for="skuLabel">Finish / SKU</label><input id="skuLabel" class="arch-input" value="Honed Roman Travertine" /></div>
+                <div class="arch-row-2" style="padding-top:0.8rem; border-top:1px solid rgba(231,224,212,0.12);">
+                  <div class="arch-field"><label for="roomLabel">Room / Zone</label><input id="roomLabel" class="arch-input" value="Master Bathroom" /></div>
+                  <div class="arch-field"><label for="skuLabel">Surface / Material</label><input id="skuLabel" class="arch-input" value="Honed Roman Travertine" /></div>
+                </div>
+                <div class="arch-field" style="padding-top:0.2rem;">
+                  <label for="brandLabel"><span>Brand / Showroom</span><span style="color:rgba(242,236,226,0.45);">Optional</span></label>
+                  <input id="brandLabel" class="arch-input" placeholder="e.g. Marazzi, Florim, Haro..." />
                 </div>
               </div>
 
               <div class="blueprint-card">
                 <div class="blueprint-card__top">
-                  <span style="color:var(--light-55);">Live Schematic</span>
-                  <span id="bpMeta" class="tabular" style="color:var(--clay);"></span>
+                  <span style="color:rgba(242,236,226,0.74); font-weight:500;">Live Schematic</span>
+                  <span id="bpMeta" class="tabular" style="color:#c9ab8b;"></span>
                 </div>
-                <div style="flex:1; display:flex; align-items:center; justify-content:center;">
-                  <svg id="blueprintSvg" viewBox="0 0 360 156" style="width:100%; max-height:152px; height:auto;" aria-label="Architectural laying schematic"></svg>
+                <div style="flex:1; display:flex; align-items:center; justify-content:center; padding-block:0.25rem;">
+                  <svg id="blueprintSvg" viewBox="0 0 400 198" style="width:100%; max-height:198px; height:auto;" aria-label="Architectural laying schematic"></svg>
                 </div>
               </div>
             </div>
@@ -312,28 +315,43 @@
             <div class="atelier-panel atelier-panel--pad">
               <div class="pat-header">
                 <div style="display:flex; align-items:baseline; gap:0.85rem; flex-wrap:wrap;">
-                  <span style="font-size:0.62rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--clay);">02 · Laying Geometry</span>
-                  <span id="wasteReadout" class="tabular" style="font-size:0.72rem; color:rgba(231,224,212,0.55);"></span>
+                  <span style="font-size:0.65rem; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; color:#c9ab8b;">02 · Laying Geometry</span>
+                  <span id="wasteReadout" class="tabular" style="font-size:0.74rem; color:rgba(242,236,226,0.74);"></span>
                 </div>
-                <div style="display:flex; align-items:center; gap:0.65rem; min-width:190px; flex:0 1 220px;">
-                  <span style="font-size:0.58rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(231,224,212,0.4); white-space:nowrap;">Waste</span>
+                <div style="display:flex; align-items:center; gap:0.65rem; min-width:190px; flex:0 1 230px;">
+                  <span style="font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(242,236,226,0.68); white-space:nowrap;">Waste</span>
                   <input id="wasteRange" class="arch-range" type="range" min="5" max="25" value="15" />
-                  <span id="wastePctTag" class="tabular" style="font-size:0.72rem; color:#e7e0d4; width:2.2rem; text-align:right;">15%</span>
+                  <span id="wastePctTag" class="tabular" style="font-size:0.76rem; color:#f4efe6; font-weight:500; width:2.3rem; text-align:right;">15%</span>
                 </div>
               </div>
               <div id="patternGrid" class="pat-grid"></div>
             </div>
 
-            <!-- Band 3: Format Presets + Inline Technical Parameters -->
-            <div class="atelier-panel atelier-panel--pad" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:0.95rem;">
+            <!-- Band 3: Format Presets + Custom Tile Size + Clean Inline Technical Parameters -->
+            <div class="atelier-panel atelier-panel--pad" style="display:flex; flex-direction:column; gap:1.1rem;">
               <div>
-                <span style="display:block; font-size:0.62rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--clay); margin-bottom:0.65rem;">03 · Format & Pack Parameters</span>
+                <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.75rem; margin-bottom:0.7rem;">
+                  <span style="font-size:0.65rem; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; color:#c9ab8b;">03 · Format & Pack Parameters</span>
+                  <span id="customSizeHint" style="font-size:0.62rem; letter-spacing:0.14em; text-transform:uppercase; color:rgba(242,236,226,0.52);">Pick preset or custom cm</span>
+                </div>
                 <div id="formatChips" class="chip-row"></div>
+                <div id="customTileRow" class="custom-size-bar" hidden>
+                  <div class="arch-row-2">
+                    <div class="arch-field">
+                      <label for="customTileW"><span>Tile Width</span><span style="color:#c9ab8b;">cm</span></label>
+                      <input id="customTileW" class="arch-input arch-input--num tabular" type="number" step="0.5" min="2" max="320" value="45" />
+                    </div>
+                    <div class="arch-field">
+                      <label for="customTileL"><span>Tile Length</span><span style="color:#c9ab8b;">cm</span></label>
+                      <input id="customTileL" class="arch-input arch-input--num tabular" type="number" step="0.5" min="2" max="320" value="90" />
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="arch-row-3" style="padding-top:0.75rem; border-top:1px solid rgba(231,224,212,0.08);">
-                <div class="arch-field"><label for="packYield">Box / Pack (<span class="u-area">m²</span>)</label><input id="packYield" class="arch-input tabular" type="number" step="0.01" value="1.44" /></div>
-                <div class="arch-field"><label for="extraParam" id="lblExtraParam">Grout Joint (mm)</label><input id="extraParam" class="arch-input tabular" type="number" step="0.5" value="2.0" /></div>
-                <div class="arch-field"><label for="unitPrice">Unit Price (<span id="priceCurTag">€</span>)</label><input id="unitPrice" class="arch-input tabular" type="number" step="1" value="95" /></div>
+              <div class="arch-row-3" style="padding-top:0.85rem; border-top:1px solid rgba(231,224,212,0.12);">
+                <div class="arch-field"><label for="packYield"><span>Box / Pack</span><span class="u-area" style="color:#c9ab8b;">m²</span></label><input id="packYield" class="arch-input tabular" type="number" step="0.01" value="1.44" /></div>
+                <div class="arch-field"><label for="extraParam"><span id="lblExtraParam">Grout Joint</span><span id="unitExtraParam" style="color:#c9ab8b;">mm</span></label><input id="extraParam" class="arch-input tabular" type="number" step="0.5" value="2.0" /></div>
+                <div class="arch-field"><label for="unitPrice"><span>Unit Price</span><span id="priceCurTag" style="color:#c9ab8b;">€</span></label><input id="unitPrice" class="arch-input tabular" type="number" step="1" value="95" /></div>
               </div>
             </div>
           </div>
@@ -401,8 +419,8 @@
 
               
 
-              <p style="margin-top:0.8rem; font-size:0.68rem; line-height:1.5; color:rgba(231,224,212,0.44);">
-                <strong style="color:rgba(231,224,212,0.78); font-weight:500;">Studio Tip:</strong>
+              <p style="margin-top:0.8rem; font-size:0.68rem; line-height:1.5; color:rgba(242,236,226,0.58);">
+                <strong style="color:#f2ece2; font-weight:500;">Studio Tip:</strong>
                 Millimeter cut-plans & slab matching typically save 10–15% stone waste.
               </p>
             </div>
@@ -411,7 +429,7 @@
 
         <!-- SEO Dedicated Calculator Switcher Strip -->
         <nav class="seo-calc-nav no-print" aria-label="Dedicated Calculators">
-          <span style="color:rgba(231,224,212,0.35);">Direct Tools:</span>
+          <span style="color:rgba(242,236,226,0.48);">Direct Tools:</span>
           <a href="/namihome-premium/calculator/">All-in-One Hub</a><a href="/namihome-premium/tile-calculator/">Tile & Stone Calculator</a><a href="/namihome-premium/flooring-calculator/">Flooring & Parquet Calculator</a><a href="/namihome-premium/wallpaper-calculator/" class="is-current">Wallpaper Calculator</a>
         </nav>
 
@@ -524,7 +542,6 @@
           <li><a href="tel:+36702329444">+36 70 232 9444</a></li>
           <li><a href="https://wa.me/36702329444?text=Hello%20Luca%2C%20I%20would%20like%20to%20discuss%20an%20interior%20architecture%20project." target="_blank" rel="noopener noreferrer">WhatsApp (Luca Thomson)</a></li>
           <li><a href="mailto:info@namihome.design">info@namihome.design</a></li>
-          <li><a href="mailto:info@namihome.hu">info@namihome.hu</a></li>
           <li><a href="https://www.instagram.com/namihome_design" target="_blank" rel="noopener noreferrer">Instagram</a></li>
           <li><a href="https://www.pinterest.com/namihomedesign" target="_blank" rel="noopener noreferrer">Pinterest</a></li>
           <li><a href="https://www.linkedin.com/in/namihome" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
@@ -547,10 +564,10 @@
       <p style="margin-top:1rem; color:var(--ink-muted); font-size:0.95rem;">
         Schedule a video call or Budapest studio meeting, or message Luca directly on WhatsApp at +36 70 232 9444.
       </p>
-      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:2rem;">
-        <a href="https://calendly.com/namihome-info/30min" target="_blank" rel="noopener noreferrer" class="btn btn--dark-solid">Open Calendly</a>
+      <div class="modal-actions">
+        <a href="https://calendly.com/namihome-info/30min" target="_blank" rel="noopener noreferrer" class="btn btn--dark-solid">Book a Call (Calendly)</a>
         <a href="https://wa.me/36702329444?text=Hello%20Luca%2C%20I%20would%20like%20to%20discuss%20an%20interior%20architecture%20project." target="_blank" rel="noopener noreferrer" class="btn btn--dark">WhatsApp · +36 70 232 9444</a>
-        <a href="/namihome-premium/contact/" class="btn btn--dark">Written Brief</a>
+        <a href="/namihome-premium/contact/" class="btn btn--dark">Send us a message</a>
       </div>
     </div>
   </div>
@@ -569,7 +586,7 @@
     <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="Next">›</button>
   </div>
 
-  <script src="/namihome-premium/app.min.js?v=12" defer></script>
-  <script src="/namihome-premium/calculator.min.js?v=12" defer></script>
+  <script src="/namihome-premium/app.min.js?v=13" defer></script>
+  <script src="/namihome-premium/calculator.min.js?v=13" defer></script>
 </body>
 </html>

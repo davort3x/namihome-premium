@@ -282,8 +282,8 @@
       const body = encodeURIComponent(plainSummary);
       const waLink = `https://wa.me/36702329444?text=${encodeURIComponent(plainSummary)}`;
       fb.innerHTML = isHu
-        ? `<strong>Köszönjük, ${esc(name)}!</strong> Az automatikus űrlapküldő szerver most lassan válaszolt, de adataid megmaradtak — küldd el egy kattintással:<br/><span style="display:inline-flex; flex-wrap:wrap; gap:0.85rem; margin-top:0.6rem;"><a href="${waLink}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:500;">Küldés WhatsApp-on (+36 70 232 9444) →</a> <a href="mailto:${target}?cc=info@namihome.design&subject=${subject}&body=${body}" style="text-decoration:underline; font-weight:500;">Küldés e-mailben →</a></span>`
-        : `<strong>Thank you, ${esc(name)}.</strong> Our mail relay took longer than expected, but your brief is ready—send it in one click:<br/><span style="display:inline-flex; flex-wrap:wrap; gap:0.85rem; margin-top:0.6rem;"><a href="${waLink}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:500;">Send via WhatsApp (+36 70 232 9444) →</a> <a href="mailto:${target}?cc=info@namihome.hu&subject=${subject}&body=${body}" style="text-decoration:underline; font-weight:500;">Send via email →</a></span>`;
+        ? `<strong>Köszönjük, ${esc(name)}!</strong> Az automatikus űrlapküldő szerver most lassan válaszolt, de adataid megmaradtak — küldd el egy kattintással:<br/><span style="display:inline-flex; flex-wrap:wrap; gap:0.85rem; margin-top:0.6rem;"><a href="${waLink}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:500;">Küldés WhatsApp-on (+36 70 232 9444) →</a> <a href="mailto:${target}?subject=${subject}&body=${body}" style="text-decoration:underline; font-weight:500;">Küldés e-mailben →</a></span>`
+        : `<strong>Thank you, ${esc(name)}.</strong> Our mail relay took longer than expected, but your brief is ready—send it in one click:<br/><span style="display:inline-flex; flex-wrap:wrap; gap:0.85rem; margin-top:0.6rem;"><a href="${waLink}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:500;">Send via WhatsApp (+36 70 232 9444) →</a> <a href="mailto:${target}?subject=${subject}&body=${body}" style="text-decoration:underline; font-weight:500;">Send via email →</a></span>`;
       fb.style.display = 'block';
     });
   }
@@ -392,24 +392,23 @@
     window.namiTrack(evt, { label });
   });
 
-  // 9. /hu/kurzus/ Interactive ROI Calculator (40–300 m² slider)
-  const roiRange = document.getElementById('roiAreaRange');
-  if (roiRange) {
-    const fmtHu = (n) => Math.round(n).toLocaleString('hu-HU') + ' Ft';
-    const updateRoi = () => {
-      const m2 = Math.max(40, Math.min(300, parseInt(roiRange.value, 10) || 120));
-      const oneProj = m2 * 3500;
-      const annual = oneProj * 5;
-      const areaEl = document.getElementById('roiAreaVal');
-      const oneEl = document.getElementById('roiOneVal');
-      const yrEl = document.getElementById('roiYearVal');
-      if (areaEl) areaEl.textContent = `${m2} m²`;
-      if (oneEl) oneEl.textContent = fmtHu(oneProj);
-      if (yrEl) yrEl.textContent = fmtHu(annual);
+  // 9. /hu/kurzus/ Interactive Workflow & Time-Saver Simulator (2–15 projects/year)
+  const wfRange = document.getElementById('wfProjRange');
+  if (wfRange) {
+    const updateWf = () => {
+      const proj = Math.max(2, Math.min(15, parseInt(wfRange.value, 10) || 6));
+      const hours = proj * 18;
+      const days = Math.max(1, Math.round(hours / 8));
+      const projEl = document.getElementById('wfProjVal');
+      const hrsEl = document.getElementById('wfHoursVal');
+      const daysEl = document.getElementById('wfDaysVal');
+      if (projEl) projEl.textContent = `${proj} projekt`;
+      if (hrsEl) hrsEl.textContent = `${hours.toLocaleString('hu-HU')} óra`;
+      if (daysEl) daysEl.textContent = `~${days} munkanap`;
     };
-    roiRange.addEventListener('input', updateRoi);
-    roiRange.addEventListener('change', updateRoi);
-    updateRoi();
+    wfRange.addEventListener('input', updateWf);
+    wfRange.addEventListener('change', updateWf);
+    updateWf();
   }
 
   // 10. /hu/kurzus/ VIP Waitlist Form + Instant 10-Page PDF Gyorspuska Unlock

@@ -78,11 +78,14 @@
 
   const FORMATS = {
     tile: [
-      { label: '60 × 120 cm', w: 60, l: 120, box: 1.44 },
+      { label: '30 × 60 cm', w: 30, l: 60, box: 1.44 },
       { label: '60 × 60 cm', w: 60, l: 60, box: 1.44 },
+      { label: '60 × 120 cm', w: 60, l: 120, box: 1.44 },
+      { label: '80 × 80 cm', w: 80, l: 80, box: 1.28 },
       { label: '120 × 120 cm', w: 120, l: 120, box: 2.88 },
       { label: '120 × 260 Slab', w: 120, l: 260, box: 3.12 },
-      { label: '10 × 30 Zellige', w: 10, l: 30, box: 0.90 }
+      { label: '10 × 30 Zellige', w: 10, l: 30, box: 0.90 },
+      { label: LANG === 'hu' ? '+ Egyedi méret' : '+ Custom Size', w: 45, l: 90, box: 1.44, custom: true }
     ],
     floor: [
       { label: 'French Chevron (2.16 m²)', box: 2.16 },
@@ -100,7 +103,7 @@
   const DEFAULT_EUR_PRICES = { tile: 95, floor: 115, wp: 140 };
 
   let tab = 'tile', unit = 'metric', currency = LANG === 'hu' ? 'HUF' : 'EUR';
-  let activePat = 'slab', activeFmt = 0, bom = [], latest = null;
+  let activePat = 'slab', activeFmt = 2, bom = [], latest = null;
   let proActive = false, proBrandName = '', proContact = '', proLogoData = '';
 
   const fmt = (n, d = 2) => n.toLocaleString(LANG === 'hu' ? 'hu-HU' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -214,51 +217,60 @@
   function renderFormats() {
     const list = FORMATS[tab];
     const wrap = $('formatChips');
-    wrap.innerHTML = list.map((f, i) => `<button type="button" data-fi="${i}" class="arch-chip${i === activeFmt ? ' is-active' : ''}">${f.label}</button>`).join('');
+    wrap.innerHTML = list.map((f, i) => `<button type="button" data-fi="${i}" class="arch-chip${f.custom ? ' arch-chip--custom' : ''}${i === activeFmt ? ' is-active' : ''}">${f.label}</button>`).join('');
+    const customRow = $('customTileRow');
+    const customHint = $('customSizeHint');
+    const activeObj = list[activeFmt] || list[0];
+    if (customRow) customRow.hidden = !(tab === 'tile' && activeObj && activeObj.custom);
+    if (customHint) customHint.hidden = tab !== 'tile';
+
     wrap.querySelectorAll('[data-fi]').forEach((b) => b.addEventListener('click', () => {
       activeFmt = parseInt(b.dataset.fi, 10);
       const f = FORMATS[tab][activeFmt];
-      if (f.box) $('packYield').value = (unit === 'imperial' ? f.box * M2FT : f.box).toFixed(2);
+      if (f && f.box && !f.custom) $('packYield').value = (unit === 'imperial' ? f.box * M2FT : f.box).toFixed(2);
       renderFormats();
+      if (f && f.custom && $('customTileW')) $('customTileW').focus();
       calc();
     }));
   }
 
   function drawBlueprint(a, b, patId) {
     const svg = $('blueprintSvg');
-    const ratio = Math.max(0.5, Math.min(2.35, a / Math.max(0.5, b)));
-    const maxW = 248, maxH = 104;
+    const ratio = Math.max(0.55, Math.min(2.35, a / Math.max(0.5, b)));
+    const maxW = 286, maxH = 132;
     let rw = maxW, rh = maxW / ratio;
     if (rh > maxH) { rh = maxH; rw = maxH * ratio; }
-    const x0 = Math.max(22, (316 - rw) / 2), y0 = Math.round((156 - rh) / 2) + 8, ul = unit === 'imperial' ? 'ft' : 'm';
+    const x0 = Math.round(Math.max(20, (342 - rw) / 2));
+    const y0 = Math.round((198 - rh) / 2) + 8;
+    const ul = unit === 'imperial' ? 'ft' : 'm';
 
     let patDef = '';
     if (patId === 'straight' || patId === 'slab') {
-      const s = patId === 'slab' ? 36 : 22;
-      patDef = `<pattern id="ap" width="${s}" height="${s * 0.65}" patternUnits="userSpaceOnUse"><path d="M ${s} 0 L 0 0 0 ${s * 0.65}" fill="none" stroke="rgba(231,224,212,0.22)" stroke-width="0.9"/></pattern>`;
+      const s = patId === 'slab' ? 40 : 24;
+      patDef = `<pattern id="ap" width="${s}" height="${s * 0.65}" patternUnits="userSpaceOnUse"><path d="M ${s} 0 L 0 0 0 ${s * 0.65}" fill="none" stroke="rgba(242,236,226,0.28)" stroke-width="0.95"/></pattern>`;
     } else if (patId === 'brick' || patId === 'plank') {
-      const h = patId === 'plank' ? 14 : 18, w = 36;
-      patDef = `<pattern id="ap" width="${w}" height="${h * 2}" patternUnits="userSpaceOnUse"><path d="M0 0 H${w} M0 ${h} H${w} M${w/2} 0 V${h} M0 ${h} V${h*2}" fill="none" stroke="rgba(231,224,212,0.22)" stroke-width="0.9"/></pattern>`;
+      const h = patId === 'plank' ? 15 : 20, w = 40;
+      patDef = `<pattern id="ap" width="${w}" height="${h * 2}" patternUnits="userSpaceOnUse"><path d="M0 0 H${w} M0 ${h} H${w} M${w/2} 0 V${h} M0 ${h} V${h*2}" fill="none" stroke="rgba(242,236,226,0.28)" stroke-width="0.95"/></pattern>`;
     } else if (patId === 'chevron') {
-      patDef = `<pattern id="ap" width="26" height="13" patternUnits="userSpaceOnUse"><path d="M0 13 L13 3 L26 13 M13 0 V13" fill="none" stroke="rgba(181,152,122,0.48)" stroke-width="0.9"/></pattern>`;
+      patDef = `<pattern id="ap" width="28" height="14" patternUnits="userSpaceOnUse"><path d="M0 14 L14 3 L28 14 M14 0 V14" fill="none" stroke="rgba(201,171,139,0.58)" stroke-width="0.95"/></pattern>`;
     } else if (patId === 'herring') {
-      patDef = `<pattern id="ap" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 12 L12 0 L24 12 M0 24 L12 12 L24 24 M12 0 V24" fill="none" stroke="rgba(181,152,122,0.45)" stroke-width="0.9"/></pattern>`;
+      patDef = `<pattern id="ap" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 13 L13 0 L26 13 M0 26 L13 13 L26 26 M13 0 V26" fill="none" stroke="rgba(201,171,139,0.56)" stroke-width="0.95"/></pattern>`;
     } else {
-      patDef = `<pattern id="ap" width="20" height="20" patternUnits="userSpaceOnUse"><line x1="20" y1="0" x2="20" y2="20" stroke="rgba(231,224,212,0.22)" stroke-width="0.9"/>${patId !== 'free' ? '<circle cx="10" cy="10" r="1.2" fill="rgba(181,152,122,0.5)"/>' : ''}</pattern>`;
+      patDef = `<pattern id="ap" width="22" height="22" patternUnits="userSpaceOnUse"><line x1="22" y1="0" x2="22" y2="22" stroke="rgba(242,236,226,0.28)" stroke-width="0.95"/>${patId !== 'free' ? '<circle cx="11" cy="11" r="1.4" fill="rgba(201,171,139,0.62)"/>' : ''}</pattern>`;
     }
 
     svg.innerHTML = `<defs>${patDef}</defs>
-      <rect x="${x0}" y="${y0}" width="${rw}" height="${rh}" fill="url(#ap)" stroke="rgba(231,224,212,0.72)" stroke-width="1.15"/>
-      <path d="M${x0-6} ${y0} H${x0} V${y0-6} M${x0+rw+6} ${y0} H${x0+rw} V${y0-6} M${x0-6} ${y0+rh} H${x0} V${y0+rh+6} M${x0+rw+6} ${y0+rh} H${x0+rw} V${y0+rh+6}" fill="none" stroke="#b5987a" stroke-width="1"/>
-      <line x1="${x0}" y1="${y0-11}" x2="${x0+rw}" y2="${y0-11}" stroke="rgba(231,224,212,0.32)" stroke-width="0.75"/>
-      <text x="${x0+rw/2}" y="${y0-16}" text-anchor="middle" fill="#e7e0d4" font-size="10.5" letter-spacing="1.6">${fmt(a, 2)} ${ul}</text>
-      <line x1="${x0+rw+12}" y1="${y0}" x2="${x0+rw+12}" y2="${y0+rh}" stroke="rgba(231,224,212,0.32)" stroke-width="0.75"/>
-      <text x="${x0+rw+19}" y="${y0+rh/2+3.5}" fill="#b5987a" font-size="10.5" letter-spacing="1.2">${fmt(b, 2)} ${ul}</text>`;
+      <rect x="${x0}" y="${y0}" width="${rw}" height="${rh}" fill="url(#ap)" stroke="rgba(242,236,226,0.84)" stroke-width="1.25"/>
+      <path d="M${x0-7} ${y0} H${x0} V${y0-7} M${x0+rw+7} ${y0} H${x0+rw} V${y0-7} M${x0-7} ${y0+rh} H${x0} V${y0+rh+7} M${x0+rw+7} ${y0+rh} H${x0+rw} V${y0+rh+7}" fill="none" stroke="#c9ab8b" stroke-width="1.15"/>
+      <line x1="${x0}" y1="${y0-13}" x2="${x0+rw}" y2="${y0-13}" stroke="rgba(242,236,226,0.42)" stroke-width="0.8"/>
+      <text x="${x0+rw/2}" y="${y0-19}" text-anchor="middle" fill="#f4efe6" font-size="11.5" letter-spacing="1.6">${fmt(a, 2)} ${ul}</text>
+      <line x1="${x0+rw+13}" y1="${y0}" x2="${x0+rw+13}" y2="${y0+rh}" stroke="rgba(242,236,226,0.42)" stroke-width="0.8"/>
+      <text x="${x0+rw+21}" y="${y0+rh/2+4}" fill="#c9ab8b" font-size="11.5" letter-spacing="1.2">${fmt(b, 2)} ${ul}</text>`;
   }
 
   function switchTab(t) {
     tab = t;
-    activeFmt = 0;
+    activeFmt = t === 'tile' ? 2 : 0;
     activePat = t === 'tile' ? 'slab' : t === 'floor' ? 'chevron' : 'straight';
     document.querySelectorAll('.disc-tab').forEach((b) => {
       const on = b.dataset.calcTab === t;
@@ -270,20 +282,26 @@
       $('dimA').value = unit === 'imperial' ? '17.1' : '5.2'; $('dimB').value = unit === 'imperial' ? '13.1' : '4.0'; $('dimC').value = unit === 'imperial' ? '19.4' : '1.8';
       $('lblDimA').textContent = T.len; $('lblDimB').textContent = T.wid; $('lblDimC').textContent = T.ded; $('unitDimC').textContent = unit === 'imperial' ? 'sq ft' : 'm²';
       $('wasteRange').value = 15; $('packYield').value = unit === 'imperial' ? '15.50' : '1.44';
-      $('lblExtraParam').textContent = LANG === 'hu' ? 'Fugaszélesség (mm)' : 'Grout Joint (mm)'; $('extraParam').value = '2.0';
+      $('lblExtraParam').textContent = LANG === 'hu' ? 'Fugaszélesség' : 'Grout Joint';
+      if ($('unitExtraParam')) $('unitExtraParam').textContent = 'mm';
+      $('extraParam').value = '2.0';
       $('unitPrice').value = defaultPriceFor('tile');
     } else if (t === 'floor') {
       $('roomLabel').value = T.defFloorRoom; $('skuLabel').value = 'Smoked European Oak';
       $('dimA').value = unit === 'imperial' ? '27.9' : '8.5'; $('dimB').value = unit === 'imperial' ? '17.7' : '5.4'; $('dimC').value = '2';
       $('lblDimA').textContent = T.len; $('lblDimB').textContent = T.wid; $('lblDimC').textContent = T.doors; $('unitDimC').textContent = T.pcs;
       $('wasteRange').value = 18; $('packYield').value = unit === 'imperial' ? '23.25' : '2.16';
-      $('lblExtraParam').textContent = LANG === 'hu' ? 'Fülkék (+) m²' : 'Alcoves (+) m²'; $('extraParam').value = '4.0';
+      $('lblExtraParam').textContent = LANG === 'hu' ? 'Fülkék (+)' : 'Alcoves (+)';
+      if ($('unitExtraParam')) $('unitExtraParam').textContent = unit === 'imperial' ? 'sq ft' : 'm²';
+      $('extraParam').value = '4.0';
       $('unitPrice').value = defaultPriceFor('floor');
     } else {
       $('roomLabel').value = T.defWpRoom; $('skuLabel').value = 'Belgian Natural Linen';
       $('dimA').value = unit === 'imperial' ? '47.9' : '14.6'; $('dimB').value = unit === 'imperial' ? '9.35' : '2.85'; $('dimC').value = unit === 'imperial' ? '5.9' : '1.8';
       $('lblDimA').textContent = T.wallW; $('lblDimB').textContent = T.ceilH; $('lblDimC').textContent = T.openW; $('unitDimC').textContent = unit === 'imperial' ? 'ft' : 'm';
-      $('lblExtraParam').textContent = LANG === 'hu' ? 'Rapport (cm)' : 'Pattern Repeat (cm)'; $('extraParam').value = '53';
+      $('lblExtraParam').textContent = LANG === 'hu' ? 'Rapport' : 'Pattern Repeat';
+      if ($('unitExtraParam')) $('unitExtraParam').textContent = 'cm';
+      $('extraParam').value = '53';
       $('unitPrice').value = defaultPriceFor('wp');
     }
     renderPatterns();
@@ -303,7 +321,13 @@
     const rm = $('roomLabel').value.trim() || T.defTileRoom;
     const br = $('brandLabel').value.trim() || 'Multi-Brand';
     const sk = $('skuLabel').value.trim() || 'Surface';
-    const fObj = FORMATS[tab][activeFmt];
+    const rawFmt = FORMATS[tab][activeFmt] || FORMATS[tab][0];
+    let fObj = rawFmt;
+    if (tab === 'tile' && rawFmt.custom) {
+      const cw = Math.max(2, Math.min(320, +($('customTileW') && $('customTileW').value) || 45));
+      const cl = Math.max(2, Math.min(320, +($('customTileL') && $('customTileL').value) || 90));
+      fObj = { label: `${cw} × ${cl} cm`, w: cw, l: cl, box: pack, custom: true };
+    }
     const pObj = PATTERNS[tab].find((x) => x.id === activePat) || PATTERNS[tab][0];
     const pName = LANG === 'hu' ? pObj.hu : pObj.en;
 
@@ -399,6 +423,7 @@
     unit = u;
     document.querySelectorAll('.u-len').forEach((e) => (e.textContent = imp ? 'ft' : 'm'));
     document.querySelectorAll('.u-area').forEach((e) => (e.textContent = imp ? 'sq ft' : 'm²'));
+    if (tab === 'floor' && $('unitExtraParam')) $('unitExtraParam').textContent = imp ? 'sq ft' : 'm²';
     $('unitMetricBtn').style.background = !imp ? 'rgba(181,152,122,0.2)' : 'transparent';
     $('unitMetricBtn').style.color = !imp ? '#e7e0d4' : 'var(--light-75)';
     $('unitImperialBtn').style.background = imp ? 'rgba(181,152,122,0.2)' : 'transparent';
@@ -468,7 +493,7 @@
   // Event bindings
   document.querySelectorAll('.disc-tab').forEach((b) => b.addEventListener('click', () => { switchTab(b.dataset.calcTab); markCalcUsed(); }));
   document.querySelectorAll('[data-cur]').forEach((b) => b.addEventListener('click', () => { setCurrency(b.dataset.cur); markCalcUsed(); }));
-  ['roomLabel','brandLabel','skuLabel','dimA','dimB','dimC','wasteRange','packYield','extraParam','unitPrice'].forEach((id) => {
+  ['roomLabel','brandLabel','skuLabel','dimA','dimB','dimC','wasteRange','packYield','extraParam','unitPrice','customTileW','customTileL'].forEach((id) => {
     const el = $(id); if (el) {
       el.addEventListener('input', () => { calc(); markCalcUsed(); });
       el.addEventListener('change', () => { calc(); markCalcUsed(); });
