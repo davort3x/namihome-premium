@@ -620,9 +620,9 @@ def page_about(lang):
           </article>
           <article class="col-6">
             <div style="aspect-ratio:4/5; overflow:hidden; background:var(--sand);">
-              <img src="/assets/team/kata.webp" alt="Kata — Interior Architect, 3D & VR" style="width:100%;height:100%;object-fit:cover;object-position:top center;" loading="lazy" />
+              <img src="/assets/team/kata.webp" alt="Kata Sziklasi — Interior Architect, 3D & VR" width="900" height="1350" style="width:100%;height:100%;object-fit:cover;object-position:top center;" loading="lazy" />
             </div>
-            <h2 class="display-sm" style="margin-top:1.5rem;">Kata</h2>
+            <h2 class="display-sm" style="margin-top:1.5rem;">Kata Sziklasi</h2>
             <p class="label-caps label-caps--dark" style="margin-top:0.35rem;">{'Belsőépítész Tervező · 3D & VR' if is_hu else 'Interior Architect · 3D & VR Visualisation'}</p>
             <p style="margin-top:1rem; color:var(--ink-muted);">{'A fotorealisztikus látványtervek, 1:1 VR bejárások és milliméterpontos kiviteli dokumentációk szakértője.' if is_hu else 'Specialises in photorealistic renders, 1:1 VR walkthrough environments, and millimeter-accurate technical documentation.'}</p>
           </article>
@@ -631,9 +631,18 @@ def page_about(lang):
     </section>
     {closing_cta_band(is_hu)}
     '''
-    title = "Rólunk & Csapat — Luca Thomson | Nami Home Budapest" if is_hu else "Studio & Team — Luca Thomson | Nami Home"
-    desc = "Ismerd meg Luca Thomsont és a Nami Home budapesti belsőépítész, kivitelező és asztalos csapatát." if is_hu else "Meet founder Luca Thomson and the Nami Home Budapest interior architecture, execution, and carpentry team."
-    return render_shell('about', lang, title, desc, body, solid_header=True)
+    about_graph = [
+        {
+            "@type": "Person",
+            "name": "Kata Sziklasi",
+            "jobTitle": "Belsőépítész Tervező · 3D & VR" if is_hu else "Interior Architect · 3D & VR Visualisation",
+            "image": f"{DOMAIN}/assets/team/kata.webp",
+            "worksFor": {"@id": f"{DOMAIN}/#organization"}
+        }
+    ]
+    title = "Rólunk & Csapat — Luca Thomson, Kata Sziklasi | Nami Home" if is_hu else "Studio & Team — Luca Thomson, Kata Sziklasi | Nami Home"
+    desc = "Ismerd meg Luca Thomsont, Sziklasi Katát és a Nami Home budapesti belsőépítész, kivitelező és egyedi bútorgyártó csapatát." if is_hu else "Meet founder Luca Thomson, interior architect Kata Sziklasi, and the Nami Home Budapest architecture and turnkey execution team."
+    return render_shell('about', lang, title, desc, body, extra_graph=about_graph, solid_header=True)
 
 
 def page_services(lang):
@@ -1391,7 +1400,7 @@ def page_kurzus_hu():
 
         <div>
           <div style="aspect-ratio:4/5; overflow:hidden; border:1px solid var(--rule-dark); max-width:450px; margin-inline:auto; position:relative;">
-            <img src="/assets/renders/minimalist-open-plan-living-room-28.jpg" alt="SketchUp iPad és Twinmotion 1:1 VR belsőépítészeti látványterv — Nami Home Diósd" style="width:100%; height:100%; object-fit:cover;" />
+            <img src="/assets/renders/open-plan-living-with-primavera-oak-5.jpg" alt="SketchUp iPad és Twinmotion 1:1 VR belsőépítészeti látványterv — Nami Home Diósd" width="1588" height="991" style="width:100%; height:100%; object-fit:cover;" />
             <div style="position:absolute; inset:auto 0 0 0; padding:1.15rem 1.25rem; background:linear-gradient(180deg, transparent, rgba(17,16,14,0.88));">
               <p style="font-size:0.62rem; letter-spacing:0.22em; text-transform:uppercase; color:#b5987a;">Valós Nami Home projekt · 200 m² Diósd</p>
               <p style="font-size:0.84rem; color:#e7e0d4; margin-top:0.2rem; font-weight:300;">Teljes modell, egyedi konyha &amp; 1:1 VR bejárás</p>
@@ -1557,9 +1566,9 @@ def page_kurzus_hu():
               Ezért a kurzusban pontosan azt a letisztult, mobilis iPad SketchUp + ingyenes Twinmotion 1:1 VR rendszert kapod meg, amivel mi magunk is nap mint nap dolgozunk a 200 m²-es budapesti és nemzetközi projekteken — nulla felesleges elmélettel.
             </p>
             <div style="margin-top:1.75rem; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.75rem;">
-              <div style="aspect-ratio:4/3; overflow:hidden;"><img src="/assets/renders/minimalist-open-plan-living-room-28.jpg" alt="Nami Home nappali látványterv" style="width:100%; height:100%; object-fit:cover;" loading="lazy" /></div>
-              <div style="aspect-ratio:4/3; overflow:hidden;"><img src="/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg" alt="Nami Home egyedi konyha látványterv" style="width:100%; height:100%; object-fit:cover;" loading="lazy" /></div>
-              <div style="aspect-ratio:4/3; overflow:hidden;"><img src="/assets/renders/sculptural-travertine-bathroom-vanity-42.jpg" alt="Nami Home travertin fürdőszoba látványterv" style="width:100%; height:100%; object-fit:cover;" loading="lazy" /></div>
+              <div style="aspect-ratio:4/3; overflow:hidden;"><img src="/assets/renders/open-plan-living-with-primavera-oak-5.jpg" alt="Nami Home nappali látványterv" width="1588" height="991" style="width:100%; height:100%; object-fit:cover;" loading="lazy" /></div>
+              <div style="aspect-ratio:4/3; overflow:hidden;"><img src="/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg" alt="Nami Home egyedi konyha látványterv" width="1590" height="989" style="width:100%; height:100%; object-fit:cover;" loading="lazy" /></div>
+              <div style="aspect-ratio:4/3; overflow:hidden;"><img src="/assets/renders/bathroom-1.jpg" alt="Nami Home travertin fürdőszoba látványterv" width="1584" height="993" style="width:100%; height:100%; object-fit:cover;" loading="lazy" /></div>
             </div>
           </div>
         </div>
