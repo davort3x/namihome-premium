@@ -674,9 +674,45 @@ def page_services(lang):
         ("04", "Nemzetközi belsőépítészet (EU, Dubaj, USA)" if is_hu else "International Commissions (Europe, Dubai, USA)",
          "Távoli tervezés, online 1:1 VR séta, postázott anyagminta-doboz és metrikus/imperiális kiviteli rajzok." if is_hu else "Remote architecture, 1:1 VR walkthroughs, shipped sample boxes, and Metric/Imperial CAD sets.")
     ]
+    standards = [
+        ("01", "Ingyenes konzultáció" if is_hu else "Complimentary Consultation",
+         "30 perces szakmai egyeztetés a térről, költségkeretről és ütemezésről." if is_hu else "30-minute architectural scope, investment, and timeline alignment."),
+        ("02", "3D látvány & 1:1 VR séta" if is_hu else "3D & 1:1 VR Walkthrough",
+         "Valós méretarányban járod be jövőbeli otthonodat még a bontás előtt." if is_hu else "Walk every room at true human scale before a single wall is moved."),
+        ("03", "Milliméterpontos kiviteli tervek" if is_hu else "Millimeter CAD Documentation",
+         "Burkolatkiosztás, világítási és gépészeti tervek, gyártmányrajzok." if is_hu else "Tile-cut elevations, lighting, MEP rough-ins, and carpentry shop drawings."),
+        ("04", "Személyes építész vezetés" if is_hu else "Personal Principal Supervision",
+         "Egyetlen felelős kapcsolattartó végigkíséri a projektet az átadásig." if is_hu else "Direct principal architect oversight from initial sketch to final handover."),
+        ("05", "Saját kivitelező csapat" if is_hu else "Own Renovation Team",
+         "Összehangolt bontás, gépészet, kőburkolás és parkettázás alvállalkozói káosz nélkül." if is_hu else "Complete site execution under one studio contract—zero subcontractor friction."),
+        ("06", "Saját asztalosműhely" if is_hu else "In-House Carpentry Workshop",
+         "Egyedi konyhák, kőszigetek, gardróbok és beépített bútorok közvetlenül tőlünk." if is_hu else "Bespoke kitchens, monolithic stone islands, and architectural millwork built in-house.")
+    ]
+    std_html = "".join(
+        f'''<div style="padding-top:1.35rem; border-top:1px solid rgba(231,224,212,0.12);">
+          <span class="tabular" style="display:block; font-size:0.68rem; letter-spacing:0.24em; color:#b5987a; margin-bottom:0.65rem;">{n}</span>
+          <h3 style="font-size:1.15rem; font-weight:400; letter-spacing:-0.01em; color:#e7e0d4;">{t}</h3>
+          <p style="margin-top:0.5rem; font-size:0.9rem; color:rgba(231,224,212,0.58); line-height:1.65;">{d}</p>
+        </div>'''
+        for n, t, d in standards
+    )
     body = f'''
     <section class="page-hero-dark"><div class="wrap"><p class="label-caps" style="margin-bottom:1.25rem;">{'Szolgáltatások' if is_hu else 'Services'}</p><h1 class="display-lg">{'Teljes spektrumú belsőépítészet.' if is_hu else 'Full-spectrum interior architecture.'}</h1></div></section>
     <section class="band-paper reveal"><div class="wrap"><div class="ruled-list">{"".join(f'<div class="process-row"><span class="process-row__num tabular">{n}</span><h2 class="display-sm">{t}</h2><p style="color:var(--ink-muted);">{d}</p></div>' for n, t, d in rows)}</div></div></section>
+    <section class="band-charcoal reveal" style="padding-block:5.5rem;">
+      <div class="wrap">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:1rem; margin-bottom:3rem;">
+          <div>
+            <p class="label-caps" style="color:#b5987a; margin-bottom:0.75rem;">{'Nami Home Standard · 01 — 06' if is_hu else 'The Nami Home Standard · 01 — 06'}</p>
+            <h2 class="display-md" style="color:#e7e0d4;">{'Minden teljes megbízás része.' if is_hu else 'Included in every full commission.'}</h2>
+          </div>
+          <span style="font-size:0.74rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(231,224,212,0.45);">{'Egy stúdió · Teljes felelősség' if is_hu else 'One Studio · Total Accountability'}</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:2.25rem 2.75rem;">
+          {std_html}
+        </div>
+      </div>
+    </section>
     {closing_cta_band(is_hu)}
     '''
     title = "Szolgáltatások — Belsőépítészet, Kivitelezés & Egyedi Konyha | Nami Home" if is_hu else "Services — Interior Architecture, Execution & Bespoke Kitchens | Nami Home"
