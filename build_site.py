@@ -120,6 +120,7 @@ def base_graph(lang):
             },
             "sameAs": [
                 "https://www.instagram.com/namihome_design",
+                "https://www.facebook.com/p/NAMI-Home-Design-61589428475579/",
                 "https://www.linkedin.com/in/namihome",
                 "https://www.pinterest.com/namihomedesign",
                 "https://namihome.hu/"
@@ -303,6 +304,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
           <li><a href="{wa_href}" target="_blank" rel="noopener noreferrer">WhatsApp (Luca Thomson)</a></li>
           <li><a href="mailto:{'info@namihome.hu' if is_hu else 'info@namihome.design'}">{'info@namihome.hu' if is_hu else 'info@namihome.design'}</a></li>
           <li><a href="https://www.instagram.com/namihome_design" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.facebook.com/p/NAMI-Home-Design-61589428475579/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
           <li><a href="https://www.pinterest.com/namihomedesign" target="_blank" rel="noopener noreferrer">Pinterest</a></li>
           <li><a href="https://www.linkedin.com/in/namihome" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           <li><a href="/llms.txt">AI Index (llms.txt)</a></li>
