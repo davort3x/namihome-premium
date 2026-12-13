@@ -171,12 +171,54 @@
     roomPanels.forEach((p) => { p.hidden = p.getAttribute('data-room-panel') !== key; });
   }));
 
-  // 7. Contact Brief Form
+  // 7. Contact Brief & SketchUp Course Waitlist Forms
   const form = document.getElementById('briefForm');
   const fb = document.getElementById('briefFeedback');
   if (form && fb) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const esc = (s) => String(s).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const isCourseForm = !!document.getElementById('bfName');
+      const target = isHu ? 'info@namihome.hu' : 'info@namihome.design';
+      const endpoint = (form.dataset.endpoint || '').trim();
+
+      if (isCourseForm) {
+        const name = (document.getElementById('bfName').value || '').trim();
+        const email = (document.getElementById('bfEmail').value || '').trim();
+        const level = (document.getElementById('bfMsg').value || '').trim() || '—';
+        if (!name || !email.includes('@')) {
+          fb.textContent = isHu
+            ? 'Kérjük, add meg a neved és egy érvényes e-mail címet.'
+            : 'Please enter your name and a valid email address.';
+          fb.style.display = 'block';
+          return;
+        }
+        if (endpoint) {
+          try {
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+              body: JSON.stringify({ form: 'SketchUp Course Waitlist', lang: isHu ? 'hu' : 'en', name, email, level })
+            });
+            if (res.ok) {
+              fb.innerHTML = isHu
+                ? `<strong>Köszönjük, ${esc(name)}!</strong> Felkerültél a SketchUp kurzus előjegyzési listájára (${esc(email)}).`
+                : `<strong>Thank you, ${esc(name)}!</strong> You are on the SketchUp course waitlist (${esc(email)}).`;
+              fb.style.display = 'block';
+              form.reset();
+              return;
+            }
+          } catch (_) {}
+        }
+        const subject = encodeURIComponent(`SketchUp Kurzus Előjegyzés — ${name}`);
+        const body = encodeURIComponent(`Név: ${name}\nE-mail: ${email}\nSzint / Cél: ${level}\nOldal: ${window.location.href}`);
+        fb.innerHTML = isHu
+          ? `<strong>Köszönjük, ${esc(name)}!</strong> Az előjegyzésed elkészült (${esc(email)}). Kattints ide a végleges elküldéshez: <a href="mailto:${target}?subject=${subject}&body=${body}" style="text-decoration:underline; color:#b5987a; font-weight:500;">Előjegyzés elküldése (${target}) →</a>`
+          : `<strong>Thank you, ${esc(name)}!</strong> Your waitlist request is ready (${esc(email)}). Click to send directly: <a href="mailto:${target}?subject=${subject}&body=${body}" style="text-decoration:underline; color:#b5987a; font-weight:500;">Send Waitlist Email (${target}) →</a>`;
+        fb.style.display = 'block';
+        return;
+      }
+
       const name = (document.getElementById('fName').value || '').trim();
       const email = (document.getElementById('fEmail').value || '').trim();
       const loc = (document.getElementById('fLoc').value || '').trim();
@@ -190,10 +232,25 @@
         fb.style.display = 'block';
         return;
       }
-      const target = isHu ? 'info@namihome.hu' : 'info@namihome.design';
+      if (endpoint) {
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+            body: JSON.stringify({ form: 'Project Brief', lang: isHu ? 'hu' : 'en', name, email, location: loc, area, scope, notes })
+          });
+          if (res.ok) {
+            fb.innerHTML = isHu
+              ? `<strong>Köszönjük, ${esc(name)}!</strong> Megkeresésedet megkaptuk (${esc(loc)}).`
+              : `<strong>Thank you, ${esc(name)}!</strong> Your project brief (${esc(loc)}) has been received.`;
+            fb.style.display = 'block';
+            form.reset();
+            return;
+          }
+        } catch (_) {}
+      }
       const subject = encodeURIComponent(`Nami Home — ${loc} (${name})`);
       const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nLocation: ${loc}\nArea: ${area}\nScope: ${scope}\n\nNotes:\n${notes}`);
-      const esc = (s) => s.replace(/</g, '&lt;').replace(/>/g, '&gt;');
       fb.innerHTML = isHu
         ? `<strong>Köszönjük, ${esc(name)}!</strong> Megkeresésed készen áll (${esc(loc)}). <a href="mailto:${target}?subject=${subject}&body=${body}" style="text-decoration:underline;">Küldés e-mailben →</a>`
         : `<strong>Thank you, ${esc(name)}.</strong> Your brief for ${esc(loc)} is ready. <a href="mailto:${target}?subject=${subject}&body=${body}" style="text-decoration:underline;">Send via email →</a>`;
