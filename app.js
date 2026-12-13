@@ -171,53 +171,17 @@
     roomPanels.forEach((p) => { p.hidden = p.getAttribute('data-room-panel') !== key; });
   }));
 
-  // 7. Contact Brief & SketchUp Course Waitlist Forms
+  // 7. Contact Project Brief Form (Direct Email AJAX -> info@namihome.design + CC info@namihome.hu)
+  const DEFAULT_FORM_ENDPOINT = 'https://formsubmit.co/ajax/info@namihome.design';
   const form = document.getElementById('briefForm');
   const fb = document.getElementById('briefFeedback');
   if (form && fb) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const esc = (s) => String(s).replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      const isCourseForm = !!document.getElementById('bfName');
       const target = isHu ? 'info@namihome.hu' : 'info@namihome.design';
-      const endpoint = (form.dataset.endpoint || '').trim();
-
-      if (isCourseForm) {
-        const name = (document.getElementById('bfName').value || '').trim();
-        const email = (document.getElementById('bfEmail').value || '').trim();
-        const level = (document.getElementById('bfMsg').value || '').trim() || '—';
-        if (!name || !email.includes('@')) {
-          fb.textContent = isHu
-            ? 'Kérjük, add meg a neved és egy érvényes e-mail címet.'
-            : 'Please enter your name and a valid email address.';
-          fb.style.display = 'block';
-          return;
-        }
-        if (endpoint) {
-          try {
-            const res = await fetch(endpoint, {
-              method: 'POST',
-              headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-              body: JSON.stringify({ form: 'SketchUp Course Waitlist', lang: isHu ? 'hu' : 'en', name, email, level })
-            });
-            if (res.ok) {
-              fb.innerHTML = isHu
-                ? `<strong>Köszönjük, ${esc(name)}!</strong> Felkerültél a SketchUp kurzus előjegyzési listájára (${esc(email)}).`
-                : `<strong>Thank you, ${esc(name)}!</strong> You are on the SketchUp course waitlist (${esc(email)}).`;
-              fb.style.display = 'block';
-              form.reset();
-              return;
-            }
-          } catch (_) {}
-        }
-        const subject = encodeURIComponent(`SketchUp Kurzus Előjegyzés — ${name}`);
-        const body = encodeURIComponent(`Név: ${name}\nE-mail: ${email}\nSzint / Cél: ${level}\nOldal: ${window.location.href}`);
-        fb.innerHTML = isHu
-          ? `<strong>Köszönjük, ${esc(name)}!</strong> Az előjegyzésed elkészült (${esc(email)}). Kattints ide a végleges elküldéshez: <a href="mailto:${target}?subject=${subject}&body=${body}" style="text-decoration:underline; color:#b5987a; font-weight:500;">Előjegyzés elküldése (${target}) →</a>`
-          : `<strong>Thank you, ${esc(name)}!</strong> Your waitlist request is ready (${esc(email)}). Click to send directly: <a href="mailto:${target}?subject=${subject}&body=${body}" style="text-decoration:underline; color:#b5987a; font-weight:500;">Send Waitlist Email (${target}) →</a>`;
-        fb.style.display = 'block';
-        return;
-      }
+      const endpoint = (form.dataset.endpoint || '').trim() || DEFAULT_FORM_ENDPOINT;
+      const submitBtn = form.querySelector('button[type="submit"]');
 
       const name = (document.getElementById('fName').value || '').trim();
       const email = (document.getElementById('fEmail').value || '').trim();
@@ -225,6 +189,7 @@
       const area = (document.getElementById('fArea').value || '').trim() || '—';
       const scope = document.getElementById('fScope').value;
       const notes = (document.getElementById('fNotes').value || '').trim() || '—';
+
       if (!name || !email.includes('@') || !loc) {
         fb.textContent = isHu
           ? 'Kérjük, add meg a neved, egy érvényes e-mail címet és a projekt helyszínét.'
@@ -232,28 +197,50 @@
         fb.style.display = 'block';
         return;
       }
-      if (endpoint) {
-        try {
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-            body: JSON.stringify({ form: 'Project Brief', lang: isHu ? 'hu' : 'en', name, email, location: loc, area, scope, notes })
-          });
-          if (res.ok) {
-            fb.innerHTML = isHu
-              ? `<strong>Köszönjük, ${esc(name)}!</strong> Megkeresésedet megkaptuk (${esc(loc)}).`
-              : `<strong>Thank you, ${esc(name)}!</strong> Your project brief (${esc(loc)}) has been received.`;
-            fb.style.display = 'block';
-            form.reset();
-            return;
-          }
-        } catch (_) {}
+
+      const prevLabel = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = isHu ? 'Küldés...' : 'Sending...';
       }
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            location: loc,
+            area,
+            scope,
+            notes,
+            lang: isHu ? 'HU' : 'EN',
+            page: window.location.href,
+            _cc: 'info@namihome.hu',
+            _subject: `Nami Home Megkeresés — ${loc} (${name})`,
+            _template: 'table',
+            _captcha: 'false'
+          })
+        });
+        if (res.ok) {
+          window.namiTrack('contact_submit', { scope, location: loc });
+          fb.innerHTML = isHu
+            ? `<strong>Köszönjük, ${esc(name)}!</strong> Megkeresésedet megkaptuk (${esc(loc)}) — 24 órán belül válaszolunk. Sürgős esetben írj közvetlenül <a href="https://wa.me/36702329444" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp-on (+36 70 232 9444)</a>.`
+            : `<strong>Thank you, ${esc(name)}!</strong> Your brief for ${esc(loc)} has been received—we reply within 24 hours. For urgent inquiries, message us directly on <a href="https://wa.me/36702329444" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp (+36 70 232 9444)</a>.`;
+          fb.style.display = 'block';
+          form.reset();
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = prevLabel; }
+          return;
+        }
+      } catch (_) {}
+
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = prevLabel; }
       const subject = encodeURIComponent(`Nami Home — ${loc} (${name})`);
       const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nLocation: ${loc}\nArea: ${area}\nScope: ${scope}\n\nNotes:\n${notes}`);
       fb.innerHTML = isHu
-        ? `<strong>Köszönjük, ${esc(name)}!</strong> Megkeresésed készen áll (${esc(loc)}). <a href="mailto:${target}?subject=${subject}&body=${body}" style="text-decoration:underline;">Küldés e-mailben →</a>`
-        : `<strong>Thank you, ${esc(name)}.</strong> Your brief for ${esc(loc)} is ready. <a href="mailto:${target}?subject=${subject}&body=${body}" style="text-decoration:underline;">Send via email →</a>`;
+        ? `<strong>Köszönjük, ${esc(name)}!</strong> A hálózati kapcsolat miatt kattints ide a közvetlen elküldéshez: <a href="mailto:${target}?subject=${subject}&body=${body}" style="text-decoration:underline;">Küldés e-mailben →</a>`
+        : `<strong>Thank you, ${esc(name)}.</strong> Click to send directly via email: <a href="mailto:${target}?subject=${subject}&body=${body}" style="text-decoration:underline;">Send via email →</a>`;
       fb.style.display = 'block';
     });
   }
@@ -298,29 +285,27 @@
     if (consent !== 'granted') return;
     if (typeof window.gtag === 'function') window.gtag('event', eventName, p);
     if (typeof window.fbq === 'function') {
-      if (eventName === 'waitlist_submit') window.fbq('track', 'Lead', p);
+      if (eventName === 'waitlist_submit' || eventName === 'contact_submit') window.fbq('track', 'Lead', p);
       window.fbq('trackCustom', eventName, p);
     }
   };
 
-  // Show GDPR Cookie Banner if not yet decided (skip inside partner iframes)
-  const inIframe = (() => { try { return window.self !== window.top; } catch (_) { return true; } })();
-  const savedConsent = (() => { try { return localStorage.getItem('nami_cookie_consent'); } catch (_) { return null; } })();
-  if (savedConsent === 'granted') {
-    initAnalytics();
-  } else if (!savedConsent && !inIframe) {
+  function showCookieBanner() {
+    if (document.getElementById('cookieBanner')) return;
+    const basePrefix = window.location.pathname.startsWith('/namihome-premium/') ? '/namihome-premium' : '';
+    const privacyUrl = `${basePrefix}${isHu ? '/hu/adatkezeles/' : '/privacy/'}`;
     const bar = document.createElement('div');
     bar.id = 'cookieBanner';
     bar.className = 'cookie-bar no-print';
     bar.setAttribute('role', 'dialog');
     bar.setAttribute('aria-label', isHu ? 'Süti beállítások' : 'Cookie preferences');
     bar.innerHTML = isHu
-      ? `<p class="cookie-bar__text">A weboldal sütiket használ a látogatottság mérésére (GA4, Meta Pixel), hogy pontosabb kalkulátort és tartalmat nyújthassunk.</p>
+      ? `<p class="cookie-bar__text">A weboldal sütiket használ a látogatottság mérésére (GA4, Meta Pixel), csak hozzájárulásoddal. <a href="${privacyUrl}" style="color:#b5987a; text-decoration:underline; text-underline-offset:3px;">Adatkezelési tájékoztató</a></p>
          <div class="cookie-bar__actions">
            <button type="button" id="ckReject" class="btn btn--outline-white btn--sm" style="padding:0.55rem 0.95rem; font-size:0.64rem;">Csak szükségesek</button>
            <button type="button" id="ckAccept" class="btn btn--sand btn--sm" style="padding:0.55rem 1.05rem; font-size:0.64rem;">Elfogadom</button>
          </div>`
-      : `<p class="cookie-bar__text">We use optional analytics cookies (GA4, Meta Pixel) only with your consent to measure calculator usage and improve our studio experience.</p>
+      : `<p class="cookie-bar__text">We use optional analytics cookies (GA4, Meta Pixel) strictly with your consent. <a href="${privacyUrl}" style="color:#b5987a; text-decoration:underline; text-underline-offset:3px;">Privacy Policy</a></p>
          <div class="cookie-bar__actions">
            <button type="button" id="ckReject" class="btn btn--outline-white btn--sm" style="padding:0.55rem 0.95rem; font-size:0.64rem;">Essential Only</button>
            <button type="button" id="ckAccept" class="btn btn--sand btn--sm" style="padding:0.55rem 1.05rem; font-size:0.64rem;">Accept</button>
@@ -334,6 +319,24 @@
     document.getElementById('ckReject').addEventListener('click', () => {
       try { localStorage.setItem('nami_cookie_consent', 'denied'); } catch (_) {}
       bar.remove();
+    });
+  }
+
+  // Show GDPR Cookie Banner if not yet decided (skip inside partner iframes)
+  const inIframe = (() => { try { return window.self !== window.top; } catch (_) { return true; } })();
+  const savedConsent = (() => { try { return localStorage.getItem('nami_cookie_consent'); } catch (_) { return null; } })();
+  if (savedConsent === 'granted') {
+    initAnalytics();
+  } else if (!savedConsent && !inIframe) {
+    showCookieBanner();
+  }
+
+  // Allow resetting cookie consent from /privacy/ or /hu/adatkezeles/
+  const resetCkBtn = document.getElementById('resetCookieConsentBtn');
+  if (resetCkBtn) {
+    resetCkBtn.addEventListener('click', () => {
+      try { localStorage.removeItem('nami_cookie_consent'); } catch (_) {}
+      showCookieBanner();
     });
   }
 
@@ -409,7 +412,7 @@
       }
       errBox.hidden = true;
 
-      const endpoint = (kwForm.dataset.endpoint || '').trim();
+      const endpoint = (kwForm.dataset.endpoint || '').trim() || DEFAULT_FORM_ENDPOINT;
       const utm = new URLSearchParams(window.location.search);
       const payload = {
         form: 'HU Kurzus VIP Waitlist',
@@ -417,21 +420,15 @@
         email,
         interest,
         utm_source: utm.get('utm_source') || 'direct',
-        utm_medium: utm.get('utm_medium') || 'organic'
+        utm_medium: utm.get('utm_medium') || 'organic',
+        _cc: 'info@namihome.hu',
+        _subject: `Nami Home Kurzus VIP Előjegyzés — ${name} (${interest})`,
+        _template: 'table',
+        _captcha: 'false'
       };
-      if (endpoint) {
-        try {
-          await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-        } catch (_) {}
-      }
 
+      // Unlock instant Thank You screen + PDF download immediately without blocking the user
       window.namiTrack('waitlist_submit', { interest, utm_source: payload.utm_source, utm_medium: payload.utm_medium });
-
-      // Show instant Thank You screen + direct 10-page PDF download button
       const successCard = document.getElementById('kwSuccessCard');
       const nameSpan = document.getElementById('kwSuccessName');
       if (nameSpan) nameSpan.textContent = name;
@@ -440,6 +437,16 @@
         successCard.hidden = false;
         successCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
+
+      // Send lead to info@namihome.design (+ CC info@namihome.hu) or custom CRM webhook
+      try {
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(() => {});
+      } catch (_) {}
     });
   }
 })();

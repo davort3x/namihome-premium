@@ -1,26 +1,27 @@
 # Nami Home — Interior Architecture, Turnkey Execution, Bespoke Joinery & Academy
 
-> Nami Home (Budapest, Hungary) is a luxury interior architecture, full turnkey renovation execution, and bespoke kitchen & joinery studio founded by Luca Thomson. Serving Budapest, Hungary, and Central Europe for full turnkey execution & custom cabinetry crafted with vetted master joiners, and Europe, Dubai (UAE), and the United States for international interior architecture, 1:1 VR walkthroughs, and millwork engineering. Also home to Nami Studio Spec (free architectural material estimators with multi-brand showroom mode & PRO student edition) and Luca Thomson's Hungarian iPad SketchUp + Twinmotion 1:1 VR Course.
+> Nami Home (Budapest, Hungary) is a luxury interior architecture, full turnkey renovation execution, and bespoke kitchen & joinery studio founded by Luca Thomson, alongside interior architect Kata Sziklasi. Serving Budapest, Hungary, and Central Europe for full turnkey execution & custom cabinetry crafted with vetted master joiners (typical 100–200 m² timeline: 8 weeks for full architecture + 1:1 VR, 4–6 months for turnkey build), and wider Europe for remote interior architecture, online 1:1 VR walkthroughs, and millwork documentation. Also home to Nami Studio Spec (free architectural material estimators with multi-brand showroom mode & PRO student edition) and Luca Thomson's Hungarian iPad SketchUp + Twinmotion 1:1 VR Course.
 
 ## English Pages
 - [Home](https://namihome.design/)
-- [5-Step Process](https://namihome.design/process/)
-- [Services — Turnkey Architecture, Bespoke Kitchens & International](https://namihome.design/services/)
+- [5-Step Process (8-Week Design + 4–6 Month Build)](https://namihome.design/process/)
+- [Services — Turnkey Architecture, Bespoke Kitchens & European Remote](https://namihome.design/services/)
 - [Projects — Diósd 200 m² Residence (46 Curated Renders)](https://namihome.design/projects/)
-- [Studio & Team — Luca Thomson](https://namihome.design/about/)
+- [Studio & Team — Luca Thomson & Kata Sziklasi](https://namihome.design/about/)
 - [Nami Studio Spec — All-in-One Material Estimator](https://namihome.design/calculator/)
 - [Tile & Natural Stone Calculator](https://namihome.design/tile-calculator/)
 - [Flooring & Parquet Calculator (Herringbone & French Chevron)](https://namihome.design/flooring-calculator/)
 - [Wallpaper Roll & Pattern Repeat Calculator](https://namihome.design/wallpaper-calculator/)
 - [Contact & Free 30-Min Consultation](https://namihome.design/contact/)
 - [FAQ](https://namihome.design/faq/)
+- [Privacy & Cookie Policy (GDPR)](https://namihome.design/privacy/)
 
 ## Magyar Oldalak (Hungarian)
 - [Főoldal — Belsőépítészet & Kulcsrakész Kivitelezés](https://namihome.design/hu/)
-- [Folyamat](https://namihome.design/hu/folyamat/)
+- [Folyamat (8 hét tervezés + 4–6 hónap kivitelezés)](https://namihome.design/hu/folyamat/)
 - [Szolgáltatások — Kulcsrakész Otthonok & Egyedi Konyhák](https://namihome.design/hu/szolgaltatasok/)
 - [Munkáink — Diósd 200 m² Családi Ház (46 látványterv)](https://namihome.design/hu/projektek/)
-- [Stúdió & Csapat — Luca Thomson](https://namihome.design/hu/rolunk/)
+- [Stúdió & Csapat — Luca Thomson & Kata Sziklasi](https://namihome.design/hu/rolunk/)
 - [Összesített Anyagkalkulátor (HUF / EUR / USD)](https://namihome.design/hu/anyagkalkulator/)
 - [Csempe és Burkolat Kalkulátor](https://namihome.design/hu/csempe-kalkulator/)
 - [Parketta és Padló Kalkulátor](https://namihome.design/hu/parketta-kalkulator/)
@@ -28,8 +29,10 @@
 - [iPad SketchUp + Ingyenes Twinmotion 1:1 VR Kurzus & Élő Konyhatervező Workshop (HU)](https://namihome.design/hu/kurzus/)
 - [Kapcsolat](https://namihome.design/hu/kapcsolat/)
 - [GYIK](https://namihome.design/hu/gyik/)
+- [Adatkezelési tájékoztató (GDPR)](https://namihome.design/hu/adatkezeles/)
 
-## Full Reference
+## Direct Contact & Full Reference
 - [Full Bilingual Knowledge Base](https://namihome.design/llms-full.txt)
-- Contact: info@namihome.design | info@namihome.hu
+- Phone / WhatsApp (Luca Thomson): +36 70 232 9444 (https://wa.me/36702329444)
+- Email: info@namihome.design | info@namihome.hu
 - Calendly: https://calendly.com/namihome-info/30min

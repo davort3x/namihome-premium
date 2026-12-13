@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kapcsolat & Ingyenes Konzultáció | Nami Home Budapest</title>
-  <meta name="description" content="Foglalj ingyenes 30 perces belsőépítészeti konzultációt vagy küldd el projekted részleteit." />
+  <title>Kapcsolat & Konzultáció (+36 70 232 9444) | Nami Home</title>
+  <meta name="description" content="Foglalj ingyenes 30 perces konzultációt, írj WhatsApp-on (+36 70 232 9444) vagy küldd el belsőépítészeti projekted részleteit." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#11100e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -22,8 +22,8 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Nami Home" />
-  <meta property="og:title" content="Kapcsolat & Ingyenes Konzultáció | Nami Home Budapest" />
-  <meta property="og:description" content="Foglalj ingyenes 30 perces belsőépítészeti konzultációt vagy küldd el projekted részleteit." />
+  <meta property="og:title" content="Kapcsolat & Konzultáció (+36 70 232 9444) | Nami Home" />
+  <meta property="og:description" content="Foglalj ingyenes 30 perces konzultációt, írj WhatsApp-on (+36 70 232 9444) vagy küldd el belsőépítészeti projekted részleteit." />
   <meta property="og:url" content="https://namihome.design/hu/kapcsolat/" />
   <meta property="og:image" content="https://namihome.design/assets/renders/open-plan-living-with-primavera-oak-5.jpg" />
   <meta property="og:locale" content="hu_HU" />
@@ -33,17 +33,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/namihome-premium/styles.css?v=13" />
+  <link rel="stylesheet" href="/namihome-premium/styles.min.css?v=14" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://namihome.design/#website",
+      "url": "https://namihome.design/hu/",
+      "name": "Nami Home",
+      "inLanguage": "hu",
+      "publisher": {
+        "@id": "https://namihome.design/#organization"
+      }
+    },
     {
       "@type": "Organization",
       "@id": "https://namihome.design/#organization",
       "name": "Nami Home",
       "url": "https://namihome.design/",
       "email": "info@namihome.hu",
+      "telephone": "+36-70-232-9444",
       "logo": "https://namihome.design/assets/brand/logo-full-light.png",
       "founder": {
         "@type": "Person",
@@ -61,10 +72,11 @@
     {
       "@type": "HomeAndConstructionBusiness",
       "@id": "https://namihome.design/#studio",
-      "name": "Nami Home — Belsőépítészet, Kulcsrakész Kivitelezés & Egyedi Asztalosmunka",
+      "name": "Nami Home — Belsőépítészet, Kulcsrakész Kivitelezés & Egyedi Konyhák",
       "url": "https://namihome.design/hu/",
       "image": "https://namihome.design/assets/renders/open-plan-living-with-primavera-oak-5.jpg",
       "email": "info@namihome.hu",
+      "telephone": "+36-70-232-9444",
       "priceRange": "$$$",
       "address": {
         "@type": "PostalAddress",
@@ -83,14 +95,23 @@
         {
           "@type": "Continent",
           "name": "Europe"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Kezdőlap",
+          "item": "https://namihome.design/hu/"
         },
         {
-          "@type": "City",
-          "name": "Dubai"
-        },
-        {
-          "@type": "Country",
-          "name": "United States"
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kapcsolat",
+          "item": "https://namihome.design/hu/kapcsolat/"
         }
       ]
     }
@@ -104,7 +125,7 @@
   <header class="site-header is-solid" id="siteHeader">
     <div class="header-inner">
       <a href="/namihome-premium/hu/" class="brand-logo" aria-label="Nami Home">
-        <img src="/namihome-premium/assets/brand/logo-full-light.png" alt="Nami Home Design" width="44" height="44" />
+        <picture><source srcset="/namihome-premium/assets/brand/logo-full-light.webp" type="image/webp" /><img src="/namihome-premium/assets/brand/logo-full-light.png" alt="Nami Home Design" width="53" height="48"  decoding="async" /></picture>
       </a>
 
       <nav class="header-nav" aria-label="Fő navigáció">
@@ -142,27 +163,34 @@
               Az első 30 perces konzultáció ingyenes. Budapesten és vonzáskörzetében a lézeres helyszíni felmérés a teljes megbízás része.
             </p>
             <div style="margin-top:2.5rem; padding-top:2rem; border-top:1px solid var(--rule-light); display:grid; gap:1.25rem;">
-              <div><p class="label-caps label-caps--dark">Stúdió</p><p style="margin-top:0.35rem;">Budapest, Magyarország · Európa · Dubaj · USA</p></div>
+              <div><p class="label-caps label-caps--dark">Stúdió & Terület</p><p style="margin-top:0.35rem;">Budapest, Magyarország · Európa</p></div>
+              <div><p class="label-caps label-caps--dark">Telefon & WhatsApp (Luca Thomson)</p><p style="margin-top:0.35rem;"><a href="tel:+36702329444" style="text-decoration:underline;">+36 70 232 9444</a> · <a href="https://wa.me/36702329444?text=Szia%20Luca%2C%20bels%C5%91%C3%A9p%C3%ADt%C3%A9szeti%20projekt%20kapcs%C3%A1n%20%C3%ADrok." target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp →</a></p></div>
               <div><p class="label-caps label-caps--dark">E-mail</p><p style="margin-top:0.35rem;"><a href="mailto:info@namihome.design" style="text-decoration:underline;">info@namihome.design</a> · <a href="mailto:info@namihome.hu" style="text-decoration:underline;">info@namihome.hu</a></p></div>
-              <div><button type="button" class="btn btn--dark" data-open-booking>30 perces Calendly hívás</button></div>
+              <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+                <button type="button" class="btn btn--dark" data-open-booking>30 perces Calendly hívás</button>
+                <a href="https://wa.me/36702329444?text=Szia%20Luca%2C%20bels%C5%91%C3%A9p%C3%ADt%C3%A9szeti%20projekt%20kapcs%C3%A1n%20%C3%ADrok." target="_blank" rel="noopener noreferrer" class="btn btn--dark-solid">WhatsApp</a>
+              </div>
             </div>
           </div>
           <div class="col-7">
-            <form id="briefForm" style="border:1px solid var(--rule-light); background:var(--paper-pure); padding:2.5rem;" novalidate>
+            <form id="briefForm" data-endpoint="" style="border:1px solid var(--rule-light); background:var(--paper-pure); padding:2.5rem;" novalidate>
               <p class="label-caps label-caps--dark" style="margin-bottom:1.5rem;">Projekt megkeresés</p>
               <div class="form-grid">
                 <div class="field"><label for="fName">Teljes név</label><input id="fName" type="text" required placeholder="Anna Kovács" /></div>
                 <div class="field"><label for="fEmail">E-mail</label><input id="fEmail" type="email" required placeholder="anna@example.com" /></div>
-                <div class="field"><label for="fLoc">Város / Ország</label><input id="fLoc" type="text" required placeholder="Budapest / Vienna / Dubai / USA" /></div>
-                <div class="field"><label for="fArea">Alapterület</label><input id="fArea" type="text" placeholder="200 m² / 2,200 sq ft" /></div>
+                <div class="field"><label for="fLoc">Város / Ország</label><input id="fLoc" type="text" required placeholder="Budapest / Diósd / Balaton / Bécs" /></div>
+                <div class="field"><label for="fArea">Alapterület</label><input id="fArea" type="text" placeholder="120–200 m²" /></div>
                 <div class="field form-full"><label for="fScope">Szolgáltatás</label><select id="fScope">
-                  <option>Teljes körű: Tervezés + Kivitelezés + Egyedi Asztalosmunka</option>
-                  <option>Nemzetközi belsőépítészet & 1:1 VR (EU / Dubaj / USA)</option>
+                  <option>Teljes körű: Tervezés (8 hét) + Kivitelezés (4–6 hó) + Egyedi Konyha</option>
+                  <option>Európai távoli belsőépítészet & 1:1 VR (8 hét)</option>
                   <option>Többmárkás forgalmazói kalkulátor partnerség</option>
                 </select></div>
                 <div class="field form-full"><label for="fNotes">Részletek</label><textarea id="fNotes"></textarea></div>
               </div>
-              <div style="margin-top:1.75rem;"><button type="submit" class="btn btn--dark-solid">Küldés</button></div>
+              <p style="margin-top:1rem; font-size:0.78rem; color:var(--ink-muted);">
+                Az űrlap elküldésével elfogadod az <a href="/namihome-premium/hu/adatkezeles/" style="text-decoration:underline;">Adatkezelési tájékoztatót (GDPR)</a>.
+              </p>
+              <div style="margin-top:1.35rem;"><button type="submit" class="btn btn--dark-solid">Küldés</button></div>
               <div id="briefFeedback" style="display:none; margin-top:1.25rem; padding:1rem; border:1px solid var(--clay); background:var(--sand); font-size:0.9rem;"></div>
             </form>
           </div>
@@ -175,9 +203,9 @@
   <footer class="site-footer">
     <div class="wrap footer-main">
       <div>
-        <img src="/namihome-premium/assets/brand/logo-full-light.png" alt="Nami Home" class="footer-logo" width="54" height="54" loading="lazy" />
+        <picture><source srcset="/namihome-premium/assets/brand/logo-full-light.webp" type="image/webp" /><img src="/namihome-premium/assets/brand/logo-full-light.png" alt="Nami Home" class="footer-logo" width="60" height="54" loading="lazy"  decoding="async" /></picture>
         <p style="margin-top:1.15rem; max-width:22rem; font-size:0.9rem; color:var(--light-55); line-height:1.7;">
-          Modern terek, kulcsrakész kivitelezés és egyedi asztalosmunkák egy kézből — Budapesttől Európán át Dubajig és az USA-ig.
+          Modern terek, kulcsrakész kivitelezés és egyedi asztalosmunkák egy kézből — Budapesten, Magyarországon és Európában.
         </p>
       </div>
       <div>
@@ -190,7 +218,9 @@
       <div>
         <p class="label-caps">Kapcsolat</p>
         <ul class="footer-list">
-          <li>Budapest, Magyarország</li>
+          <li>Budapest, Magyarország & Európa</li>
+          <li><a href="tel:+36702329444">+36 70 232 9444</a></li>
+          <li><a href="https://wa.me/36702329444?text=Szia%20Luca%2C%20bels%C5%91%C3%A9p%C3%ADt%C3%A9szeti%20projekt%20kapcs%C3%A1n%20%C3%ADrok." target="_blank" rel="noopener noreferrer">WhatsApp (Luca Thomson)</a></li>
           <li><a href="mailto:info@namihome.design">info@namihome.design</a></li>
           <li><a href="mailto:info@namihome.hu">info@namihome.hu</a></li>
           <li><a href="https://www.instagram.com/namihome_design" target="_blank" rel="noopener noreferrer">Instagram</a></li>
@@ -201,7 +231,7 @@
       </div>
     </div>
     <div class="wrap footer-bar">
-      <p>© 2026 Nami Home. Minden jog fenntartva.</p>
+      <p>© 2026 Nami Home. Minden jog fenntartva. · <a href="/namihome-premium/hu/adatkezeles/" style="text-decoration:underline; text-underline-offset:3px;">Adatkezelési tájékoztató (GDPR)</a></p>
       <p>Belsőépítészet · Kulcsrakész kivitelezés · Egyedi konyhák & asztalosmunka</p>
     </div>
   </footer>
@@ -210,13 +240,14 @@
   <div class="modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
     <div class="modal__box">
       <button type="button" class="modal__close" data-close-modal aria-label="Close">×</button>
-      <p class="label-caps label-caps--dark" style="margin-bottom:1rem;">Ingyenes · 30 perc</p>
+      <p class="label-caps label-caps--dark" style="margin-bottom:1rem;">Ingyenes · 30 perc · Tervezés 8 hét alatt</p>
       <h2 id="bkTitle" class="display-md" style="color:var(--ink);">Kezdjük el a projekted.</h2>
       <p style="margin-top:1rem; color:var(--ink-muted); font-size:0.95rem;">
-        Foglalj online videóhívást vagy budapesti stúdió-találkozót, és nézzük át az alaprajzot, a kivitelezést és az egyedi bútorokat.
+        Foglalj online videóhívást vagy budapesti stúdió-találkozót, vagy írj közvetlenül Lucának WhatsApp-on a +36 70 232 9444 számon.
       </p>
       <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:2rem;">
         <a href="https://calendly.com/namihome-info/30min" target="_blank" rel="noopener noreferrer" class="btn btn--dark-solid">Időpont foglalása (Calendly)</a>
+        <a href="https://wa.me/36702329444?text=Szia%20Luca%2C%20bels%C5%91%C3%A9p%C3%ADt%C3%A9szeti%20projekt%20kapcs%C3%A1n%20%C3%ADrok." target="_blank" rel="noopener noreferrer" class="btn btn--dark">WhatsApp · +36 70 232 9444</a>
         <a href="/namihome-premium/hu/kapcsolat/" class="btn btn--dark">Írásos megkeresés</a>
       </div>
     </div>
@@ -227,7 +258,7 @@
     <button type="button" class="modal__close" data-close-modal aria-label="Close" style="color:var(--paper-pure); border-color:rgba(246,242,234,0.35);">×</button>
     <button type="button" class="lb-nav lb-nav--prev" id="lbPrev" aria-label="Previous">‹</button>
     <div class="modal__lightbox">
-      <img id="lightboxImg" src="" alt="" style="max-height:80vh; margin-inline:auto; object-fit:contain;" />
+      <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Nami Home architectural preview" width="1588" height="991" style="max-height:80vh; width:auto; margin-inline:auto; object-fit:contain;" />
       <div style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-75);">
         <span id="lightboxCap"></span>
         <span id="lightboxCounter" class="tabular"></span>
@@ -236,7 +267,7 @@
     <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="Next">›</button>
   </div>
 
-  <script src="/namihome-premium/app.js?v=8" defer></script>
+  <script src="/namihome-premium/app.min.js?v=9" defer></script>
   
 </body>
 </html>

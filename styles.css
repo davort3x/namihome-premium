@@ -5,14 +5,6 @@
    Zero frameworks, instant load, 100% static crawlable HTML + SEO/GEO.
    ========================================================================== */
 
-@font-face {
-  font-family: 'Clear Sans';
-  src: url('./assets/fonts/ClearSans-Regular.woff') format('woff');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   /* Architectural Dark Gallery + Warm Alabaster Palette */
   --dark: #0c0b0a;
@@ -35,7 +27,7 @@
   --rule-dark: rgba(246, 242, 234, 0.14);
   --rule-light: rgba(23, 21, 19, 0.14);
 
-  --font-sans: 'Outfit', 'Clear Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -64,7 +56,8 @@ body.theme-light {
   color: var(--ink);
 }
 
-img, picture, svg { display: block; max-width: 100%; }
+img, svg { display: block; max-width: 100%; }
+picture { display: contents; }
 button, input, select, textarea { font: inherit; color: inherit; }
 a { color: inherit; text-decoration: none; }
 [hidden] { display: none !important; }
@@ -1723,8 +1716,47 @@ a { color: inherit; text-decoration: none; }
   .arch-input { min-height: 38px; font-size: 16px; }
 }
 
+/* Mid-Gallery Quiet Conversion Bridge (/projects/) */
+.gallery-cta-bridge {
+  grid-column: 1 / -1;
+  margin-block: 1.75rem;
+  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.75rem);
+  background: linear-gradient(135deg, #1b1815 0%, #13110f 100%);
+  border: 1px solid rgba(181, 152, 122, 0.28);
+  border-top: 2px solid #b5987a;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+/* Legal / GDPR Privacy Page Prose */
+.legal-prose {
+  max-width: 50rem;
+  display: grid;
+  gap: 2rem;
+}
+.legal-prose h2 {
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+}
+.legal-prose p, .legal-prose li {
+  font-size: 0.95rem;
+  line-height: 1.78;
+  color: var(--ink-muted);
+}
+.legal-prose ul {
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
 @media print {
-  .site-header, .site-footer, .no-print, .guide-band, .course-bridge, .seo-calc-nav, .pro-drawer, .cookie-bar, .post-export-toast { display: none !important; }
+  .site-header, .site-footer, .no-print, .guide-band, .course-bridge, .seo-calc-nav, .pro-drawer, .cookie-bar, .post-export-toast, .gallery-cta-bridge { display: none !important; }
   body, .atelier-band { background: #fff !important; color: #111 !important; padding: 0 !important; }
   .atelier-grid { display: block !important; padding-top: 0 !important; }
   .atelier-left { display: none !important; }
