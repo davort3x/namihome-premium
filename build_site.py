@@ -179,7 +179,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  {preload_tag}<link rel="stylesheet" href="/styles.css?v=9" />
+  {preload_tag}<link rel="stylesheet" href="/styles.css?v=10" />
   <script type="application/ld+json">
 {json_ld}
   </script>
@@ -970,7 +970,7 @@ def page_calculator(lang):
     '''
     title = "Nami Studio Spec — Prémium Burkolat, Padló & Tapéta Anyagkalkulátor | Nami Home" if is_hu else "Nami Studio Spec — Tile, Stone, Floors & Wallpaper Material Estimator | Nami Home"
     desc = "Ingyenes, többmárkás belsőépítészeti burkolat-, kő-, padló- és tapétakalkulátor élő fektetési tervrajzzal és PDF specifikációval." if is_hu else "Free luxury architectural tile, stone, floors, and wallpaper estimator with live laying schematic, Metric/Imperial units, and multi-brand showroom mode."
-    return render_shell('calculator', lang, title, desc, body, solid_header=True, extra_scripts='<script src="/calculator.js?v=8" defer></script>')
+    return render_shell('calculator', lang, title, desc, body, solid_header=True, extra_scripts='<script src="/calculator.js?v=9" defer></script>')
 
 
 

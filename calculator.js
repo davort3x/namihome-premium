@@ -15,7 +15,7 @@
   const T = LANG === 'hu' ? {
     tileDisc: 'Burkolat & Kő', floorDisc: 'Padló', wpDisc: 'Tapéta',
     boxes: 'doboz', packs: 'csomag', rolls: 'tekercs', pcs: 'db', strips: 'sáv',
-    len: 'Hosszúság', wid: 'Szélesség', ded: 'Levonás', doors: 'Ajtók', wallW: 'Fal hossza', ceilH: 'Belmagasság', openW: 'Nyílások',
+    len: 'Hosszúság', wid: 'Szélesség', ded: 'Levonás', doors: 'Ajtók', wallW: 'Fal hossza', ceilH: 'Belmagasság', openW: 'Ajtó / Ablak',
     netArea: 'Nettó felület', grossArea: 'Bruttó felület', estPcs: 'Becsült lapszám', adh: 'Flex ragasztó (S1)', grout: 'Fugázó',
     skirting: 'Szegélyléc (+10%)', msGlue: 'Padlóragasztó (MS)', underlay: 'Alátétfólia (úsztatott)',
     match: 'Mintaillesztés', dropH: 'Sáv vágási magasság', dropsRoll: 'Sáv / tekercs', paste: 'Tapétaragasztó', pasteU: 'csomag',
@@ -26,7 +26,7 @@
   } : {
     tileDisc: 'Tile & Stone', floorDisc: 'Floors', wpDisc: 'Wallpaper',
     boxes: 'boxes', packs: 'packs', rolls: 'rolls', pcs: 'pcs', strips: 'strips',
-    len: 'Length', wid: 'Width', ded: 'Deductions', doors: 'Doorways', wallW: 'Wall Width', ceilH: 'Ceiling Height', openW: 'Openings',
+    len: 'Length', wid: 'Width', ded: 'Deductions', doors: 'Doorways', wallW: 'Wall Width', ceilH: 'Ceiling Height', openW: 'Doors / Windows',
     netArea: 'Net Surface Area', grossArea: 'Gross Area', estPcs: 'Estimated Tile Count', adh: 'Flex Adhesive (S1)', grout: 'Rectified Grout',
     skirting: 'Skirting / Baseboard (+10%)', msGlue: 'MS-Polymer Adhesive', underlay: 'Acoustic Underlayment',
     match: 'Pattern Match', dropH: 'Cut Drop Height', dropsRoll: 'Drops / Roll', paste: 'Wallpaper Paste', pasteU: 'pack(s)',
