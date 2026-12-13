@@ -1,0 +1,16 @@
+{
+  "name": "Nami Home — Studio Spec Material Calculator",
+  "short_name": "Nami Spec",
+  "description": "Architectural tile, stone, flooring & wallpaper calculator with live laying schematics and multi-brand showroom BOM.",
+  "start_url": "./hu/anyagkalkulator/",
+  "display": "standalone",
+  "background_color": "#11100e",
+  "theme_color": "#11100e",
+  "icons": [
+    {
+      "src": "./assets/brand/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

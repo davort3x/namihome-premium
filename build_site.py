@@ -13,15 +13,19 @@ ROOT = Path('/home/antigravity/namihome-premium')
 DOMAIN = 'https://namihome.design'
 
 ROUTES = [
-    ('home',         '/',               '/hu/',                           'Home',                'Kezdőlap'),
-    ('about',        '/about/',         '/hu/rolunk/',                    'Studio',              'Rólunk'),
-    ('projects',     '/projects/',      '/hu/projektek/',                 'Projects',            'Munkáink'),
-    ('design_build', '/design-build/',  '/hu/tervezes-es-kivitelezes/',   'Design & Build',      'Kivitelezés'),
-    ('services',     '/services/',      '/hu/szolgaltatasok/',            'Services',            'Szolgáltatások'),
-    ('process',      '/process/',       '/hu/folyamat/',                  'Process',             'Folyamat'),
-    ('calculator',   '/calculator/',    '/hu/anyagkalkulator/',           'Calculator',          'Kalkulátor'),
-    ('faq',          '/faq/',           '/hu/gyik/',                      'FAQ',                 'GYIK'),
-    ('contact',      '/contact/',       '/hu/kapcsolat/',                 'Contact',             'Kapcsolat'),
+    ('home',         '/',                      '/hu/',                           'Home',                 'Kezdőlap'),
+    ('about',        '/about/',                '/hu/rolunk/',                    'Studio',               'Rólunk'),
+    ('projects',     '/projects/',             '/hu/projektek/',                 'Projects',             'Munkáink'),
+    ('design_build', '/design-build/',         '/hu/tervezes-es-kivitelezes/',   'Design & Build',       'Kivitelezés'),
+    ('services',     '/services/',             '/hu/szolgaltatasok/',            'Services',             'Szolgáltatások'),
+    ('process',      '/process/',              '/hu/folyamat/',                  'Process',              'Folyamat'),
+    ('calculator',   '/calculator/',           '/hu/anyagkalkulator/',           'Calculator',           'Kalkulátor'),
+    ('calc_tile',    '/tile-calculator/',      '/hu/csempe-kalkulator/',         'Tile Calculator',      'Csempe kalkulátor'),
+    ('calc_floor',   '/flooring-calculator/',  '/hu/parketta-kalkulator/',       'Flooring Calculator',  'Parketta kalkulátor'),
+    ('calc_wp',      '/wallpaper-calculator/', '/hu/tapeta-kalkulator/',         'Wallpaper Calculator', 'Tapéta kalkulátor'),
+    ('course',       '/sketchup-course/',      '/hu/sketchup-kurzus/',           'SketchUp Course',      'SketchUp Kurzus'),
+    ('faq',          '/faq/',                  '/hu/gyik/',                      'FAQ',                  'GYIK'),
+    ('contact',      '/contact/',              '/hu/kapcsolat/',                 'Contact',              'Kapcsolat'),
 ]
 ROUTE_MAP = {k: {'en': en, 'hu': hu, 'en_nav': en_n, 'hu_nav': hu_n} for k, en, hu, en_n, hu_n in ROUTES}
 
@@ -133,15 +137,17 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
         graph.extend(extra_graph)
     json_ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
 
-    # Top nav keeps a clean 6-link luxury exhibition hierarchy (Contact is the right outlined button!)
-    top_keys = ['home', 'about', 'projects', 'design_build', 'services', 'calculator']
+    # Top nav keeps a clean luxury exhibition hierarchy (Contact is the right outlined button!)
+    top_keys = ['home', 'about', 'projects', 'design_build', 'calculator', 'course'] if is_hu else ['home', 'about', 'projects', 'design_build', 'services', 'calculator']
+    calc_keys = {'calculator', 'calc_tile', 'calc_floor', 'calc_wp'}
     nav_html = "".join(
-        f'<a href="{ROUTE_MAP[k]["hu" if is_hu else "en"]}"{" class=\"is-active\"" if k == route_key else ""}>{ROUTE_MAP[k]["hu_nav" if is_hu else "en_nav"]}</a>'
+        f'<a href="{ROUTE_MAP[k]["hu" if is_hu else "en"]}"{" class=\"is-active\"" if (k == route_key or (k == "calculator" and route_key in calc_keys)) else ""}>{ROUTE_MAP[k]["hu_nav" if is_hu else "en_nav"]}</a>'
         for k in top_keys
     )
+    mob_keys = ['home', 'about', 'projects', 'design_build', 'services', 'process', 'calculator', 'calc_tile', 'calc_floor', 'calc_wp', 'course', 'faq', 'contact']
     mob_html = "".join(
         f'<a href="{ROUTE_MAP[k]["hu" if is_hu else "en"]}">{ROUTE_MAP[k]["hu_nav" if is_hu else "en_nav"]}</a>'
-        for k, *_ in ROUTES
+        for k in mob_keys
     )
 
     preload_tag = (
@@ -157,8 +163,13 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <title>{title}</title>
   <meta name="description" content="{description}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <meta name="theme-color" content="#0c0b0a" />
+  <meta name="theme-color" content="#11100e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nami Spec" />
   <link rel="icon" type="image/png" href="/assets/brand/favicon.png" />
+  <link rel="apple-touch-icon" href="/assets/brand/favicon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
 
   <link rel="canonical" href="{canonical}" />
   <link rel="alternate" hreflang="en" href="{en_url}" />
@@ -179,7 +190,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  {preload_tag}<link rel="stylesheet" href="/styles.css?v=10" />
+  {preload_tag}<link rel="stylesheet" href="/styles.css?v=11" />
   <script type="application/ld+json">
 {json_ld}
   </script>
@@ -757,8 +768,183 @@ def page_contact(lang):
     return render_shell('contact', lang, title, desc, body, solid_header=True)
 
 
-def page_calculator(lang):
+CALC_SEO_META = {
+    'hub': {
+        'route': 'calculator', 'tab': 'tile',
+        'hu_h1': '<strong style="font-weight:500;">Anyag</strong>kalkulátor.',
+        'en_h1': '<strong style="font-weight:500;">Material</strong> Estimator.',
+        'hu_title': 'Anyagkalkulátor — Csempe, Parketta & Tapéta Mennyiség Számítás | Nami Home',
+        'en_title': 'Architectural Material Estimator — Tile, Stone, Floors & Wallpaper | Nami Home',
+        'hu_desc': 'Ingyenes, többmárkás csempe-, kő-, parketta- és tapéta kalkulátor élő fektetési tervrajzzal, vágási ráhagyással, HUF/EUR/USD árazással és PDF specifikációval.',
+        'en_desc': 'Free luxury architectural tile, stone, flooring, and wallpaper estimator with live laying schematic, cut-loss waste rules, HUF/EUR/USD budgets, and white-label PRO PDF export.',
+        'hu_guide_title': 'Hogyan számolj pontos burkolat-, parketta- és tapétamennyiséget?',
+        'en_guide_title': 'How Architects Calculate Exact Tile, Flooring & Wallpaper Quantities',
+        'hu_guide_lead': 'A legtöbb felújítási többletköltség két hibából ered: vagy túl kevés anyagot rendelnek (és az utórendelt doboz más kaliberű/árnyalatú lesz), vagy a vágási ráhagyást hasraütésre adják meg. Az alábbi táblázat a Nami Home kivitelezési szabványait foglalja össze.',
+        'en_guide_lead': 'Most site delays come from under-ordering (resulting in mismatched dye lots or calibers) or guessing cut-loss percentages. Below are Nami Home’s exact architectural estimating standards used across Budapest, Europe, Dubai, and the USA.',
+        'hu_table': [
+            ('Hálós csempe / járólap (60×60)', '+10%', '5,0 kg/m² S1 ragasztó · 1–2 mm fuga'),
+            ('Nagylapos kő / gres (60×120 – 120×260)', '+15%', '6,5 kg/m² S1/S2 flex ragasztó (kétoldali kenés)'),
+            ('Svédpadló / laminált / SPC padló', '+8–10%', '1,25 kg/m² MS-polimer vagy alátétfólia + 10% szegély'),
+            ('Halszálka & Francia halszálka parketta', '+15–18%', 'Teljes telibe ragasztás MS-polimerrel · aljzatkiegyenlítő'),
+            ('Tapéta (illesztésmentes vs. 53 cm rapport)', '+10–25%', 'Belmagasság + 10 cm ráhagyás, rapportra kerekítve')
+        ],
+        'en_table': [
+            ('Straight Grid Ceramic / Porcelain (60×60)', '+10%', '5.0 kg/m² S1 flex adhesive · 2 mm rectified joint'),
+            ('Large-Format Stone / Slab (60×120 – 120×260)', '+15%', '6.5 kg/m² S1/S2 adhesive (back-buttered)'),
+            ('Wide Oak Plank / Engineered / SPC', '+8–10%', '1.25 kg/m² MS-polymer or acoustic underlay + 10% skirting'),
+            ('Herringbone & 45° French Chevron Parquet', '+15–18%', 'Full-trowel MS-polymer glue-down · 3 mm leveling screed'),
+            ('Wallpaper (Free Match vs. 53 cm Repeat)', '+10–25%', 'Ceiling height + 10 cm trim rounded to pattern repeat')
+        ],
+        'hu_faqs': [
+            ('Hány százalék vágási ráhagyással érdemes csempét és parkettát rendelni?', 'Egyenes hálós burkolásnál 10%, nagyformátumú (60×120, 120×120, 120×260 cm) lapoknál 15%, halszálka vagy francia halszálka fektetésnél 15–18% vágási ráhagyás ajánlott, egész dobozra felfelé kerekítve.'),
+            ('Miért fontos egész dobozra kerekíteni és egy tételben megrendelni?', 'A kerámia- és kőgyártók minden gyártási szériát külön tónus- és kaliberkóddal látnak el. Ha 2 doboz hiányzik a végén, az utórendelt lap árnyalatban vagy 1–2 mm méretben eltérhet.'),
+            ('Hogyan működik a Nami Studio PRO mód?', 'A Nami Studio PRO mód Luca magyar nyelvű SketchUp belsőépítész kurzusának hallgatói számára ingyenes: feloldja a saját logós PDF specifikációt, a teljes építési kémiát (mélyalapozó, folyékony fólia, aljzatkiegyenlítő) és a többhelyiséges mentést.')
+        ],
+        'en_faqs': [
+            ('How much cut-loss waste should I add for tiles, parquet, and wallpaper?', 'Add 10% for straight grid tiles or staggered planks, 15% for large-format slabs (60×120 to 120×260 cm) or herringbone, and 18% for 45° French Chevron. Always round up to full manufacturer boxes.'),
+            ('Why does Nami Studio Spec calculate adhesive, grout, and skirting automatically?', 'Under-ordering S1 flexible adhesive or forgetting +10% mitre waste on baseboards halts installation crews. Our estimator calculates trade-accurate site consumables alongside boxes and rolls.'),
+            ('Can multi-brand tile and flooring showrooms use this calculator for free?', 'Yes. Any multi-brand distributor can launch a co-branded showroom URL (?partner=ShowroomName) or paste our 1-line iframe embed directly onto their website at zero cost.')
+        ]
+    },
+    'tile': {
+        'route': 'calc_tile', 'tab': 'tile',
+        'hu_h1': '<strong style="font-weight:500;">Csempe</strong> &amp; Burkolat Kalkulátor.',
+        'en_h1': '<strong style="font-weight:500;">Tile &amp; Stone</strong> Calculator.',
+        'hu_title': 'Csempe Kalkulátor 2026 — Doboz, Vágási Ráhagyás, Ragasztó & Fuga Számítás | Nami Home',
+        'en_title': 'Tile & Natural Stone Calculator — Exact Boxes, Cut Loss, Adhesive & Grout | Nami Home',
+        'hu_desc': 'Ingyenes csempe és járólap kalkulátor: pontos dobozszám, 60×120 és 120×260 nagylap ráhagyás, S1 flex csemperagasztó (kg/zsák), fugázó és élő fektetési tervrajz.',
+        'en_desc': 'Architectural tile and natural stone estimator with live laying blueprint: exact boxes, 60×120 & 120×260 slab waste, S1 adhesive bags, and rectified grout weight.',
+        'hu_guide_title': 'Csempe és járólap mennyiség számítás — Belsőépítész útmutató',
+        'en_guide_title': 'Architectural Tile & Slab Estimating Guide',
+        'hu_guide_lead': 'A pontos csempe- és kőrendelés képlete: Nettó felület (Hossz × Szélesség − Levonások) × (1 + vágási ráhagyás), majd felfelé kerekítés a gyártó dobozkihozatalára. Nagyformátumú gresnél kétoldali ragasztókenéssel (6,5 kg/m²) számolunk.',
+        'en_guide_lead': 'Exact tile ordering formula: Net Area (Length × Width − Deductions) × (1 + Laying Pattern Waste), rounded up to whole manufacturer boxes. Slabs 100 cm+ require back-buttering at 6.5 kg/m² of S1/S2 adhesive.',
+        'hu_table': [
+            ('Hálós fektetés (60×60 cm)', '+10%', '5,0 kg/m² S1 ragasztó · 25 kg zsák = ~5 m²'),
+            ('Félkötés / Running bond (30×60, 10×30)', '+12%', '5,0 kg/m² S1 ragasztó · távtartó ékrendszer'),
+            ('Nagylapos gres / kő (60×120, 120×260)', '+15%', '6,5 kg/m² S1/S2 flex ragasztó (kétoldali kenés)'),
+            ('Halszálka csempe / Zellige (10×30)', '+18%', '5,0 kg/m² · magasabb fugafogyás (2–3 mm)')
+        ],
+        'en_table': [
+            ('Straight Grid (60×60 cm / 24×24")', '+10%', '5.0 kg/m² S1 adhesive · ~5 m² per 25 kg bag'),
+            ('Running Bond / Offset (10×30 – 30×60)', '+12%', '5.0 kg/m² S1 adhesive · leveling clips'),
+            ('Large-Format Slab (60×120 – 120×260)', '+15%', '6.5 kg/m² S1/S2 adhesive (back-buttered)'),
+            ('Herringbone / Zellige (10×30 cm)', '+18%', '5.0 kg/m² adhesive · higher grout demand')
+        ],
+        'hu_faqs': [
+            ('Hány százalék ráhagyás kell csempére és járólapra?', 'Egyenes hálós rakásnál 10%, félkötésnél 12%, 60×120 cm vagy nagyobb nagylapoknál 15%, halszálka vagy diagonál burkolásnál 18% ráhagyás a biztonságos belsőépítészeti norma.'),
+            ('Mennyi csemperagasztó kell 1 m² burkolathoz?', 'Standard 30×60 vagy 60×60 cm lapokhoz átlagosan 5 kg/m² flexibilis (C2TE S1) ragasztó szükséges. 60×120 cm feletti nagylapoknál a kétoldali kenés miatt 6,5 kg/m²-rel érdemes számolni.'),
+            ('Hogyan számoljuk ki a szükséges fugázó mennyiségét?', 'A fugázó igény a lapmérettől, a lapvastagságtól (ált. 9–10 mm) és a fugaszélességtől (rektifikált lapnál 1,5–2 mm) függ. Kisebb 10×30 cm csempénél akár 4–5× több fuga fogy, mint 120×120 cm lapnál.'),
+            ('Szükséges-e folyékony fólia (kent vízszigetelés) a fürdőszobába?', 'Igen: zuhanyzóban a teljes falmagasságban és padlón, a fürdő többi részén padlón + 15 cm felhajtással 2 rétegben (~1,4 kg/m²) kötelező. A Nami Studio PRO mód ezt automatikusan kiszámolja.')
+        ],
+        'en_faqs': [
+            ('What waste factor should I use for 60×120 cm or 120×260 cm porcelain slabs?', 'Always allow at least 15% cut-loss waste for large-format slabs—especially when aligning stone veining across corners, shower niches, and mitred edges.'),
+            ('How many 25 kg bags of flexible tile adhesive do I need?', 'Divide total ordered m² by 5 for standard tiles (5 kg/m²) or by 3.8 for large slabs requiring back-buttering (6.5 kg/m²), then round up to full 25 kg bags.'),
+            ('Does the calculator work for both metric (m²) and imperial (sq ft)?', 'Yes—toggle m² / ft² in the top command bar to convert dimensions, box yields, adhesive weights (kg/lb), and pricing (HUF/EUR/USD) instantly.')
+        ]
+    },
+    'floor': {
+        'route': 'calc_floor', 'tab': 'floor',
+        'hu_h1': '<strong style="font-weight:500;">Parketta</strong> &amp; Padló Kalkulátor.',
+        'en_h1': '<strong style="font-weight:500;">Flooring &amp; Parquet</strong> Calculator.',
+        'hu_title': 'Parketta Kalkulátor 2026 — Halszálka, Francia Halszálka, Szegélyléc & Ragasztó | Nami Home',
+        'en_title': 'Flooring & Parquet Calculator — Herringbone, French Chevron, Skirting & Glue | Nami Home',
+        'hu_desc': 'Ingyenes parketta, svédpadló, laminált és SPC padló kalkulátor: pontos csomagszám, halszálka és 45° francia halszálka ráhagyás, szegélyléc folyóméter és MS ragasztó.',
+        'en_desc': 'Free architectural flooring & engineered oak calculator: exact packs, Herringbone & 45° French Chevron cut loss, baseboard/skirting linear meters (+10% mitre), and MS wood adhesive.',
+        'hu_guide_title': 'Parketta és padló mennyiség számítás — Szakmai alapelvek',
+        'en_guide_title': 'Wood, Parquet & SPC Flooring Estimating Guide',
+        'hu_guide_lead': 'A padlóburkolatnál nem elég a szoba alapterülete: hozzá kell adni a beugrókat és gardróbfülkéket, a fektetési irány szerinti vágási veszteséget (+8%–18%), valamint a szegélyléc folyóméterét (+10% gérvágási ráhagyással, az ajtónyílások levonásával).',
+        'en_guide_lead': 'Accurate flooring schedules include alcoves and wardrobes, pattern-specific cut waste (+8% to +18%), skirting/baseboards (+10% for mitred corners minus doorway widths), and MS-polymer adhesive or acoustic underlay.',
+        'hu_table': [
+            ('Svédpadló / Wide Plank / SPC', '+8%', 'Úsztatva alátétfólia (15 m²/tekercs) vagy 1,25 kg/m² MS ragasztó'),
+            ('Kötésben fektetett parketta / laminált', '+10%', 'Minimális vágási veszteség · tágulási hézag 8–10 mm'),
+            ('Klasszikus 90° halszálka parketta', '+15%', 'Telibe ragasztás MS-polimerrel (15 kg vödör = ~12 m²)'),
+            ('45° Francia halszálka (Chevron)', '+18%', 'B + J oldalas csomagok · precíz aljzatkiegyenlítés szükséges')
+        ],
+        'en_table': [
+            ('Wide Oak Plank / SPC Click', '+8%', 'Acoustic underlay (15 m²/roll) or 1.25 kg/m² MS-polymer glue'),
+            ('Staggered Engineered Wood', '+10%', 'Low cut loss · 8–10 mm perimeter expansion gap'),
+            ('90° Classic Herringbone', '+15%', 'Full glue-down with MS-polymer (15 kg bucket = ~12 m²)'),
+            ('45° French Chevron Parquet', '+18%', 'Balanced Left/Right packs · 3 mm leveling screed advised')
+        ],
+        'hu_faqs': [
+            ('Mennyi ráhagyással kell számolni francia halszálka és halszálka parkettánál?', 'Klasszikus 90°-os halszálkánál 15%, 45°-os francia halszálkánál (Chevron) 18% vágási ráhagyással kell kalkulálni a fal menti ferde vágások és a balos/jobbos elemek egyensúlya miatt.'),
+            ('Hogyan számoljuk ki a szegélyléc mennyiségét?', 'A szoba kerületéből (2 × (hossz + szélesség)) levonjuk az ajtónyílásokat (átlag 0,9 m/ajtó), majd +10% gérvágási és illesztési ráhagyást adunk hozzá.'),
+            ('Padlófűtés esetén ragasztani vagy úsztatni érdemes a parkettát?', 'Padlófűtésnél egyértelműen a telibe ragasztás (rugalmas MS-polimer ragasztóval, ~1,25 kg/m²) ajánlott, mert így nincs légrés, jobb a hőátadás és halkabb a járáskomfort.')
+        ],
+        'en_faqs': [
+            ('How much extra flooring do I need for French Chevron vs. Wide Plank?', 'Order +8% to +10% for straight wide planks or SPC, +15% for classic Herringbone, and +18% for 45° French Chevron due to angled perimeter cuts and left/right plank pairing.'),
+            ('How is skirting / baseboard length calculated?', 'We compute room perimeter 2 × (Length + Width), subtract 0.9 m per doorway, and add +10% for 45° mitre cuts and offcuts.'),
+            ('How much MS-polymer parquet adhesive is required per m²?', 'Allow ~1.25 kg/m² (one 15 kg bucket covers roughly 12 m²). Glue-down installation is strongly recommended over underfloor heating for optimal thermal transfer.')
+        ]
+    },
+    'wp': {
+        'route': 'calc_wp', 'tab': 'wp',
+        'hu_h1': '<strong style="font-weight:500;">Tapéta</strong> Kalkulátor.',
+        'en_h1': '<strong style="font-weight:500;">Wallpaper</strong> Calculator.',
+        'hu_title': 'Tapéta Kalkulátor 2026 — Hány Tekercs Tapéta Kell? Mintaillesztéssel | Nami Home',
+        'en_title': 'Wallpaper Roll Calculator — Exact Rolls, Pattern Repeat & Half-Drop | Nami Home',
+        'hu_desc': 'Ingyenes tapéta mennyiség kalkulátor: pontos tekercsszám, belmagasság, 53/70/106 cm tekercsszélesség, egyenes és eltolt (half-drop) mintaillesztés, tapétaragasztó.',
+        'en_desc': 'Free architectural wallpaper calculator: exact roll count for 53 cm Euro, 70 cm Wide & 106 cm Belgian linen rolls with Straight Match and Half-Drop pattern repeat math.',
+        'hu_guide_title': 'Hány tekercs tapéta kell? — Mintaillesztés és sávszámítás',
+        'en_guide_title': 'How to Calculate Exact Wallpaper Rolls with Pattern Repeat',
+        'hu_guide_lead': 'A tapétát soha nem szabad egyszerűen m²-re osztani! Sávonként kell számolni: minden sáv hossza a belmagasság + 10 cm vágási ráhagyás, amelyet egyenes vagy eltolt (half-drop) mintaillesztésnél a rapport (mintaismétlődés) többszörösére kell felkerekíteni.',
+        'en_guide_lead': 'Never divide wall area by roll area—wallpaper is installed in full vertical drops. Each drop equals Ceiling Height + 10 cm trim, rounded up to the pattern repeat multiple (plus half a repeat for half-drop matches).',
+        'hu_table': [
+            ('Euro tekercs (53 cm × 10,05 m)', '3 sáv / tekercs', '2,80 m belmagasságnál illesztésmentes tapétánál'),
+            ('Széles dizájntapéta (70 cm × 10,05 m)', '2–3 sáv / tekercs', 'Prémium olasz és belga kollekcióknál gyakori'),
+            ('Textil / len falburkolat (106 cm × 10,05 m)', '3 sáv / tekercs', 'Kevesebb illesztés, nagyobb falfelület / tekercs'),
+            ('Eltolt mintaillesztés (Half-drop 53–64 cm)', '2 sáv / tekercs', 'Jelentősen csökkenti a tekercsből kihozható sávokat!')
+        ],
+        'en_table': [
+            ('Standard Euro Roll (53 cm × 10.05 m)', '3 drops / roll', 'At 2.80 m ceiling height with free match'),
+            ('Wide Designer Roll (70 cm × 10.05 m)', '2–3 drops / roll', 'Common for Italian & European architectural prints'),
+            ('Belgian Linen / Textile (106 cm × 10.05 m)', '3 drops / roll', 'Fewer seams, wider architectural coverage per roll'),
+            ('Half-Drop Repeat (53–64 cm)', '2 drops / roll', 'Significantly increases drop length—never estimate by m²')
+        ],
+        'hu_faqs': [
+            ('Mit jelent az „Ajtó / Ablak” mező a tapéta kalkulátorban?', 'A teljes belmagasságú ajtók és nagy üvegfelületek együttes szélességét (méterben), amit a kalkulátor levon a fal hosszából. Kisebb ablakokat nem érdemes levonni, mert felettük és alattuk is tapétázni kell.'),
+            ('Miért fogy több tekercs eltolt (half-drop) mintaillesztésnél?', 'Mert a szomszédos sávot fél rapporttal eltolva kell illeszteni, így egy 10,05 m-es tekercsből 2,85 m belmagasságnál gyakran csak 2 teljes sáv jön ki 3 helyett.'),
+            ('Miért kell minden tekercset egy gyártási számból (batch) rendelni?', 'A különböző festési szériák között szemmel látható tónuseltérés lehet. Mindig érdemes +1 tartalék tekercset egy tételben megrendelni.')
+        ],
+        'en_faqs': [
+            ('What should I enter in the “Doors / Windows” field?', 'Enter the combined width of full-height doorways or floor-to-ceiling glass walls. For smaller standard windows where wallpaper runs above and below, leave it at 0.'),
+            ('Why does Half-Drop pattern repeat require more rolls?', 'Every alternate strip shifts vertically by half the repeat distance, often reducing a 10.05 m roll from 3 usable drops down to 2 drops on ceilings above 2.75 m.'),
+            ('How many packs of wallpaper paste do I need?', 'One standard pack of premium non-woven / heavy-duty paste covers roughly 4–5 standard rolls (around 22–25 m² of wall area).')
+        ]
+    }
+}
+
+
+def page_calculator(lang, preset='hub'):
     is_hu = lang == 'hu'
+    meta = CALC_SEO_META[preset]
+    route_key = meta['route']
+    default_tab = meta['tab']
+
+    # Build Architect Guide Table + FAQ HTML (below the fold — keeps cockpit 100% pure!)
+    table_rows = meta['hu_table'] if is_hu else meta['en_table']
+    faqs = meta['hu_faqs'] if is_hu else meta['en_faqs']
+    table_html = "".join(
+        f'<tr><td style="font-weight:500;">{a}</td><td class="tabular" style="color:var(--clay-deep); font-weight:500; white-space:nowrap;">{b}</td><td style="color:var(--ink-muted);">{c}</td></tr>'
+        for a, b, c in table_rows
+    )
+    faq_html = "".join(
+        f'<details class="faq-item"{" open" if i == 0 else ""}><summary>{q}</summary><p class="faq-item__body">{a}</p></details>'
+        for i, (q, a) in enumerate(faqs)
+    )
+
+    # Cross-links between all 4 SEO calculator URLs
+    calc_links = [
+        ('calculator', 'Összesített kalkulátor' if is_hu else 'All-in-One Hub'),
+        ('calc_tile',  'Csempe kalkulátor' if is_hu else 'Tile & Stone Calculator'),
+        ('calc_floor', 'Parketta kalkulátor' if is_hu else 'Flooring & Parquet Calculator'),
+        ('calc_wp',    'Tapéta kalkulátor' if is_hu else 'Wallpaper Calculator'),
+    ]
+    seo_nav_html = "".join(
+        f'<a href="{ROUTE_MAP[k]["hu" if is_hu else "en"]}"{" class=\"is-current\"" if k == route_key else ""}>{lbl}</a>'
+        for k, lbl in calc_links
+    )
+
     body = f'''
     <div id="partnerBanner" style="display:none; margin-top:74px; background:#161411; color:#e7e0d4; border-bottom:1px solid rgba(181,152,122,0.35); padding:0.7rem 0;">
       <div class="wrap" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.75rem; font-size:0.68rem; letter-spacing:0.22em; text-transform:uppercase;">
@@ -767,28 +953,69 @@ def page_calculator(lang):
       </div>
     </div>
 
-    <section class="atelier-band" id="calculator-app">
+    <section class="atelier-band" id="calculator-app" data-default-tab="{default_tab}">
       <div class="wrap">
         <!-- Unified Single-Row Command Bar (Zero Dead Space) -->
         <div class="atelier-head">
-          <div style="display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap;">
-            <h1 style="font-size:clamp(1.45rem, 2.2vw, 1.95rem); font-weight:200; letter-spacing:-0.025em; line-height:1.1; color:#e7e0d4;">
-              {'<strong style="font-weight:500;">Anyag</strong>kalkulátor.' if is_hu else '<strong style="font-weight:500;">Material</strong> Estimator.'}
+          <div style="display:flex; align-items:baseline; gap:0.9rem; flex-wrap:wrap;">
+            <h1 style="font-size:clamp(1.38rem, 2.1vw, 1.9rem); font-weight:200; letter-spacing:-0.025em; line-height:1.1; color:#e7e0d4;">
+              {meta['hu_h1'] if is_hu else meta['en_h1']}
             </h1>
-            <span style="font-size:0.62rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--clay);">Nami Studio Spec</span>
+            <span style="font-size:0.6rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--clay);">Nami Studio Spec</span>
           </div>
 
           <div class="atelier-toolbar no-print">
             <div class="disc-tabs" role="tablist">
-              <button type="button" class="disc-tab is-active" data-calc-tab="tile" role="tab" aria-selected="true"><span class="disc-tab__num">01</span><span class="disc-tab__lbl">{'Burkolat & Kő' if is_hu else 'Tile & Stone'}</span></button>
-              <button type="button" class="disc-tab" data-calc-tab="floor" role="tab" aria-selected="false"><span class="disc-tab__num">02</span><span class="disc-tab__lbl">{'Padló' if is_hu else 'Floors'}</span></button>
-              <button type="button" class="disc-tab" data-calc-tab="wp" role="tab" aria-selected="false"><span class="disc-tab__num">03</span><span class="disc-tab__lbl">{'Tapéta' if is_hu else 'Wallpaper'}</span></button>
+              <button type="button" class="disc-tab{' is-active' if default_tab == 'tile' else ''}" data-calc-tab="tile" role="tab" aria-selected="{'true' if default_tab == 'tile' else 'false'}"><span class="disc-tab__num">01</span><span class="disc-tab__lbl">{'Burkolat & Kő' if is_hu else 'Tile & Stone'}</span></button>
+              <button type="button" class="disc-tab{' is-active' if default_tab == 'floor' else ''}" data-calc-tab="floor" role="tab" aria-selected="{'true' if default_tab == 'floor' else 'false'}"><span class="disc-tab__num">02</span><span class="disc-tab__lbl">{'Padló' if is_hu else 'Floors'}</span></button>
+              <button type="button" class="disc-tab{' is-active' if default_tab == 'wp' else ''}" data-calc-tab="wp" role="tab" aria-selected="{'true' if default_tab == 'wp' else 'false'}"><span class="disc-tab__num">03</span><span class="disc-tab__lbl">{'Tapéta' if is_hu else 'Wallpaper'}</span></button>
+            </div>
+            <div class="cur-group" aria-label="Currency">
+              <button type="button" class="cur-btn" data-cur="HUF">Ft</button>
+              <button type="button" class="cur-btn" data-cur="EUR">€</button>
+              <button type="button" class="cur-btn" data-cur="USD">$</button>
             </div>
             <div style="display:inline-flex; border:1px solid var(--rule-dark);">
-              <button type="button" id="unitMetricBtn" style="padding:0.55rem 0.85rem; font-size:0.66rem; letter-spacing:0.18em; background:rgba(181,152,122,0.2); color:#e7e0d4; border:none; font-weight:500; cursor:pointer;">m²</button>
-              <button type="button" id="unitImperialBtn" style="padding:0.55rem 0.85rem; font-size:0.66rem; letter-spacing:0.18em; background:transparent; color:var(--light-75); border:none; cursor:pointer;">ft²</button>
+              <button type="button" id="unitMetricBtn" style="padding:0.55rem 0.78rem; font-size:0.64rem; letter-spacing:0.18em; background:rgba(181,152,122,0.2); color:#e7e0d4; border:none; font-weight:500; cursor:pointer;">m²</button>
+              <button type="button" id="unitImperialBtn" style="padding:0.55rem 0.78rem; font-size:0.64rem; letter-spacing:0.18em; background:transparent; color:var(--light-75); border:none; cursor:pointer;">ft²</button>
             </div>
-            <button type="button" class="btn btn--outline-white btn--sm" id="loadSampleProjectBtn" style="padding:0.55rem 1rem; font-size:0.66rem;">{'200 m² Minta' if is_hu else '200 m² Sample'}</button>
+            <button type="button" class="pro-pill" id="proToggleBtn">{'PRO (Kurzus)' if is_hu else 'PRO Mode'}</button>
+            <button type="button" class="btn btn--outline-white btn--sm" id="loadSampleProjectBtn" style="padding:0.55rem 0.9rem; font-size:0.64rem;">{'200 m² Minta' if is_hu else '200 m² Sample'}</button>
+          </div>
+        </div>
+
+        <!-- Collapsible Nami Studio PRO Student Drawer (White-Label PDF + Trade Chemistry) -->
+        <div id="proDrawer" class="pro-drawer no-print" hidden>
+          <div id="proLockFields">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:1rem;">
+              <div style="max-width:34rem;">
+                <p style="font-size:0.62rem; letter-spacing:0.24em; text-transform:uppercase; color:#b5987a; font-weight:500;">{'Nami Studio PRO · Hallgatói & Tervezői Kiadás' if is_hu else 'Nami Studio PRO · Architect & Student Edition'}</p>
+                <p style="font-size:0.84rem; color:rgba(231,224,212,0.72); margin-top:0.35rem; line-height:1.55;">
+                  {'Luca SketchUp kurzusának hallgatói számára örökre ingyenes: saját logós ügyfél PDF specifikáció + teljes építési kémia (mélyalapozó, folyékony fólia, aljzatkiegyenlítő).' if is_hu else 'Included free with Luca’s SketchUp course: white-label client PDF with your own studio logo + full site chemistry (primer, liquid waterproofing, self-leveling screed).'}
+                </p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; align-items:end; gap:0.65rem;">
+                <div class="arch-field" style="min-width:190px;">
+                  <label for="proCodeInput">{'Hallgatói hozzáférési kód' if is_hu else 'Student / Pro Access Code'}</label>
+                  <input id="proCodeInput" class="arch-input" placeholder="SKETCHUP-2026" />
+                </div>
+                <button type="button" class="btn btn--sand btn--sm" id="proUnlockBtn" style="padding:0.65rem 1.15rem;">{'PRO feloldása' if is_hu else 'Unlock PRO'}</button>
+                <a href="{ROUTE_MAP['course']['hu' if is_hu else 'en']}" class="btn btn--outline-white btn--sm" style="padding:0.65rem 1.05rem;">{'SketchUp Kurzus →' if is_hu else 'Get with Course →'}</a>
+              </div>
+            </div>
+            <p id="proStatusMsg" style="margin-top:0.6rem; font-size:0.74rem; color:#b5987a;"></p>
+          </div>
+
+          <div id="proUnlockedFields" hidden>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.9rem;">
+              <span style="font-size:0.64rem; letter-spacing:0.24em; text-transform:uppercase; color:#b5987a; font-weight:500;">✓ {'Nami Studio PRO aktív · Saját logós PDF & teljes építési kémia' if is_hu else 'Nami Studio PRO Active · White-Label Studio PDF & Site Chemistry'}</span>
+              <button type="button" id="proResetBtn" style="background:none; border:none; color:rgba(231,224,212,0.5); font-size:0.66rem; letter-spacing:0.18em; text-transform:uppercase; cursor:pointer; text-decoration:underline;">{'Visszaállítás' if is_hu else 'Reset PRO'}</button>
+            </div>
+            <div class="arch-row-3">
+              <div class="arch-field"><label for="proStudioNameInput">{'Saját stúdió / tervező neve (PDF fejléc)' if is_hu else 'Your Studio Name (PDF Header)'}</label><input id="proStudioNameInput" class="arch-input" placeholder="Pl. Kovács Anna Interior Studio" /></div>
+              <div class="arch-field"><label for="proStudioContactInput">{'Elérhetőség a PDF-en' if is_hu else 'Studio Contact on PDF'}</label><input id="proStudioContactInput" class="arch-input" placeholder="hello@studio.hu · +36 30 ..." /></div>
+              <div class="arch-field"><label for="proLogoUpload">{'Saját logó feltöltése (PNG/SVG/JPG)' if is_hu else 'Upload Your Studio Logo'}</label><input id="proLogoUpload" type="file" accept="image/*" class="arch-input" style="font-size:0.74rem; padding:0.25rem 0;" /></div>
+            </div>
           </div>
         </div>
 
@@ -854,7 +1081,7 @@ def page_calculator(lang):
               <div class="arch-row-3" style="padding-top:0.75rem; border-top:1px solid rgba(231,224,212,0.08);">
                 <div class="arch-field"><label for="packYield">{'Doboz / Csomag' if is_hu else 'Box / Pack'} (<span class="u-area">m²</span>)</label><input id="packYield" class="arch-input tabular" type="number" step="0.01" value="1.44" /></div>
                 <div class="arch-field"><label for="extraParam" id="lblExtraParam">{'Fuga (mm)' if is_hu else 'Grout Joint (mm)'}</label><input id="extraParam" class="arch-input tabular" type="number" step="0.5" value="2.0" /></div>
-                <div class="arch-field"><label for="unitPrice">{'Egységár' if is_hu else 'Unit Price'} (€/$)</label><input id="unitPrice" class="arch-input tabular" type="number" step="1" value="95" /></div>
+                <div class="arch-field"><label for="unitPrice">{'Egységár' if is_hu else 'Unit Price'} (<span id="priceCurTag">{'Ft' if is_hu else '€'}</span>)</label><input id="unitPrice" class="arch-input tabular" type="number" step="1" value="{'38000' if is_hu else '95'}" /></div>
               </div>
             </div>
           </div>
@@ -864,10 +1091,11 @@ def page_calculator(lang):
             <div>
               <div class="dossier-head">
                 <div style="display:flex; align-items:center; gap:0.7rem;">
-                  <img src="/assets/brand/logo-mark-light.png" alt="Nami Home" style="height:26px; width:auto;" />
-                  <div style="line-height:1.1;">
-                    <span style="display:block; font-size:0.58rem; letter-spacing:0.24em; text-transform:uppercase; color:#b5987a; font-weight:500;">Specification Dossier</span>
+                  <img id="dosBrandLogo" src="/assets/brand/logo-mark-light.png" data-default-src="/assets/brand/logo-mark-light.png" alt="Nami Home" style="height:26px; max-width:96px; width:auto; object-fit:contain;" />
+                  <div style="line-height:1.15;">
+                    <span id="dosBrandTitle" style="display:block; font-size:0.58rem; letter-spacing:0.24em; text-transform:uppercase; color:#b5987a; font-weight:500;">Specification Dossier</span>
                     <span id="dosDiscipline" style="display:block; font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:rgba(231,224,212,0.55); margin-top:0.2rem;"></span>
+                    <span id="dosBrandContact" hidden style="display:block; font-size:0.62rem; color:rgba(231,224,212,0.52); margin-top:0.15rem;"></span>
                   </div>
                 </div>
                 <span class="tabular" style="font-size:0.58rem; letter-spacing:0.22em; text-transform:uppercase; color:rgba(231,224,212,0.4);">REF · 2026</span>
@@ -898,6 +1126,10 @@ def page_calculator(lang):
                 <div class="dossier-row"><span id="row3L"></span><strong id="row3V" class="tabular"></strong></div>
                 <div class="dossier-row"><span id="row4L"></span><strong id="row4V" class="tabular"></strong></div>
                 <div class="dossier-row"><span id="row5L"></span><strong id="row5V" class="tabular"></strong></div>
+                <div id="proExtraRows" class="pro-rows" hidden>
+                  <div class="dossier-row"><span id="proRow1L"></span><strong id="proRow1V" class="tabular"></strong></div>
+                  <div class="dossier-row"><span id="proRow2L"></span><strong id="proRow2V" class="tabular"></strong></div>
+                </div>
               </div>
             </div>
 
@@ -923,8 +1155,14 @@ def page_calculator(lang):
           </aside>
         </div>
 
+        <!-- SEO Dedicated Calculator Switcher Strip -->
+        <nav class="seo-calc-nav no-print" aria-label="{'Szakosított kalkulátorok' if is_hu else 'Dedicated Calculators'}">
+          <span style="color:rgba(231,224,212,0.35);">{'Közvetlen eszközök:' if is_hu else 'Direct Tools:'}</span>
+          {seo_nav_html}
+        </nav>
+
         <!-- Consolidated Multi-Room Schedule -->
-        <div id="schedule-section" style="margin-top:2.25rem; padding-top:1.75rem; border-top:1px solid var(--rule-dark);">
+        <div id="schedule-section" style="margin-top:2rem; padding-top:1.75rem; border-top:1px solid var(--rule-dark);">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:1rem; margin-bottom:1rem;">
             <div style="display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap;">
               <p class="label-caps" style="color:var(--clay);">{'Összesített anyaglista' if is_hu else 'Project Schedule'}</p>
@@ -940,6 +1178,54 @@ def page_calculator(lang):
             </table>
           </div>
         </div>
+
+        <!-- Subtle Editorial Funnel into Luca's Hungarian SketchUp Course -->
+        <div class="course-bridge no-print">
+          <div style="max-width:44rem;">
+            <p class="label-caps" style="color:#b5987a; margin-bottom:0.4rem;">{'Belsőépítészeknek & Lakberendezőknek · Nami Academy' if is_hu else 'For Interior Designers · Nami Academy (Hungarian)'}</p>
+            <p style="font-size:1.05rem; font-weight:300; color:#e7e0d4; line-height:1.5;">
+              {'Szeretnél magabiztosan 3D-ben tervezni, 1:1 VR sétát és pontos kiviteli rajzokat készíteni? Luca magyar nyelvű SketchUp kurzusához a ' if is_hu else 'Master SketchUp interior architecture, custom kitchen millwork CAD, and 1:1 VR workflows with founder Luca Thomson—including '}
+              <strong style="color:#b5987a; font-weight:500;">{'Nami Studio PRO (saját logós PDF + teljes kémia)' if is_hu else 'free lifetime Nami Studio PRO access'}</strong>
+              {' örökre ingyenesen jár.' if is_hu else ' (white-label PDFs & full site chemistry).'}
+            </p>
+          </div>
+          <a href="{ROUTE_MAP['course']['hu' if is_hu else 'en']}" class="btn btn--sand btn--sm">{'SketchUp Kurzus megtekintése' if is_hu else 'Explore SketchUp Course'}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Below-the-Fold SEO Architect Guide + Cut-Loss Reference Table + FAQ (Google & AI LLM Authority) -->
+    <section class="guide-band">
+      <div class="wrap guide-grid">
+        <div>
+          <p class="label-caps label-caps--dark" style="margin-bottom:0.85rem;">{'Belsőépítész Módszertan & Képletek' if is_hu else 'Architectural Estimating Standard'}</p>
+          <h2 class="display-sm">{meta['hu_guide_title'] if is_hu else meta['en_guide_title']}</h2>
+          <p style="margin-top:1rem; color:var(--ink-muted); font-size:0.96rem; line-height:1.75;">
+            {meta['hu_guide_lead'] if is_hu else meta['en_guide_lead']}
+          </p>
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>{'Fektetési mód / Anyag' if is_hu else 'Pattern / Material'}</th>
+                <th>{'Ráhagyás' if is_hu else 'Cut Loss'}</th>
+                <th>{'Kivitelezési norma' if is_hu else 'Site Specification'}</th>
+              </tr>
+            </thead>
+            <tbody>{table_html}</tbody>
+          </table>
+        </div>
+
+        <div>
+          <p class="label-caps label-caps--dark" style="margin-bottom:0.85rem;">{'Gyakori kérdések (GYIK)' if is_hu else 'Frequently Asked Questions'}</p>
+          <div class="ruled-list">{faq_html}</div>
+          <div style="margin-top:2rem; padding:1.5rem; background:var(--sand); border-left:2px solid var(--clay-deep);">
+            <p style="font-size:0.86rem; color:var(--ink); line-height:1.65;">
+              <strong>{'Kivitelezésre kész burkolatkiosztás kell?' if is_hu else 'Need a millimeter tile-cut & millwork plan?'}</strong>
+              {' A Nami Home budapesti csapata teljes belsőépítészeti tervezést, 1:1 VR bejárást, kulcsrakész felújítást és egyedi asztalosmunkát vállal.' if is_hu else ' Nami Home delivers complete interior architecture, 1:1 VR walkthroughs, turnkey renovations, and in-house bespoke kitchens.'}
+            </p>
+            <button type="button" class="btn btn--dark btn--sm" style="margin-top:1rem;" data-open-booking>{'Ingyenes 30 perces konzultáció' if is_hu else 'Book Free 30-Min Consultation'}</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -949,36 +1235,216 @@ def page_calculator(lang):
         <div class="col-5">
           <p class="label-caps" style="color:var(--clay); margin-bottom:0.85rem;">{'Forgalmazóknak & Bemutatótermeknek' if is_hu else 'Multi-Brand Distributor Embed'}</p>
           <h2 class="display-md">{'Használd saját bemutatótermed nevével.' if is_hu else 'Co-brand for your showroom—free.'}</h2>
-          <div class="arch-field" style="margin-top:1.75rem;">
+          <p style="margin-top:0.85rem; font-size:0.9rem; color:var(--light-55); line-height:1.65;">
+            {'Nincs szükség programozásra: használd a közvetlen bemutatótermi linket tableten/QR-kódon, vagy illeszd be az 1 soros iframe kódot a weboldaladba.' if is_hu else 'Zero development required: open the direct showroom link on tablets/QR cards or drop the 1-line iframe embed into any website.'}
+          </p>
+          <div class="arch-field" style="margin-top:1.5rem;">
             <label for="partnerNameInput">{'Bemutatóterem / Forgalmazó neve' if is_hu else 'Distributor / Showroom Name'}</label>
             <input id="partnerNameInput" class="arch-input" type="text" value="Atelier Surface &amp; Stone Budapest" />
           </div>
-          <div style="margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
+          <div style="margin-top:1.35rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
             <button type="button" class="btn btn--sand btn--sm" id="previewPartnerBtn">{'Partner mód előnézet' if is_hu else 'Preview Showroom Mode'}</button>
             <button type="button" class="btn btn--outline-white btn--sm" id="copyEmbedBtn">{'Kód másolása' if is_hu else 'Copy Iframe Code'}</button>
           </div>
           <p id="copyEmbedStatus" style="margin-top:0.75rem; font-size:0.8rem; color:var(--clay);"></p>
         </div>
         <div class="col-7">
-          <p class="label-caps" style="margin-bottom:0.5rem;">Iframe Embed</p>
+          <p class="label-caps" style="margin-bottom:0.5rem;">Iframe Embed (1-Line Copy &amp; Paste)</p>
           <pre class="code-block" id="embedCodeBox"></pre>
-          <p class="label-caps" style="margin:1.25rem 0 0.5rem;">Showroom Link</p>
+          <p class="label-caps" style="margin:1.25rem 0 0.5rem;">{'Közvetlen Tablet / QR-kód Link (0 kódolás)' if is_hu else 'Direct Tablet / QR Showroom Link (Zero Code)'}</p>
           <pre class="code-block" id="partnerLinkBox"></pre>
         </div>
       </div>
     </section>
     '''
-    title = "Nami Studio Spec — Prémium Burkolat, Padló & Tapéta Anyagkalkulátor | Nami Home" if is_hu else "Nami Studio Spec — Tile, Stone, Floors & Wallpaper Material Estimator | Nami Home"
-    desc = "Ingyenes, többmárkás belsőépítészeti burkolat-, kő-, padló- és tapétakalkulátor élő fektetési tervrajzzal és PDF specifikációval." if is_hu else "Free luxury architectural tile, stone, floors, and wallpaper estimator with live laying schematic, Metric/Imperial units, and multi-brand showroom mode."
-    return render_shell('calculator', lang, title, desc, body, solid_header=True, extra_scripts='<script src="/calculator.js?v=9" defer></script>')
 
+    extra_graph = [
+        {
+            "@type": "SoftwareApplication",
+            "name": meta['hu_title'].split('|')[0].strip() if is_hu else meta['en_title'].split('|')[0].strip(),
+            "applicationCategory": "DesignApplication",
+            "operatingSystem": "Web, iOS, Android",
+            "inLanguage": "hu" if is_hu else "en",
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "HUF" if is_hu else "EUR"},
+            "creator": {"@id": f"{DOMAIN}/#organization"}
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]
+        }
+    ]
+    title = meta['hu_title'] if is_hu else meta['en_title']
+    desc = meta['hu_desc'] if is_hu else meta['en_desc']
+    return render_shell(route_key, lang, title, desc, body, extra_graph=extra_graph, solid_header=True, extra_scripts='<script src="/calculator.js?v=10" defer></script>')
+
+
+def page_course(lang):
+    is_hu = lang == 'hu'
+    modules = [
+        ("01", "Lézeres felmérés & tiszta alaprajzi struktúra" if is_hu else "Site Survey & Clean Architectural Base",
+         "Hogyan építs hibamentes, rétegezett SketchUp modellt alaprajzból percek alatt — felesleges geometria és lelassuló fájlok nélkül." if is_hu else "Build lightweight, cleanly tagged SketchUp interiors from CAD or laser surveys without messy geometry."),
+        ("02", "Térszervezés, gipszkarton & világítási sávok" if is_hu else "Spatial Architecture & Lighting Coves",
+         "Rejtett függönykarnisok, álmennyezeti fényvályúk, falburkolati ritmusok és arányrendszerek a Nami Home stúdió szabványa szerint." if is_hu else "Concealed curtain pockets, recessed ceiling coves, fluted wall rhythm, and architectural proportion rules."),
+        ("03", "Egyedi konyhák & asztalos bútorok modellezése" if is_hu else "Bespoke Kitchen & Joinery Modeling",
+         "Monolit kőszigetek, rejtett gépfalak, gardróbszobák és milliméterpontos bútorkiosztások, amelyeket az asztalosok valóban le tudnak gyártani." if is_hu else "Monolithic stone islands, concealed appliance walls, and joinery tolerances master carpenters can build directly."),
+        ("04", "Természetes anyagok, fotorealisztikus látvány & 1:1 VR" if is_hu else "Natural Materials, Photorealism & 1:1 VR",
+         "Valósághű travertin, tölgy, füstölt üveg és rétegzett fények beállítása, valamint ügyfél-prezentáció 1:1 méretarányú VR sétával." if is_hu else "Dial in travertine, smoked oak, fluted glass, layered lighting, and true-scale 1:1 VR client walkthroughs."),
+        ("05", "Kiviteli dokumentáció LayOut-ban (burkolat, villany, gépészet)" if is_hu else "Construction Docs in LayOut (Tile, MEP, Millwork)",
+         "Burkolatkiosztási falnézetek, kiállási tervek és méretezett asztalos gyártmánytervek exportálása közvetlenül a 3D modellből." if is_hu else "Generate tile-cut elevations, electrical/lighting plans, and dimensioned millwork drawings directly from your 3D model."),
+        ("06", "Ügyfélkezelés, árazás & Nami Studio PRO munkafolyamat" if is_hu else "Client Handover, Pricing & Nami Studio PRO",
+         "Hogyan adj át prémium anyagkiírást saját logós PDF-ben a Nami Studio PRO segítségével, és hogyan árazd magabiztosan a tervezési munkádat." if is_hu else "Deliver white-label client material schedules via Nami Studio PRO and price luxury commissions confidently.")
+    ]
+    course_faqs = [
+        ("Kezdőként, előképzettség nélkül is elvégezhető Luca SketchUp kurzusa?" if is_hu else "Is the SketchUp course suitable for beginners?",
+         "Igen. Az alapoktól építjük fel a teljes belsőépítészeti munkafolyamatot, így kezdő lakberendezők és haladóbb tervezők is azonnal használható, kivitelezés-orientált rendszert kapnak." if is_hu else "Yes. It starts from clean fundamentals and scales up to turnkey interior architecture, bespoke millwork, and 1:1 VR."),
+        ("Valóban ingyenesen jár a Nami Studio PRO anyagkalkulátor a kurzushoz?" if is_hu else "Is Nami Studio PRO really included free with the course?",
+         "Igen! Minden hallgató saját hozzáférési kódot kap a Nami Studio PRO módhoz (külön értéke: 39 000 Ft/év), amely feloldja a saját logós ügyfél PDF exportot és a teljes építési kémia kalkulációt." if is_hu else "Yes. Every enrolled student receives a personal unlock code for Nami Studio PRO (white-label studio PDFs, HUF/EUR/USD budgets, and full site chemistry)."),
+        ("Milyen nyelven érhető el a képzés?" if is_hu else "What language is the course taught in?",
+         "A teljes tananyag, videók, sablonfájlok és élő Q&A alkalmak magyar nyelven készülnek, valós budapesti prémium projektek (pl. a 200 m²-es diósdi családi ház) példáján keresztül." if is_hu else "The inaugural cohort is taught in Hungarian by founder Luca Thomson, built around real Budapest residential projects.")
+    ]
+
+    mod_html = "".join(
+        f'<div class="process-row"><span class="process-row__num tabular">{n}</span><h3 class="display-sm">{t}</h3><p style="color:var(--ink-muted);">{d}</p></div>'
+        for n, t, d in modules
+    )
+    faq_html = "".join(
+        f'<details class="faq-item"{" open" if i == 0 else ""}><summary>{q}</summary><p class="faq-item__body">{a}</p></details>'
+        for i, (q, a) in enumerate(course_faqs)
+    )
+
+    body = f'''
+    <section class="course-hero">
+      <div class="wrap course-hero__grid">
+        <div>
+          <p class="label-caps" style="color:var(--clay); margin-bottom:1.1rem;">{'Nami Academy · Magyar nyelvű online képzés' if is_hu else 'Nami Academy · Hungarian Interior Design Course'}</p>
+          <h1 class="display-lg">
+            {'<strong style="font-weight:500;">SketchUp</strong> Belsőépítész Kurzus Lucával.' if is_hu else '<strong style="font-weight:500;">SketchUp</strong> Interior Architecture Course.'}
+          </h1>
+          <p style="margin-top:1.5rem; font-size:1.05rem; color:rgba(231,224,212,0.72); max-width:38rem; line-height:1.75;">
+            {'Tanuld meg a teljes prémium belsőépítészeti munkafolyamatot az alaprajztól a gyártásra kész egyedi konyhaterveken át a fotorealisztikus látványig és az 1:1 VR bejárásig — egy aktív, saját kivitelező és asztalos csapattal dolgozó budapesti stúdió alapítójától.' if is_hu else 'Learn the complete luxury interior architecture workflow—from floorplan to bespoke carpentry shop drawings, photorealistic visuals, and 1:1 VR—directly from Nami Home founder Luca Thomson (taught in Hungarian).'}
+          </p>
+          <div style="margin-top:2rem; display:flex; flex-wrap:wrap; gap:0.85rem;">
+            <a href="#course-waitlist" class="btn btn--sand">{'Csatlakozom az előjegyzéshez' if is_hu else 'Join Early-Access Waitlist'}</a>
+            <a href="{ROUTE_MAP['calculator']['hu' if is_hu else 'en']}" class="btn btn--outline-white">{'PRO Kalkulátor kipróbálása' if is_hu else 'Try PRO Calculator'}</a>
+          </div>
+
+          <div class="course-stat-row">
+            <div><span class="tabular" style="font-size:1.5rem; font-weight:200; color:#e7e0d4;">6 {'modul' if is_hu else 'Modules'}</span><p style="font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-55); margin-top:0.25rem;">{'Alaprajztól a VR-ig' if is_hu else 'CAD to 1:1 VR'}</p></div>
+            <div><span class="tabular" style="font-size:1.5rem; font-weight:200; color:#b5987a;">39 000 Ft</span><p style="font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-55); margin-top:0.25rem;">{'Ingyenes PRO Bónusz' if is_hu else 'Free PRO Bonus'}</p></div>
+            <div><span class="tabular" style="font-size:1.5rem; font-weight:200; color:#e7e0d4;">200 m²</span><p style="font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-55); margin-top:0.25rem;">{'Valós esettanulmány' if is_hu else 'Real Case Study'}</p></div>
+            <div><span class="tabular" style="font-size:1.5rem; font-weight:200; color:#e7e0d4;">100%</span><p style="font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-55); margin-top:0.25rem;">{'Magyar nyelven' if is_hu else 'Hungarian Edition'}</p></div>
+          </div>
+        </div>
+
+        <div>
+          <div style="aspect-ratio:4/5; overflow:hidden; border:1px solid var(--rule-dark); max-width:440px; margin-inline:auto;">
+            <img src="/assets/team/luca.jpg" alt="Luca Thomson — SketchUp Kurzus oktató, Nami Home alapító" style="width:100%; height:100%; object-fit:cover; object-position:top center;" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Included FREE Bonus: Nami Studio PRO -->
+    <section class="band-charcoal" style="padding-block:4.5rem;">
+      <div class="wrap grid-12" style="align-items:center;">
+        <div class="col-6">
+          <div class="course-bonus-card">
+            <p class="label-caps" style="color:#b5987a; margin-bottom:0.85rem;">{'Exkluzív Hallgatói Bónusz · 0 Ft a kurzus mellé' if is_hu else 'Included Student Bonus · Free with Enrollment'}</p>
+            <h2 class="display-sm" style="color:#e7e0d4;">{'Nami Studio PRO Tervezői Anyagkalkulátor' if is_hu else 'Nami Studio PRO Estimator (White-Label Edition)'}</h2>
+            <ul style="margin-top:1.25rem; list-style:none; display:grid; gap:0.75rem; font-size:0.92rem; color:rgba(231,224,212,0.75);">
+              <li>✓ {'Saját stúdió logó és elérhetőség a letölthető PDF specifikáción' if is_hu else 'Upload your own studio logo & contact details on client PDF dossiers'}</li>
+              <li>✓ {'Teljes építési kémia: mélyalapozó, 2 rétegű folyékony fólia, aljzatkiegyenlítő' if is_hu else 'Full trade chemistry: deep primer, 2-coat waterproofing, leveling screed'}</li>
+              <li>✓ {'Korlátlan helyiség-összesítő, HUF / EUR / USD árazás és Excel CSV export' if is_hu else 'Unlimited multi-room BOM, HUF/EUR/USD budgeting, and CSV export'}</li>
+              <li>✓ {'Letölthető SketchUp burkolatkiosztási és asztalos LayOut sablonok' if is_hu else 'Downloadable SketchUp tile-cut & carpentry LayOut templates'}</li>
+            </ul>
+            <p style="margin-top:1.25rem; font-size:0.78rem; color:#b5987a; letter-spacing:0.12em; text-transform:uppercase;">{'Külön megvásárolva: 39 000 Ft / év · Kurzus mellé: 0 Ft' if is_hu else 'Standalone Value: 39,000 HUF / yr · With Course: Free'}</p>
+          </div>
+        </div>
+        <div class="col-6">
+          <div style="aspect-ratio:16/10; overflow:hidden; border:1px solid var(--rule-dark);">
+            <img src="/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg" alt="SketchUp 3D belsőépítészeti projekt — egyedi konyha és kősziget" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
+          </div>
+          <p style="margin-top:0.9rem; font-size:0.84rem; color:var(--light-55);">
+            {'Valós projekt a tananyagból: a 200 m²-es diósdi családi ház teljes SketchUp modellje, egyedi konyhái és kiviteli dokumentációja.' if is_hu else 'Real case study from the curriculum: full 200 m² Diósd residence SketchUp architecture, custom kitchen joinery, and site docs.'}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Module Curriculum -->
+    <section class="band-paper reveal">
+      <div class="wrap">
+        <div style="max-width:44rem; margin-bottom:3rem;">
+          <p class="label-caps label-caps--dark" style="margin-bottom:0.85rem;">{'Tematika · 6 gyakorlati modul' if is_hu else 'Curriculum · 6 Practical Modules'}</p>
+          <h2 class="display-md">{'Nem elméleti szoftverismertető — hanem valódi stúdió-munkafolyamat.' if is_hu else 'Not generic software clicks—a complete luxury studio workflow.'}</h2>
+        </div>
+        <div class="ruled-list">{mod_html}</div>
+      </div>
+    </section>
+
+    <!-- Waitlist + Course FAQ -->
+    <section class="band-dark" id="course-waitlist" style="padding-block:5.5rem;">
+      <div class="wrap grid-12" style="align-items:start;">
+        <div class="col-5">
+          <p class="label-caps" style="color:#b5987a; margin-bottom:0.85rem;">{'Induló csoport · Early-Bird lista' if is_hu else 'First Cohort · Early-Bird Access'}</p>
+          <h2 class="display-md">{'Iratkozz fel az első magyar csoport előjegyzésére.' if is_hu else 'Reserve early access to Luca’s first cohort.'}</h2>
+          <p style="margin-top:1rem; font-size:0.95rem; color:var(--light-55); line-height:1.7;">
+            {'Az előjegyzők elsőként kapnak értesítést az indulásról, kedvezményes nyitóárat, és egy ajándék SketchUp réteg- és kiviteli sabloncsomagot.' if is_hu else 'Waitlist members receive early-bird tuition pricing, launch priority, and Luca’s starter SketchUp layering template pack.'}
+          </p>
+          <form id="briefForm" style="margin-top:2rem; border:1px solid var(--rule-dark); background:#171513; padding:1.75rem;" novalidate>
+            <div style="display:grid; gap:1.15rem;">
+              <div class="arch-field"><label for="bfName">{'Név' if is_hu else 'Full Name'} *</label><input id="bfName" class="arch-input" required placeholder="Pl. Kiss Eszter" /></div>
+              <div class="arch-field"><label for="bfEmail">E-mail *</label><input id="bfEmail" class="arch-input" type="email" required placeholder="nev@email.hu" /></div>
+              <div class="arch-field"><label for="bfMsg">{'Jelenlegi szinted (kezdő / gyakorló tervező)' if is_hu else 'Your Experience Level'}</label><input id="bfMsg" class="arch-input" placeholder="{'Pl. Lakberendező hallgató, szeretnék kiviteli terveket készíteni' if is_hu else 'e.g. Junior designer wanting faster 3D + LayOut drawings'}" /></div>
+            </div>
+            <button type="submit" class="btn btn--sand" style="margin-top:1.5rem; width:100%;">{'Feliratkozom az előjegyzésre' if is_hu else 'Join Waitlist'}</button>
+            <div id="briefFeedback" style="display:none; margin-top:1rem; padding:0.9rem; border:1px solid #b5987a; background:rgba(181,152,122,0.12); font-size:0.86rem; color:#e7e0d4;"></div>
+          </form>
+        </div>
+
+        <div class="col-7">
+          <p class="label-caps" style="color:#b5987a; margin-bottom:1rem;">{'Kérdések a kurzusról' if is_hu else 'Course FAQ'}</p>
+          <div style="border-top:1px solid var(--rule-dark);">
+            {"".join(f'<details style="border-bottom:1px solid var(--rule-dark); padding:1.25rem 0;"{" open" if i == 0 else ""}><summary style="cursor:pointer; font-size:1.05rem; font-weight:300; color:#e7e0d4; list-style:none;">{q}</summary><p style="margin-top:0.8rem; font-size:0.9rem; color:var(--light-55); line-height:1.7;">{a}</p></details>' for i, (q, a) in enumerate(course_faqs))}
+          </div>
+        </div>
+      </div>
+    </section>
+    '''
+
+    extra_graph = [
+        {
+            "@type": "Course",
+            "name": "SketchUp Belsőépítész Kurzus (Magyar nyelven) — Luca Thomson | Nami Home" if is_hu else "SketchUp Interior Architecture Course (Hungarian) — Luca Thomson | Nami Home",
+            "description": "Gyakorlati magyar nyelvű SketchUp belsőépítész tanfolyam alaprajztól a kiviteli rajzokig, egyedi konyhatervezésig és 1:1 VR bejárásig, ingyenes Nami Studio PRO hozzáféréssel." if is_hu else "Practical Hungarian SketchUp interior architecture course from floorplan to carpentry drawings and 1:1 VR, including free Nami Studio PRO.",
+            "inLanguage": "hu",
+            "provider": {"@id": f"{DOMAIN}/#organization"},
+            "instructor": {"@type": "Person", "name": "Luca Thomson", "jobTitle": "Alapító & Vezető Belsőépítész"}
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in course_faqs]
+        }
+    ]
+    title = "SketchUp Belsőépítész Kurzus Magyarul — Luca Thomson | Nami Home" if is_hu else "SketchUp Interior Architecture Course (Hungarian) — Luca Thomson | Nami Home"
+    desc = "Tanuld meg a teljes SketchUp belsőépítészeti, konyhatervezési és 1:1 VR munkafolyamatot Lucával magyar nyelven — ajándék Nami Studio PRO anyagkalkulátorral." if is_hu else "Learn SketchUp interior architecture, custom kitchen modeling, LayOut CAD, and 1:1 VR with Luca Thomson—includes free Nami Studio PRO."
+    return render_shell('course', lang, title, desc, body, extra_graph=extra_graph, solid_header=True)
 
 
 BUILDERS = {
-    'home': page_home, 'about': page_about, 'projects': page_projects,
-    'design_build': page_design_build, 'services': page_services,
-    'process': page_process, 'calculator': page_calculator,
-    'faq': page_faq, 'contact': page_contact,
+    'home':         page_home,
+    'about':        page_about,
+    'projects':     page_projects,
+    'design_build': page_design_build,
+    'services':     page_services,
+    'process':      page_process,
+    'calculator':   lambda l: page_calculator(l, 'hub'),
+    'calc_tile':    lambda l: page_calculator(l, 'tile'),
+    'calc_floor':   lambda l: page_calculator(l, 'floor'),
+    'calc_wp':      lambda l: page_calculator(l, 'wp'),
+    'course':       page_course,
+    'faq':          page_faq,
+    'contact':      page_contact,
 }
 
 
@@ -987,7 +1453,7 @@ def apply_base_path(html, base):
         return html
     import re
     b = '/' + base.strip('/')
-    return re.sub(r'(\b(?:href|src|srcset|data-lightbox)=")/(?!/)', rf'\1{b}/', html)
+    return re.sub(r'(\b(?:href|src|srcset|data-lightbox|data-default-src)=")/(?!/)', rf'\1{b}/', html)
 
 
 def write_page(url_path, html, base=''):
@@ -1007,7 +1473,7 @@ def main():
     for key, en_p, hu_p, *_ in ROUTES:
         write_page(en_p, BUILDERS[key]('en'), base=base)
         write_page(hu_p, BUILDERS[key]('hu'), base=base)
-    print(f'Rebuilt all 18 EN/HU pages (base="{base or "/"}")!')
+    print(f'Rebuilt all {len(ROUTES) * 2} EN/HU pages (base="{base or "/"}")!')
 
 
 if __name__ == '__main__':

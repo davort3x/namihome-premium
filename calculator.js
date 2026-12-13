@@ -1,8 +1,12 @@
 /* ==========================================================================
-   Nami Studio Spec — Milanese Architectural Atelier Calculator Engine
-   Live dynamic SVG Laying-Pattern Blueprint, Clickable Pattern Schematics,
-   One-Click Format Presets, Tactile Alabaster Specification Dossier,
-   EN/HU Localization, Metric/Imperial, Multi-Brand Distributor BOM & Embed.
+   Nami Studio Spec — Architectural Material Estimator Engine
+   Features:
+   - Live Dynamic SVG Laying-Pattern Schematic
+   - Multi-Currency (HUF Ft / EUR € / USD $) + Metric / Imperial (m² / ft²)
+   - Dedicated SEO Tab Auto-Init (data-default-tab="tile|floor|wp")
+   - Nami Studio PRO Student Mode (Access Code Unlock, White-Label Studio Logo
+     & Contact in PDF Dossier, Expanded Trade Chemistry Ledger, Persistent BOM)
+   - Multi-Brand Distributor Co-Brand Mode & Iframe Embed Generator
    ========================================================================== */
 
 (function () {
@@ -10,6 +14,12 @@
 
   const LANG = document.documentElement.lang === 'hu' ? 'hu' : 'en';
   const M2FT = 10.76391, MFT = 3.28084, KGLB = 2.20462;
+  const CURRENCIES = {
+    HUF: { sym: 'Ft', rateFromEur: 400, suffix: true },
+    EUR: { sym: '€',  rateFromEur: 1,   suffix: false },
+    USD: { sym: '$',  rateFromEur: 1.08, suffix: false }
+  };
+  const VALID_PRO_CODES = ['NAMI-PRO', 'SKETCHUP-2026', 'LUCA-STUDIO', 'NAMI2026'];
   const $ = (id) => document.getElementById(id);
 
   const T = LANG === 'hu' ? {
@@ -19,10 +29,15 @@
     netArea: 'Nettó felület', grossArea: 'Bruttó felület', estPcs: 'Becsült lapszám', adh: 'Flex ragasztó (S1)', grout: 'Fugázó',
     skirting: 'Szegélyléc (+10%)', msGlue: 'Padlóragasztó (MS)', underlay: 'Alátétfólia (úsztatott)',
     match: 'Mintaillesztés', dropH: 'Sáv vágási magasság', dropsRoll: 'Sáv / tekercs', paste: 'Tapétaragasztó', pasteU: 'csomag',
+    proPrimer: 'PRO · Mélyalapozó', proWaterproof: 'PRO · Folyékony fólia (2 réteg)', proLevel: 'PRO · Aljzatkiegyenlítő (3 mm)',
+    proWallPrimer: 'PRO · Tapéta alapozó',
     emptyBom: 'Még nincs hozzáadott helyiség. Kattints a „+ Hozzáadás” vagy a „200 m² Minta” gombra.',
     copied: 'Beágyazási kód vágólapra másolva.', copyHint: 'Másold ki a jobb oldali iframe kódot.',
     defTileRoom: 'Szülői fürdőszoba', defFloorRoom: 'Nappali & étkező', defWpRoom: 'Hálószoba díszfal',
-    cutLoss: 'vágási ráhagyás', bags: 'zsák', buckets: 'vödör'
+    cutLoss: 'vágási ráhagyás', bags: 'zsák', buckets: 'vödör',
+    proUnlocked: 'Nami Studio PRO aktív — saját logós PDF és teljes építési kémia feloldva.',
+    proInvalid: 'Érvénytelen kód. Próbáld a kurzus kódodat (pl. SKETCHUP-2026 vagy NAMI-PRO).',
+    proBtnActive: 'PRO AKTÍV', proBtnLocked: 'PRO (Kurzus)'
   } : {
     tileDisc: 'Tile & Stone', floorDisc: 'Floors', wpDisc: 'Wallpaper',
     boxes: 'boxes', packs: 'packs', rolls: 'rolls', pcs: 'pcs', strips: 'strips',
@@ -30,10 +45,15 @@
     netArea: 'Net Surface Area', grossArea: 'Gross Area', estPcs: 'Estimated Tile Count', adh: 'Flex Adhesive (S1)', grout: 'Rectified Grout',
     skirting: 'Skirting / Baseboard (+10%)', msGlue: 'MS-Polymer Adhesive', underlay: 'Acoustic Underlayment',
     match: 'Pattern Match', dropH: 'Cut Drop Height', dropsRoll: 'Drops / Roll', paste: 'Wallpaper Paste', pasteU: 'pack(s)',
+    proPrimer: 'PRO · Deep Primer', proWaterproof: 'PRO · Liquid Waterproofing (2 coats)', proLevel: 'PRO · Self-Leveling (3 mm)',
+    proWallPrimer: 'PRO · Wall Sizing Primer',
     emptyBom: 'Add spaces above or click “200 m² Sample” to preview a multi-brand showroom specification.',
     copied: 'Embed snippet copied to clipboard.', copyHint: 'Copy the iframe snippet on the right.',
     defTileRoom: 'Master Bathroom', defFloorRoom: 'Living & Dining Salon', defWpRoom: 'Master Suite Feature Wall',
-    cutLoss: 'cut allowance', bags: 'bags', buckets: 'buckets'
+    cutLoss: 'cut allowance', bags: 'bags', buckets: 'buckets',
+    proUnlocked: 'Nami Studio PRO active — white-label studio PDF & full site chemistry unlocked.',
+    proInvalid: 'Invalid code. Try your course code (e.g. SKETCHUP-2026 or NAMI-PRO).',
+    proBtnActive: 'PRO ACTIVE', proBtnLocked: 'PRO Mode'
   };
 
   const PATTERNS = {
@@ -77,9 +97,97 @@
     ]
   };
 
-  let tab = 'tile', unit = 'metric', activePat = 'slab', activeFmt = 0, bom = [], latest = null;
+  const DEFAULT_EUR_PRICES = { tile: 95, floor: 115, wp: 140 };
+
+  let tab = 'tile', unit = 'metric', currency = LANG === 'hu' ? 'HUF' : 'EUR';
+  let activePat = 'slab', activeFmt = 0, bom = [], latest = null;
+  let proActive = false, proBrandName = '', proContact = '', proLogoData = '';
+
   const fmt = (n, d = 2) => n.toLocaleString(LANG === 'hu' ? 'hu-HU' : 'en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
-  const cur = () => (unit === 'imperial' ? '$' : '€');
+  function fmtMoney(amount) {
+    const c = CURRENCIES[currency] || CURRENCIES.EUR;
+    const rounded = Math.round(amount).toLocaleString(LANG === 'hu' ? 'hu-HU' : 'en-US');
+    return c.suffix ? `${rounded} ${c.sym}` : `${c.sym} ${rounded}`;
+  }
+  function defaultPriceFor(t) {
+    const eur = DEFAULT_EUR_PRICES[t] || 95;
+    const val = eur * CURRENCIES[currency].rateFromEur;
+    const perUnit = (t !== 'wp' && unit === 'imperial') ? (val / M2FT) : val;
+    return currency === 'HUF' ? Math.round(perUnit / 100) * 100 : (unit === 'imperial' && t !== 'wp' ? Number(perUnit.toFixed(2)) : Math.round(perUnit));
+  }
+
+  function loadProState() {
+    try {
+      proActive = localStorage.getItem('nami_pro_active') === '1';
+      proBrandName = localStorage.getItem('nami_pro_studio') || '';
+      proContact = localStorage.getItem('nami_pro_contact') || '';
+      proLogoData = localStorage.getItem('nami_pro_logo') || '';
+      const savedBom = localStorage.getItem('nami_spec_bom');
+      if (savedBom) bom = JSON.parse(savedBom) || [];
+    } catch (_) {}
+  }
+
+  function saveBom() {
+    try { localStorage.setItem('nami_spec_bom', JSON.stringify(bom)); } catch (_) {}
+  }
+
+  function applyProUi() {
+    const btn = $('proToggleBtn');
+    if (btn) {
+      btn.textContent = proActive ? T.proBtnActive : T.proBtnLocked;
+      btn.classList.toggle('is-pro-active', proActive);
+    }
+    const proUnlockedBox = $('proUnlockedFields');
+    const proLockBox = $('proLockFields');
+    if (proUnlockedBox) proUnlockedBox.hidden = !proActive;
+    if (proLockBox) proLockBox.hidden = proActive;
+
+    const proRows = $('proExtraRows');
+    if (proRows) proRows.hidden = !proActive;
+
+    // White-label Specification Dossier letterhead
+    const dosLogo = $('dosBrandLogo');
+    const dosTitle = $('dosBrandTitle');
+    const dosContact = $('dosBrandContact');
+    if (proActive && proBrandName) {
+      if (dosTitle) dosTitle.textContent = proBrandName;
+      if (dosContact) { dosContact.textContent = proContact; dosContact.hidden = !proContact; }
+      if (dosLogo && proLogoData) dosLogo.src = proLogoData;
+    } else {
+      if (dosTitle) dosTitle.textContent = 'Specification Dossier';
+      if (dosContact) dosContact.hidden = true;
+      if (dosLogo && dosLogo.dataset.defaultSrc) dosLogo.src = dosLogo.dataset.defaultSrc;
+    }
+
+    if ($('proStudioNameInput') && proBrandName) $('proStudioNameInput').value = proBrandName;
+    if ($('proStudioContactInput') && proContact) $('proStudioContactInput').value = proContact;
+  }
+
+  function setCurrency(nextCur) {
+    if (!CURRENCIES[nextCur]) return;
+    const oldRate = CURRENCIES[currency].rateFromEur;
+    const newRate = CURRENCIES[nextCur].rateFromEur;
+    const curPrice = parseFloat($('unitPrice').value) || 0;
+    if (curPrice > 0 && nextCur !== currency) {
+      const converted = (curPrice / oldRate) * newRate;
+      $('unitPrice').value = nextCur === 'HUF' ? Math.round(converted / 100) * 100 : (converted < 20 ? converted.toFixed(2) : Math.round(converted));
+    }
+    if (bom.length && nextCur !== currency) {
+      bom = bom.map((r) => ({ ...r, bud: ((r.bud || 0) / oldRate) * newRate }));
+      saveBom();
+    }
+    currency = nextCur;
+    document.querySelectorAll('[data-cur]').forEach((b) => {
+      const on = b.dataset.cur === currency;
+      b.style.background = on ? 'rgba(181,152,122,0.2)' : 'transparent';
+      b.style.color = on ? '#e7e0d4' : 'var(--light-75)';
+      b.style.fontWeight = on ? '500' : '400';
+    });
+    const priceSymEl = $('priceCurTag');
+    if (priceSymEl) priceSymEl.textContent = CURRENCIES[currency].sym;
+    calc();
+    drawBom();
+  }
 
   function renderPatterns() {
     const list = PATTERNS[tab];
@@ -163,20 +271,20 @@
       $('lblDimA').textContent = T.len; $('lblDimB').textContent = T.wid; $('lblDimC').textContent = T.ded; $('unitDimC').textContent = unit === 'imperial' ? 'sq ft' : 'm²';
       $('wasteRange').value = 15; $('packYield').value = unit === 'imperial' ? '15.50' : '1.44';
       $('lblExtraParam').textContent = LANG === 'hu' ? 'Fugaszélesség (mm)' : 'Grout Joint (mm)'; $('extraParam').value = '2.0';
-      $('unitPrice').value = unit === 'imperial' ? '8.83' : '95';
+      $('unitPrice').value = defaultPriceFor('tile');
     } else if (t === 'floor') {
       $('roomLabel').value = T.defFloorRoom; $('skuLabel').value = 'Smoked European Oak';
       $('dimA').value = unit === 'imperial' ? '27.9' : '8.5'; $('dimB').value = unit === 'imperial' ? '17.7' : '5.4'; $('dimC').value = '2';
       $('lblDimA').textContent = T.len; $('lblDimB').textContent = T.wid; $('lblDimC').textContent = T.doors; $('unitDimC').textContent = T.pcs;
       $('wasteRange').value = 18; $('packYield').value = unit === 'imperial' ? '23.25' : '2.16';
       $('lblExtraParam').textContent = LANG === 'hu' ? 'Fülkék (+) m²' : 'Alcoves (+) m²'; $('extraParam').value = '4.0';
-      $('unitPrice').value = unit === 'imperial' ? '10.68' : '115';
+      $('unitPrice').value = defaultPriceFor('floor');
     } else {
       $('roomLabel').value = T.defWpRoom; $('skuLabel').value = 'Belgian Natural Linen';
       $('dimA').value = unit === 'imperial' ? '47.9' : '14.6'; $('dimB').value = unit === 'imperial' ? '9.35' : '2.85'; $('dimC').value = unit === 'imperial' ? '5.9' : '1.8';
       $('lblDimA').textContent = T.wallW; $('lblDimB').textContent = T.ceilH; $('lblDimC').textContent = T.openW; $('unitDimC').textContent = unit === 'imperial' ? 'ft' : 'm';
       $('lblExtraParam').textContent = LANG === 'hu' ? 'Rapport (cm)' : 'Pattern Repeat (cm)'; $('extraParam').value = '53';
-      $('unitPrice').value = '140';
+      $('unitPrice').value = defaultPriceFor('wp');
     }
     renderPatterns();
     renderFormats();
@@ -217,7 +325,9 @@
       const dAdh = Math.round(unit === 'imperial' ? adhKg * KGLB : adhKg);
       const dGr = Math.round(unit === 'imperial' ? grKg * KGLB : grKg);
       const bud = ord * price;
-      latest = { rm, br, sk: `${sk} (${fObj.label})`, qty: `${boxes} ${T.boxes} (${fmt(ord, 1)} ${au})`, aux: `${bags}× 25kg · ${dGr} ${wu}`, bud };
+      const primerL = Math.max(1, Math.ceil(om2 * 0.15));
+      const wpKg = Math.max(2, Math.ceil(om2 * 1.4));
+      latest = { rm, br, sk: `${sk} (${fObj.label})`, qty: `${boxes} ${T.boxes} (${fmt(ord, 1)} ${au})`, aux: `${bags}× 25kg · ${dGr} ${wu}` + (proActive ? ` · ${wpKg}kg mem` : ''), bud };
       $('dosDiscipline').textContent = T.tileDisc;
       $('dosPrimaryVal').textContent = boxes; $('dosPrimaryUnit').textContent = T.boxes; $('dosExactArea').textContent = `${fmt(ord, 2)} ${au}`;
       $('row1L').textContent = T.netArea; $('row1V').textContent = `${fmt(net, 2)} ${au}`;
@@ -225,7 +335,9 @@
       $('row3L').textContent = T.estPcs; $('row3V').textContent = `${pcs} ${T.pcs}`;
       $('row4L').textContent = T.adh; $('row4V').textContent = `${dAdh} ${wu} · ${bags}× 25kg ${T.bags}`;
       $('row5L').textContent = `${T.grout} (${extra} mm)`; $('row5V').textContent = `${dGr} ${wu}`;
-      $('dosBudget').textContent = `${cur()} ${Math.round(bud).toLocaleString(LANG === 'hu' ? 'hu-HU' : 'en-US')}`;
+      if ($('proRow1L')) { $('proRow1L').textContent = T.proPrimer; $('proRow1V').textContent = `${primerL} L`; }
+      if ($('proRow2L')) { $('proRow2L').textContent = T.proWaterproof; $('proRow2V').textContent = `${wpKg} kg`; }
+      $('dosBudget').textContent = fmtMoney(bud);
     } else if (tab === 'floor') {
       const alc = unit === 'imperial' ? extra * M2FT : extra;
       const net = a * b + alc, gross = net * (1 + wPct / 100);
@@ -237,7 +349,9 @@
       const glueKg = Math.ceil(om2 * 1.25), bucks = Math.ceil(glueKg / 15);
       const dGlue = Math.round(unit === 'imperial' ? glueKg * KGLB : glueKg);
       const bud = ord * price;
-      latest = { rm, br, sk: `${sk} (${pName})`, qty: `${packs} ${T.packs} (${fmt(ord, 1)} ${au})`, aux: `${bucks}× 15kg · ${fmt(dSk, 1)} ${lSk}`, bud };
+      const primerL = Math.max(1, Math.ceil(om2 * 0.18));
+      const levelBags = Math.max(1, Math.ceil((om2 * 4.8) / 25));
+      latest = { rm, br, sk: `${sk} (${pName})`, qty: `${packs} ${T.packs} (${fmt(ord, 1)} ${au})`, aux: `${bucks}× 15kg · ${fmt(dSk, 1)} ${lSk}` + (proActive ? ` · ${levelBags}× lvl` : ''), bud };
       $('dosDiscipline').textContent = T.floorDisc;
       $('dosPrimaryVal').textContent = packs; $('dosPrimaryUnit').textContent = T.packs; $('dosExactArea').textContent = `${fmt(ord, 2)} ${au}`;
       $('row1L').textContent = T.netArea; $('row1V').textContent = `${fmt(net, 2)} ${au}`;
@@ -245,7 +359,9 @@
       $('row3L').textContent = T.skirting; $('row3V').textContent = `${fmt(dSk, 1)} ${lSk}`;
       $('row4L').textContent = T.msGlue; $('row4V').textContent = `${dGlue} ${wu} · ${bucks}× 15kg ${T.buckets}`;
       $('row5L').textContent = T.underlay; $('row5V').textContent = `${Math.max(1, Math.ceil(om2 / 15))} ${T.rolls}`;
-      $('dosBudget').textContent = `${cur()} ${Math.round(bud).toLocaleString(LANG === 'hu' ? 'hu-HU' : 'en-US')}`;
+      if ($('proRow1L')) { $('proRow1L').textContent = T.proPrimer; $('proRow1V').textContent = `${primerL} L`; }
+      if ($('proRow2L')) { $('proRow2L').textContent = T.proLevel; $('proRow2V').textContent = `${levelBags}× 25kg ${T.bags}`; }
+      $('dosBudget').textContent = fmtMoney(bud);
     } else {
       const perM = unit === 'imperial' ? a / MFT : a, hM = unit === 'imperial' ? b / MFT : b, dedM = unit === 'imperial' ? c / MFT : c;
       const netW = Math.max(0.5, perM - dedM), repM = activePat === 'free' ? 0 : extra / 100;
@@ -254,6 +370,7 @@
       const dpr = Math.max(1, Math.floor(fObj.rl / drop)), strips = Math.ceil(netW / (fObj.rw / 100));
       const rolls = Math.max(1, Math.ceil(strips / dpr)), paste = Math.max(1, Math.ceil(rolls / 5));
       const areaM2 = netW * hM, dArea = unit === 'imperial' ? areaM2 * M2FT : areaM2, bud = rolls * price;
+      const wallPrimerL = Math.max(1, Math.ceil(areaM2 * 0.12));
       latest = { rm, br, sk: `${sk} (${fObj.label})`, qty: `${rolls} ${T.rolls} (${strips} ${T.strips})`, aux: `${paste} ${T.pasteU}`, bud };
       $('dosDiscipline').textContent = T.wpDisc;
       $('dosPrimaryVal').textContent = rolls; $('dosPrimaryUnit').textContent = T.rolls; $('dosExactArea').textContent = `${strips} ${T.strips}`;
@@ -262,7 +379,9 @@
       $('row3L').textContent = T.dropH; $('row3V').textContent = `${fmt(drop, 2)} m`;
       $('row4L').textContent = T.dropsRoll; $('row4V').textContent = `${dpr}`;
       $('row5L').textContent = T.paste; $('row5V').textContent = `${paste} ${T.pasteU}`;
-      $('dosBudget').textContent = `${cur()} ${Math.round(bud).toLocaleString(LANG === 'hu' ? 'hu-HU' : 'en-US')}`;
+      if ($('proRow1L')) { $('proRow1L').textContent = T.proWallPrimer; $('proRow1V').textContent = `${wallPrimerL} L`; }
+      if ($('proRow2L')) { $('proRow2L').textContent = LANG === 'hu' ? 'PRO · Tartalék sáv' : 'PRO · Spare Drop Allowance'; $('proRow2V').textContent = '+1 roll rec.'; }
+      $('dosBudget').textContent = fmtMoney(bud);
     }
   }
 
@@ -275,7 +394,7 @@
     if (tab === 'wp') $('dimC').value = ((+$('dimC').value || 0) * lf).toFixed(2);
     if (tab !== 'wp') {
       $('packYield').value = ((+$('packYield').value || 1) * af).toFixed(2);
-      $('unitPrice').value = ((+$('unitPrice').value || 0) / af).toFixed(2);
+      $('unitPrice').value = ((+$('unitPrice').value || 0) / af).toFixed(currency === 'HUF' ? 0 : 2);
     }
     unit = u;
     document.querySelectorAll('.u-len').forEach((e) => (e.textContent = imp ? 'ft' : 'm'));
@@ -297,35 +416,49 @@
     const esc = (s) => String(s).replace(/</g, '&lt;').replace(/>/g, '&gt;');
     tb.innerHTML = bom.map((r) => {
       tot += r.bud || 0;
-      return `<tr><td style="font-weight:500;color:var(--paper-pure);">${esc(r.rm)}</td><td style="color:var(--light-55);">${esc(r.br)}</td><td>${esc(r.sk)}</td><td class="tabular" style="font-weight:500;color:var(--paper-pure);">${esc(r.qty)}</td><td style="font-size:0.8rem;color:var(--light-55);">${esc(r.aux)}</td><td class="tabular" style="text-align:right;color:var(--clay);font-weight:500;">${cur()} ${Math.round(r.bud).toLocaleString(LANG === 'hu' ? 'hu-HU' : 'en-US')}</td></tr>`;
+      return `<tr><td style="font-weight:500;color:#e7e0d4;">${esc(r.rm)}</td><td style="color:var(--light-55);">${esc(r.br)}</td><td>${esc(r.sk)}</td><td class="tabular" style="font-weight:500;color:#e7e0d4;">${esc(r.qty)}</td><td style="font-size:0.8rem;color:var(--light-55);">${esc(r.aux)}</td><td class="tabular" style="text-align:right;color:var(--clay);font-weight:500;">${fmtMoney(r.bud || 0)}</td></tr>`;
     }).join('');
     $('bomTotalItems').textContent = `${bom.length} ${LANG === 'hu' ? 'helyiség' : 'spaces'}`;
-    $('bomTotalBudget').textContent = `${cur()} ${Math.round(tot).toLocaleString(LANG === 'hu' ? 'hu-HU' : 'en-US')}`;
+    $('bomTotalBudget').textContent = fmtMoney(tot);
     tf.hidden = false;
   }
 
   function updatePartnerSnippets() {
-    const name = ($('partnerNameInput').value || 'Partner Showroom').trim();
+    const inp = $('partnerNameInput');
+    if (!inp) return;
+    const name = (inp.value || 'Partner Showroom').trim();
     const base = LANG === 'hu' ? 'https://namihome.design/hu/anyagkalkulator/' : 'https://namihome.design/calculator/';
-    const url = `${base}?partner=${encodeURIComponent(name)}&tab=${tab}&unit=${unit}`;
-    $('embedCodeBox').textContent = `<iframe\n  src="${url}"\n  title="${name} — Powered by Nami Home Studio"\n  width="100%"\n  height="960"\n  style="border:1px solid #2b2723;background:#0c0b0a;"\n  loading="lazy"\n></iframe>`;
+    const url = `${base}?partner=${encodeURIComponent(name)}&tab=${tab}&unit=${unit}&cur=${currency}`;
+    $('embedCodeBox').textContent = `<iframe\n  src="${url}"\n  title="${name} — Powered by Nami Home Studio"\n  width="100%"\n  height="860"\n  style="border:1px solid #2b2723;background:#11100e;"\n  loading="lazy"\n></iframe>`;
     $('partnerLinkBox').textContent = url;
   }
 
+  // Event bindings
   document.querySelectorAll('.disc-tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.calcTab)));
+  document.querySelectorAll('[data-cur]').forEach((b) => b.addEventListener('click', () => setCurrency(b.dataset.cur)));
   ['roomLabel','brandLabel','skuLabel','dimA','dimB','dimC','wasteRange','packYield','extraParam','unitPrice'].forEach((id) => {
     const el = $(id); if (el) { el.addEventListener('input', calc); el.addEventListener('change', calc); }
   });
   $('unitMetricBtn').addEventListener('click', () => setUnit('metric'));
   $('unitImperialBtn').addEventListener('click', () => setUnit('imperial'));
-  $('addToScheduleBtn').addEventListener('click', () => { calc(); if (latest) { bom.push({ ...latest }); drawBom(); $('schedule-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } });
-  $('clearScheduleBtn').addEventListener('click', () => { bom = []; drawBom(); });
+  $('addToScheduleBtn').addEventListener('click', () => {
+    calc();
+    if (latest) {
+      bom.push({ ...latest });
+      saveBom();
+      drawBom();
+      $('schedule-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+  $('clearScheduleBtn').addEventListener('click', () => { bom = []; saveBom(); drawBom(); });
   $('loadSampleProjectBtn').addEventListener('click', () => {
+    const r = CURRENCIES[currency].rateFromEur;
     bom = [
-      { rm: T.defTileRoom, br: 'Italian Stone Line', sk: 'Honed Travertine (60 × 120 cm)', qty: `26 ${T.boxes} (37.4 m²)`, aux: `8× 25kg · 14 kg`, bud: 3557 },
-      { rm: T.defFloorRoom, br: 'European Oak Line', sk: 'Smoked Oak (French Chevron)', qty: `46 ${T.packs} (99.4 m²)`, aux: `9× 15kg · 48.2 fm`, bud: 11426 },
-      { rm: T.defWpRoom, br: 'Belgian Textile Line', sk: 'Natural Linen (70 cm)', qty: `5 ${T.rolls} (13 ${T.strips})`, aux: `1 ${T.pasteU}`, bud: 750 }
+      { rm: T.defTileRoom, br: 'Italian Stone Line', sk: 'Honed Travertine (60 × 120 cm)', qty: `26 ${T.boxes} (37.4 m²)`, aux: `8× 25kg · 14 kg`, bud: 3557 * r },
+      { rm: T.defFloorRoom, br: 'European Oak Line', sk: 'Smoked Oak (French Chevron)', qty: `46 ${T.packs} (99.4 m²)`, aux: `9× 15kg · 48.2 fm`, bud: 11426 * r },
+      { rm: T.defWpRoom, br: 'Belgian Textile Line', sk: 'Natural Linen (70 cm)', qty: `5 ${T.rolls} (13 ${T.strips})`, aux: `1 ${T.pasteU}`, bud: 750 * r }
     ];
+    saveBom();
     drawBom();
     $('schedule-section').scrollIntoView({ behavior: 'smooth' });
   });
@@ -333,26 +466,118 @@
   $('exportCsvBtn').addEventListener('click', () => {
     const rows = bom.length ? bom : (latest ? [latest] : []);
     if (!rows.length) return;
-    const csv = ['Room,Brand,Material,Order Qty,Supplies,Budget'].concat(rows.map((r) => [r.rm, r.br, r.sk, r.qty, r.aux, Math.round(r.bud || 0)].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))).join('\n');
+    const csv = [`Room,Brand,Material,Order Qty,Supplies,Budget (${currency})`].concat(rows.map((r) => [r.rm, r.br, r.sk, r.qty, r.aux, Math.round(r.bud || 0)].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))).join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'nami-studio-spec.csv';
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
   });
-  $('partnerNameInput').addEventListener('input', updatePartnerSnippets);
-  $('previewPartnerBtn').addEventListener('click', () => {
-    $('partnerBannerName').textContent = ($('partnerNameInput').value || 'Partner Showroom').trim();
-    $('partnerBanner').style.display = 'block';
-    updatePartnerSnippets();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-  $('copyEmbedBtn').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText($('embedCodeBox').textContent); $('copyEmbedStatus').textContent = T.copied; }
-    catch (_) { $('copyEmbedStatus').textContent = T.copyHint; }
-  });
 
+  // Nami Studio PRO Student Mode bindings
+  const proToggleBtn = $('proToggleBtn');
+  const proPanel = $('proDrawer');
+  if (proToggleBtn && proPanel) {
+    proToggleBtn.addEventListener('click', () => { proPanel.hidden = !proPanel.hidden; });
+  }
+  const proUnlockBtn = $('proUnlockBtn');
+  if (proUnlockBtn) {
+    proUnlockBtn.addEventListener('click', () => {
+      const code = ($('proCodeInput').value || '').trim().toUpperCase();
+      if (VALID_PRO_CODES.includes(code)) {
+        proActive = true;
+        try { localStorage.setItem('nami_pro_active', '1'); } catch (_) {}
+        if ($('proStatusMsg')) $('proStatusMsg').textContent = T.proUnlocked;
+        applyProUi();
+        calc();
+      } else if ($('proStatusMsg')) {
+        $('proStatusMsg').textContent = T.proInvalid;
+      }
+    });
+  }
+  const proStudioInp = $('proStudioNameInput');
+  const proContactInp = $('proStudioContactInput');
+  const proLogoInp = $('proLogoUpload');
+  if (proStudioInp) {
+    proStudioInp.addEventListener('input', () => {
+      proBrandName = proStudioInp.value.trim();
+      try { localStorage.setItem('nami_pro_studio', proBrandName); } catch (_) {}
+      applyProUi();
+    });
+  }
+  if (proContactInp) {
+    proContactInp.addEventListener('input', () => {
+      proContact = proContactInp.value.trim();
+      try { localStorage.setItem('nami_pro_contact', proContact); } catch (_) {}
+      applyProUi();
+    });
+  }
+  if (proLogoInp) {
+    proLogoInp.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        proLogoData = String(reader.result || '');
+        try { localStorage.setItem('nami_pro_logo', proLogoData); } catch (_) {}
+        applyProUi();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  const proResetBtn = $('proResetBtn');
+  if (proResetBtn) {
+    proResetBtn.addEventListener('click', () => {
+      proActive = false; proBrandName = ''; proContact = ''; proLogoData = '';
+      try {
+        localStorage.removeItem('nami_pro_active');
+        localStorage.removeItem('nami_pro_studio');
+        localStorage.removeItem('nami_pro_contact');
+        localStorage.removeItem('nami_pro_logo');
+      } catch (_) {}
+      if ($('proStudioNameInput')) $('proStudioNameInput').value = '';
+      if ($('proStudioContactInput')) $('proStudioContactInput').value = '';
+      applyProUi();
+      calc();
+    });
+  }
+
+  // Partner embed bindings
+  if ($('partnerNameInput')) $('partnerNameInput').addEventListener('input', updatePartnerSnippets);
+  if ($('previewPartnerBtn')) {
+    $('previewPartnerBtn').addEventListener('click', () => {
+      $('partnerBannerName').textContent = ($('partnerNameInput').value || 'Partner Showroom').trim();
+      $('partnerBanner').style.display = 'block';
+      updatePartnerSnippets();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  if ($('copyEmbedBtn')) {
+    $('copyEmbedBtn').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText($('embedCodeBox').textContent); $('copyEmbedStatus').textContent = T.copied; }
+      catch (_) { $('copyEmbedStatus').textContent = T.copyHint; }
+    });
+  }
+
+  // Initialization
+  loadProState();
   const params = new URLSearchParams(window.location.search);
-  if (params.get('partner')) { $('partnerBannerName').textContent = params.get('partner'); $('partnerBanner').style.display = 'block'; $('partnerNameInput').value = params.get('partner'); }
-  if (['tile', 'floor', 'wp'].includes(params.get('tab'))) switchTab(params.get('tab'));
-  else switchTab('tile');
+  if (params.get('pro') === '1' || VALID_PRO_CODES.includes((params.get('code') || '').toUpperCase())) {
+    proActive = true;
+    try { localStorage.setItem('nami_pro_active', '1'); } catch (_) {}
+  }
+  if (params.get('partner') && $('partnerBannerName')) {
+    $('partnerBannerName').textContent = params.get('partner');
+    $('partnerBanner').style.display = 'block';
+    if ($('partnerNameInput')) $('partnerNameInput').value = params.get('partner');
+  }
+  const curParam = (params.get('cur') || '').toUpperCase();
+  if (CURRENCIES[curParam]) currency = curParam;
+
+  const appRoot = $('calculator-app');
+  const defaultTab = (appRoot && appRoot.dataset.defaultTab) || 'tile';
+  const initTab = ['tile', 'floor', 'wp'].includes(params.get('tab')) ? params.get('tab') : defaultTab;
+
+  applyProUi();
+  setCurrency(currency);
+  switchTab(initTab);
   if (params.get('unit') === 'imperial') setUnit('imperial');
   drawBom();
   updatePartnerSnippets();

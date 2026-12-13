@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tile & Natural Stone Calculator — Exact Boxes, Cut Loss, Adhesive & Grout | Nami Home</title>
+  <meta name="description" content="Architectural tile and natural stone estimator with live laying blueprint: exact boxes, 60×120 & 120×260 slab waste, S1 adhesive bags, and rectified grout weight." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="theme-color" content="#11100e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nami Spec" />
+  <link rel="icon" type="image/png" href="/namihome-premium/assets/brand/favicon.png" />
+  <link rel="apple-touch-icon" href="/namihome-premium/assets/brand/favicon.png" />
+  <link rel="manifest" href="/namihome-premium/manifest.webmanifest" />
+
+  <link rel="canonical" href="https://namihome.design/tile-calculator/" />
+  <link rel="alternate" hreflang="en" href="https://namihome.design/tile-calculator/" />
+  <link rel="alternate" hreflang="hu" href="https://namihome.design/hu/csempe-kalkulator/" />
+  <link rel="alternate" hreflang="x-default" href="https://namihome.design/tile-calculator/" />
+  <link rel="alternate" type="text/markdown" title="Nami Home AI Index" href="https://namihome.design/llms.txt" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Nami Home" />
+  <meta property="og:title" content="Tile & Natural Stone Calculator — Exact Boxes, Cut Loss, Adhesive & Grout | Nami Home" />
+  <meta property="og:description" content="Architectural tile and natural stone estimator with live laying blueprint: exact boxes, 60×120 & 120×260 slab waste, S1 adhesive bags, and rectified grout weight." />
+  <meta property="og:url" content="https://namihome.design/tile-calculator/" />
+  <meta property="og:image" content="https://namihome.design/assets/renders/open-plan-living-with-primavera-oak-5.jpg" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://namihome.design/assets/renders/open-plan-living-with-primavera-oak-5.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/namihome-premium/styles.css?v=11" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://namihome.design/#organization",
+      "name": "Nami Home",
+      "url": "https://namihome.design/",
+      "email": "info@namihome.design",
+      "logo": "https://namihome.design/assets/brand/logo-full-light.png",
+      "founder": {
+        "@type": "Person",
+        "name": "Luca Thomson",
+        "jobTitle": "Founder & Principal Interior Architect",
+        "image": "https://namihome.design/assets/team/luca.jpg"
+      },
+      "sameAs": [
+        "https://www.instagram.com/namihome_design",
+        "https://www.linkedin.com/in/namihome",
+        "https://www.pinterest.com/namihomedesign",
+        "https://namihome.hu/"
+      ]
+    },
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": "https://namihome.design/#studio",
+      "name": "Nami Home — Interior Architecture, Turnkey Execution & Bespoke Joinery",
+      "url": "https://namihome.design/",
+      "image": "https://namihome.design/assets/renders/open-plan-living-with-primavera-oak-5.jpg",
+      "email": "info@namihome.design",
+      "priceRange": "$$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Budapest",
+        "addressCountry": "HU"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Budapest"
+        },
+        {
+          "@type": "Country",
+          "name": "Hungary"
+        },
+        {
+          "@type": "Continent",
+          "name": "Europe"
+        },
+        {
+          "@type": "City",
+          "name": "Dubai"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Tile & Natural Stone Calculator — Exact Boxes, Cut Loss, Adhesive & Grout",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "creator": {
+        "@id": "https://namihome.design/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What waste factor should I use for 60×120 cm or 120×260 cm porcelain slabs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Always allow at least 15% cut-loss waste for large-format slabs—especially when aligning stone veining across corners, shower niches, and mitred edges."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many 25 kg bags of flexible tile adhesive do I need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide total ordered m² by 5 for standard tiles (5 kg/m²) or by 3.8 for large slabs requiring back-buttering (6.5 kg/m²), then round up to full 25 kg bags."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator work for both metric (m²) and imperial (sq ft)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes—toggle m² / ft² in the top command bar to convert dimensions, box yields, adhesive weights (kg/lb), and pricing (HUF/EUR/USD) instantly."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header is-solid" id="siteHeader">
+    <div class="header-inner">
+      <a href="/namihome-premium/" class="brand-logo" aria-label="Nami Home">
+        <img src="/namihome-premium/assets/brand/logo-full-light.png" alt="Nami Home Design" width="44" height="44" />
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="/namihome-premium/">Home</a><a href="/namihome-premium/about/">Studio</a><a href="/namihome-premium/projects/">Projects</a><a href="/namihome-premium/design-build/">Design & Build</a><a href="/namihome-premium/services/">Services</a><a href="/namihome-premium/calculator/" class="is-active">Calculator</a>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="header-cta-btn" data-open-booking>Consultation</button>
+        <div class="lang-switch" aria-label="Language">
+          <a href="/namihome-premium/hu/csempe-kalkulator/" class="" hreflang="hu">HU</a>
+          <span class="lang-switch__sep">|</span>
+          <a href="/namihome-premium/tile-calculator/" class="is-active" hreflang="en">EN</a>
+        </div>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><line x1="2" y1="6" x2="18" y2="6" stroke="currentColor" stroke-width="1.4"/><line x1="2" y1="14" x2="18" y2="14" stroke="currentColor" stroke-width="1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <button type="button" class="mobile-drawer__close" id="drawerClose" aria-label="Close">×</button>
+    <a href="/namihome-premium/">Home</a><a href="/namihome-premium/about/">Studio</a><a href="/namihome-premium/projects/">Projects</a><a href="/namihome-premium/design-build/">Design & Build</a><a href="/namihome-premium/services/">Services</a><a href="/namihome-premium/process/">Process</a><a href="/namihome-premium/calculator/">Calculator</a><a href="/namihome-premium/tile-calculator/">Tile Calculator</a><a href="/namihome-premium/flooring-calculator/">Flooring Calculator</a><a href="/namihome-premium/wallpaper-calculator/">Wallpaper Calculator</a><a href="/namihome-premium/sketchup-course/">SketchUp Course</a><a href="/namihome-premium/faq/">FAQ</a><a href="/namihome-premium/contact/">Contact</a>
+    <button type="button" class="btn btn--white" style="margin-top:2rem;" data-open-booking>Book consultation</button>
+  </div>
+
+  <main id="main">
+
+    <div id="partnerBanner" style="display:none; margin-top:74px; background:#161411; color:#e7e0d4; border-bottom:1px solid rgba(181,152,122,0.35); padding:0.7rem 0;">
+      <div class="wrap" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.75rem; font-size:0.68rem; letter-spacing:0.22em; text-transform:uppercase;">
+        <span>Showroom Partner Edition — <strong id="partnerBannerName" style="color:var(--clay);"></strong></span>
+        <span style="color:var(--light-55);">Engineered by Nami Home Studio</span>
+      </div>
+    </div>
+
+    <section class="atelier-band" id="calculator-app" data-default-tab="tile">
+      <div class="wrap">
+        <!-- Unified Single-Row Command Bar (Zero Dead Space) -->
+        <div class="atelier-head">
+          <div style="display:flex; align-items:baseline; gap:0.9rem; flex-wrap:wrap;">
+            <h1 style="font-size:clamp(1.38rem, 2.1vw, 1.9rem); font-weight:200; letter-spacing:-0.025em; line-height:1.1; color:#e7e0d4;">
+              <strong style="font-weight:500;">Tile &amp; Stone</strong> Calculator.
+            </h1>
+            <span style="font-size:0.6rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--clay);">Nami Studio Spec</span>
+          </div>
+
+          <div class="atelier-toolbar no-print">
+            <div class="disc-tabs" role="tablist">
+              <button type="button" class="disc-tab is-active" data-calc-tab="tile" role="tab" aria-selected="true"><span class="disc-tab__num">01</span><span class="disc-tab__lbl">Tile & Stone</span></button>
+              <button type="button" class="disc-tab" data-calc-tab="floor" role="tab" aria-selected="false"><span class="disc-tab__num">02</span><span class="disc-tab__lbl">Floors</span></button>
+              <button type="button" class="disc-tab" data-calc-tab="wp" role="tab" aria-selected="false"><span class="disc-tab__num">03</span><span class="disc-tab__lbl">Wallpaper</span></button>
+            </div>
+            <div class="cur-group" aria-label="Currency">
+              <button type="button" class="cur-btn" data-cur="HUF">Ft</button>
+              <button type="button" class="cur-btn" data-cur="EUR">€</button>
+              <button type="button" class="cur-btn" data-cur="USD">$</button>
+            </div>
+            <div style="display:inline-flex; border:1px solid var(--rule-dark);">
+              <button type="button" id="unitMetricBtn" style="padding:0.55rem 0.78rem; font-size:0.64rem; letter-spacing:0.18em; background:rgba(181,152,122,0.2); color:#e7e0d4; border:none; font-weight:500; cursor:pointer;">m²</button>
+              <button type="button" id="unitImperialBtn" style="padding:0.55rem 0.78rem; font-size:0.64rem; letter-spacing:0.18em; background:transparent; color:var(--light-75); border:none; cursor:pointer;">ft²</button>
+            </div>
+            <button type="button" class="pro-pill" id="proToggleBtn">PRO Mode</button>
+            <button type="button" class="btn btn--outline-white btn--sm" id="loadSampleProjectBtn" style="padding:0.55rem 0.9rem; font-size:0.64rem;">200 m² Sample</button>
+          </div>
+        </div>
+
+        <!-- Collapsible Nami Studio PRO Student Drawer (White-Label PDF + Trade Chemistry) -->
+        <div id="proDrawer" class="pro-drawer no-print" hidden>
+          <div id="proLockFields">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:1rem;">
+              <div style="max-width:34rem;">
+                <p style="font-size:0.62rem; letter-spacing:0.24em; text-transform:uppercase; color:#b5987a; font-weight:500;">Nami Studio PRO · Architect & Student Edition</p>
+                <p style="font-size:0.84rem; color:rgba(231,224,212,0.72); margin-top:0.35rem; line-height:1.55;">
+                  Included free with Luca’s SketchUp course: white-label client PDF with your own studio logo + full site chemistry (primer, liquid waterproofing, self-leveling screed).
+                </p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; align-items:end; gap:0.65rem;">
+                <div class="arch-field" style="min-width:190px;">
+                  <label for="proCodeInput">Student / Pro Access Code</label>
+                  <input id="proCodeInput" class="arch-input" placeholder="SKETCHUP-2026" />
+                </div>
+                <button type="button" class="btn btn--sand btn--sm" id="proUnlockBtn" style="padding:0.65rem 1.15rem;">Unlock PRO</button>
+                <a href="/namihome-premium/sketchup-course/" class="btn btn--outline-white btn--sm" style="padding:0.65rem 1.05rem;">Get with Course →</a>
+              </div>
+            </div>
+            <p id="proStatusMsg" style="margin-top:0.6rem; font-size:0.74rem; color:#b5987a;"></p>
+          </div>
+
+          <div id="proUnlockedFields" hidden>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.9rem;">
+              <span style="font-size:0.64rem; letter-spacing:0.24em; text-transform:uppercase; color:#b5987a; font-weight:500;">✓ Nami Studio PRO Active · White-Label Studio PDF & Site Chemistry</span>
+              <button type="button" id="proResetBtn" style="background:none; border:none; color:rgba(231,224,212,0.5); font-size:0.66rem; letter-spacing:0.18em; text-transform:uppercase; cursor:pointer; text-decoration:underline;">Reset PRO</button>
+            </div>
+            <div class="arch-row-3">
+              <div class="arch-field"><label for="proStudioNameInput">Your Studio Name (PDF Header)</label><input id="proStudioNameInput" class="arch-input" placeholder="Pl. Kovács Anna Interior Studio" /></div>
+              <div class="arch-field"><label for="proStudioContactInput">Studio Contact on PDF</label><input id="proStudioContactInput" class="arch-input" placeholder="hello@studio.hu · +36 30 ..." /></div>
+              <div class="arch-field"><label for="proLogoUpload">Upload Your Studio Logo</label><input id="proLogoUpload" type="file" accept="image/*" class="arch-input" style="font-size:0.74rem; padding:0.25rem 0;" /></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact 100% Above-the-Fold Cockpit Grid -->
+        <div class="atelier-grid">
+          <!-- LEFT: 3 HAIRLINE-STRUCTURED INSTRUMENT BANDS -->
+          <div class="atelier-left">
+            <!-- Band 1: Dimensions + Metadata (Left) & Live Schematic (Right) Side-by-Side -->
+            <div class="atelier-panel atelier-split">
+              <div class="atelier-split__inputs">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+                    <span style="font-size:0.62rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--clay);">01 · Dimensions</span>
+                    <span style="font-size:0.6rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(231,224,212,0.38);">Live calculation</span>
+                  </div>
+                  <div class="arch-row-3">
+                    <div class="arch-field"><label for="dimA"><span id="lblDimA">Length</span><span class="u-len" style="color:var(--clay);">m</span></label><input id="dimA" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0.5" value="5.2" /></div>
+                    <div class="arch-field"><label for="dimB"><span id="lblDimB">Width</span><span class="u-len" style="color:var(--clay);">m</span></label><input id="dimB" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0.5" value="4.0" /></div>
+                    <div class="arch-field"><label for="dimC"><span id="lblDimC">Deductions</span><span id="unitDimC" class="u-area" style="color:var(--clay);">m²</span></label><input id="dimC" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0" value="1.8" /></div>
+                  </div>
+                </div>
+
+                <div class="arch-row-3" style="padding-top:0.7rem; border-top:1px solid rgba(231,224,212,0.08);">
+                  <div class="arch-field"><label for="roomLabel">Space / Zone</label><input id="roomLabel" class="arch-input" value="Master Bathroom" /></div>
+                  <div class="arch-field"><label for="brandLabel">Brand</label><input id="brandLabel" class="arch-input" placeholder="Marazzi / Haro" /></div>
+                  <div class="arch-field"><label for="skuLabel">Finish / SKU</label><input id="skuLabel" class="arch-input" value="Honed Roman Travertine" /></div>
+                </div>
+              </div>
+
+              <div class="blueprint-card">
+                <div class="blueprint-card__top">
+                  <span style="color:var(--light-55);">Live Schematic</span>
+                  <span id="bpMeta" class="tabular" style="color:var(--clay);"></span>
+                </div>
+                <div style="flex:1; display:flex; align-items:center; justify-content:center;">
+                  <svg id="blueprintSvg" viewBox="0 0 360 156" style="width:100%; max-height:152px; height:auto;" aria-label="Architectural laying schematic"></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Band 2: Laying Geometry + Inline Waste Fine-Tune Slider -->
+            <div class="atelier-panel atelier-panel--pad">
+              <div class="pat-header">
+                <div style="display:flex; align-items:baseline; gap:0.85rem; flex-wrap:wrap;">
+                  <span style="font-size:0.62rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--clay);">02 · Laying Geometry</span>
+                  <span id="wasteReadout" class="tabular" style="font-size:0.72rem; color:rgba(231,224,212,0.55);"></span>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.65rem; min-width:190px; flex:0 1 220px;">
+                  <span style="font-size:0.58rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(231,224,212,0.4); white-space:nowrap;">Waste</span>
+                  <input id="wasteRange" class="arch-range" type="range" min="5" max="25" value="15" />
+                  <span id="wastePctTag" class="tabular" style="font-size:0.72rem; color:#e7e0d4; width:2.2rem; text-align:right;">15%</span>
+                </div>
+              </div>
+              <div id="patternGrid" class="pat-grid"></div>
+            </div>
+
+            <!-- Band 3: Format Presets + Inline Technical Parameters -->
+            <div class="atelier-panel atelier-panel--pad" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:0.95rem;">
+              <div>
+                <span style="display:block; font-size:0.62rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--clay); margin-bottom:0.65rem;">03 · Format & Pack Parameters</span>
+                <div id="formatChips" class="chip-row"></div>
+              </div>
+              <div class="arch-row-3" style="padding-top:0.75rem; border-top:1px solid rgba(231,224,212,0.08);">
+                <div class="arch-field"><label for="packYield">Box / Pack (<span class="u-area">m²</span>)</label><input id="packYield" class="arch-input tabular" type="number" step="0.01" value="1.44" /></div>
+                <div class="arch-field"><label for="extraParam" id="lblExtraParam">Grout Joint (mm)</label><input id="extraParam" class="arch-input tabular" type="number" step="0.5" value="2.0" /></div>
+                <div class="arch-field"><label for="unitPrice">Unit Price (<span id="priceCurTag">€</span>)</label><input id="unitPrice" class="arch-input tabular" type="number" step="1" value="95" /></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: FLUSH TOP-ALIGNED SMOKED ESPRESSO SPECIFICATION DOSSIER -->
+          <aside class="spec-dossier" aria-live="polite">
+            <div>
+              <div class="dossier-head">
+                <div style="display:flex; align-items:center; gap:0.7rem;">
+                  <img id="dosBrandLogo" src="/namihome-premium/assets/brand/logo-mark-light.png" data-default-src="/namihome-premium/assets/brand/logo-mark-light.png" alt="Nami Home" style="height:26px; max-width:96px; width:auto; object-fit:contain;" />
+                  <div style="line-height:1.15;">
+                    <span id="dosBrandTitle" style="display:block; font-size:0.58rem; letter-spacing:0.24em; text-transform:uppercase; color:#b5987a; font-weight:500;">Specification Dossier</span>
+                    <span id="dosDiscipline" style="display:block; font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:rgba(231,224,212,0.55); margin-top:0.2rem;"></span>
+                    <span id="dosBrandContact" hidden style="display:block; font-size:0.62rem; color:rgba(231,224,212,0.52); margin-top:0.15rem;"></span>
+                  </div>
+                </div>
+                <span class="tabular" style="font-size:0.58rem; letter-spacing:0.22em; text-transform:uppercase; color:rgba(231,224,212,0.4);">REF · 2026</span>
+              </div>
+
+              <div style="padding:0.9rem 0 0.85rem;">
+                <h2 id="dosRoom" style="font-size:1.3rem; font-weight:300; letter-spacing:-0.015em; color:#e7e0d4;"></h2>
+                <p id="dosSku" style="font-size:0.74rem; color:rgba(231,224,212,0.5); margin-top:0.2rem;"></p>
+              </div>
+
+              <div class="dossier-kpi">
+                <div>
+                  <p style="font-size:0.58rem; letter-spacing:0.22em; text-transform:uppercase; color:#b5987a; font-weight:500;">Exact Order Quantity</p>
+                  <p style="margin-top:0.35rem; display:flex; align-items:baseline; gap:0.45rem;">
+                    <span id="dosPrimaryVal" class="dossier-kpi__big tabular"></span>
+                    <span id="dosPrimaryUnit" style="font-size:0.95rem; font-weight:300; color:rgba(231,224,212,0.58);"></span>
+                  </p>
+                </div>
+                <div style="text-align:right;">
+                  <p style="font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(231,224,212,0.45);">Total Supply</p>
+                  <p id="dosExactArea" class="tabular" style="font-size:1rem; font-weight:300; margin-top:0.3rem; color:#e7e0d4;"></p>
+                </div>
+              </div>
+
+              <div style="padding-block:0.35rem;">
+                <div class="dossier-row"><span id="row1L"></span><strong id="row1V" class="tabular"></strong></div>
+                <div class="dossier-row"><span id="row2L"></span><strong id="row2V" class="tabular"></strong></div>
+                <div class="dossier-row"><span id="row3L"></span><strong id="row3V" class="tabular"></strong></div>
+                <div class="dossier-row"><span id="row4L"></span><strong id="row4V" class="tabular"></strong></div>
+                <div class="dossier-row"><span id="row5L"></span><strong id="row5V" class="tabular"></strong></div>
+                <div id="proExtraRows" class="pro-rows" hidden>
+                  <div class="dossier-row"><span id="proRow1L"></span><strong id="proRow1V" class="tabular"></strong></div>
+                  <div class="dossier-row"><span id="proRow2L"></span><strong id="proRow2V" class="tabular"></strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="padding-top:0.85rem; border-top:1px solid rgba(231,224,212,0.1);">
+              <div style="display:flex; justify-content:space-between; align-items:baseline;">
+                <span style="font-size:0.64rem; letter-spacing:0.22em; text-transform:uppercase; color:rgba(231,224,212,0.5);">Est. Material Budget</span>
+                <strong id="dosBudget" class="tabular" style="font-size:1.45rem; font-weight:200; color:#d6cab9;"></strong>
+              </div>
+
+              <div style="margin-top:0.9rem; display:grid; gap:0.5rem;" class="no-print">
+                <button type="button" class="btn btn--sand btn--sm" id="addToScheduleBtn" style="width:100%; padding-block:0.85rem;">+ Add to Project Schedule</button>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+                  <button type="button" class="btn btn--outline-white btn--sm" id="printSpecBtn" style="padding-block:0.6rem; font-size:0.66rem;">PDF Dossier</button>
+                  <button type="button" class="btn btn--outline-white btn--sm" id="exportCsvBtn" style="padding-block:0.6rem; font-size:0.66rem;">CSV Export</button>
+                </div>
+              </div>
+
+              <p style="margin-top:0.8rem; font-size:0.68rem; line-height:1.5; color:rgba(231,224,212,0.44);">
+                <strong style="color:rgba(231,224,212,0.78); font-weight:500;">Studio Tip:</strong>
+                Millimeter cut-plans & slab matching typically save 10–15% stone waste.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- SEO Dedicated Calculator Switcher Strip -->
+        <nav class="seo-calc-nav no-print" aria-label="Dedicated Calculators">
+          <span style="color:rgba(231,224,212,0.35);">Direct Tools:</span>
+          <a href="/namihome-premium/calculator/">All-in-One Hub</a><a href="/namihome-premium/tile-calculator/" class="is-current">Tile & Stone Calculator</a><a href="/namihome-premium/flooring-calculator/">Flooring & Parquet Calculator</a><a href="/namihome-premium/wallpaper-calculator/">Wallpaper Calculator</a>
+        </nav>
+
+        <!-- Consolidated Multi-Room Schedule -->
+        <div id="schedule-section" style="margin-top:2rem; padding-top:1.75rem; border-top:1px solid var(--rule-dark);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:1rem; margin-bottom:1rem;">
+            <div style="display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap;">
+              <p class="label-caps" style="color:var(--clay);">Project Schedule</p>
+              <h2 style="font-size:1.1rem; font-weight:300; color:#e7e0d4;">Multi-Room, Multi-Brand Bill of Materials</h2>
+            </div>
+            <button type="button" class="btn btn--outline-white btn--sm no-print" id="clearScheduleBtn" style="padding:0.45rem 0.9rem; font-size:0.64rem;">Clear</button>
+          </div>
+          <div class="bom-wrap">
+            <table class="bom-table">
+              <thead><tr><th>Space</th><th>Brand</th><th>Material / Spec</th><th>Order Qty</th><th>Supplies</th><th style="text-align:right;">Budget</th></tr></thead>
+              <tbody id="bomBody"></tbody>
+              <tfoot id="bomFoot" hidden><tr style="background:rgba(231,224,212,0.03);"><td colspan="3" style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--light-75);">Consolidated Total</td><td id="bomTotalItems" class="tabular"></td><td style="color:var(--light-55);">Order Ready</td><td id="bomTotalBudget" class="tabular" style="text-align:right;font-size:1.05rem;color:#e7e0d4;"></td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Subtle Editorial Funnel into Luca's Hungarian SketchUp Course -->
+        <div class="course-bridge no-print">
+          <div style="max-width:44rem;">
+            <p class="label-caps" style="color:#b5987a; margin-bottom:0.4rem;">For Interior Designers · Nami Academy (Hungarian)</p>
+            <p style="font-size:1.05rem; font-weight:300; color:#e7e0d4; line-height:1.5;">
+              Master SketchUp interior architecture, custom kitchen millwork CAD, and 1:1 VR workflows with founder Luca Thomson—including 
+              <strong style="color:#b5987a; font-weight:500;">free lifetime Nami Studio PRO access</strong>
+               (white-label PDFs & full site chemistry).
+            </p>
+          </div>
+          <a href="/namihome-premium/sketchup-course/" class="btn btn--sand btn--sm">Explore SketchUp Course</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Below-the-Fold SEO Architect Guide + Cut-Loss Reference Table + FAQ (Google & AI LLM Authority) -->
+    <section class="guide-band">
+      <div class="wrap guide-grid">
+        <div>
+          <p class="label-caps label-caps--dark" style="margin-bottom:0.85rem;">Architectural Estimating Standard</p>
+          <h2 class="display-sm">Architectural Tile & Slab Estimating Guide</h2>
+          <p style="margin-top:1rem; color:var(--ink-muted); font-size:0.96rem; line-height:1.75;">
+            Exact tile ordering formula: Net Area (Length × Width − Deductions) × (1 + Laying Pattern Waste), rounded up to whole manufacturer boxes. Slabs 100 cm+ require back-buttering at 6.5 kg/m² of S1/S2 adhesive.
+          </p>
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Pattern / Material</th>
+                <th>Cut Loss</th>
+                <th>Site Specification</th>
+              </tr>
+            </thead>
+            <tbody><tr><td style="font-weight:500;">Straight Grid (60×60 cm / 24×24")</td><td class="tabular" style="color:var(--clay-deep); font-weight:500; white-space:nowrap;">+10%</td><td style="color:var(--ink-muted);">5.0 kg/m² S1 adhesive · ~5 m² per 25 kg bag</td></tr><tr><td style="font-weight:500;">Running Bond / Offset (10×30 – 30×60)</td><td class="tabular" style="color:var(--clay-deep); font-weight:500; white-space:nowrap;">+12%</td><td style="color:var(--ink-muted);">5.0 kg/m² S1 adhesive · leveling clips</td></tr><tr><td style="font-weight:500;">Large-Format Slab (60×120 – 120×260)</td><td class="tabular" style="color:var(--clay-deep); font-weight:500; white-space:nowrap;">+15%</td><td style="color:var(--ink-muted);">6.5 kg/m² S1/S2 adhesive (back-buttered)</td></tr><tr><td style="font-weight:500;">Herringbone / Zellige (10×30 cm)</td><td class="tabular" style="color:var(--clay-deep); font-weight:500; white-space:nowrap;">+18%</td><td style="color:var(--ink-muted);">5.0 kg/m² adhesive · higher grout demand</td></tr></tbody>
+          </table>
+        </div>
+
+        <div>
+          <p class="label-caps label-caps--dark" style="margin-bottom:0.85rem;">Frequently Asked Questions</p>
+          <div class="ruled-list"><details class="faq-item" open><summary>What waste factor should I use for 60×120 cm or 120×260 cm porcelain slabs?</summary><p class="faq-item__body">Always allow at least 15% cut-loss waste for large-format slabs—especially when aligning stone veining across corners, shower niches, and mitred edges.</p></details><details class="faq-item"><summary>How many 25 kg bags of flexible tile adhesive do I need?</summary><p class="faq-item__body">Divide total ordered m² by 5 for standard tiles (5 kg/m²) or by 3.8 for large slabs requiring back-buttering (6.5 kg/m²), then round up to full 25 kg bags.</p></details><details class="faq-item"><summary>Does the calculator work for both metric (m²) and imperial (sq ft)?</summary><p class="faq-item__body">Yes—toggle m² / ft² in the top command bar to convert dimensions, box yields, adhesive weights (kg/lb), and pricing (HUF/EUR/USD) instantly.</p></details></div>
+          <div style="margin-top:2rem; padding:1.5rem; background:var(--sand); border-left:2px solid var(--clay-deep);">
+            <p style="font-size:0.86rem; color:var(--ink); line-height:1.65;">
+              <strong>Need a millimeter tile-cut & millwork plan?</strong>
+               Nami Home delivers complete interior architecture, 1:1 VR walkthroughs, turnkey renovations, and in-house bespoke kitchens.
+            </p>
+            <button type="button" class="btn btn--dark btn--sm" style="margin-top:1rem;" data-open-booking>Book Free 30-Min Consultation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Brand Distributor Embed Section -->
+    <section class="band-charcoal no-print" id="partner-embed" style="padding-block:4rem;">
+      <div class="wrap grid-12">
+        <div class="col-5">
+          <p class="label-caps" style="color:var(--clay); margin-bottom:0.85rem;">Multi-Brand Distributor Embed</p>
+          <h2 class="display-md">Co-brand for your showroom—free.</h2>
+          <p style="margin-top:0.85rem; font-size:0.9rem; color:var(--light-55); line-height:1.65;">
+            Zero development required: open the direct showroom link on tablets/QR cards or drop the 1-line iframe embed into any website.
+          </p>
+          <div class="arch-field" style="margin-top:1.5rem;">
+            <label for="partnerNameInput">Distributor / Showroom Name</label>
+            <input id="partnerNameInput" class="arch-input" type="text" value="Atelier Surface &amp; Stone Budapest" />
+          </div>
+          <div style="margin-top:1.35rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
+            <button type="button" class="btn btn--sand btn--sm" id="previewPartnerBtn">Preview Showroom Mode</button>
+            <button type="button" class="btn btn--outline-white btn--sm" id="copyEmbedBtn">Copy Iframe Code</button>
+          </div>
+          <p id="copyEmbedStatus" style="margin-top:0.75rem; font-size:0.8rem; color:var(--clay);"></p>
+        </div>
+        <div class="col-7">
+          <p class="label-caps" style="margin-bottom:0.5rem;">Iframe Embed (1-Line Copy &amp; Paste)</p>
+          <pre class="code-block" id="embedCodeBox"></pre>
+          <p class="label-caps" style="margin:1.25rem 0 0.5rem;">Direct Tablet / QR Showroom Link (Zero Code)</p>
+          <pre class="code-block" id="partnerLinkBox"></pre>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-main">
+      <div>
+        <img src="/namihome-premium/assets/brand/logo-full-light.png" alt="Nami Home" class="footer-logo" width="54" height="54" loading="lazy" />
+        <p style="margin-top:1.15rem; max-width:22rem; font-size:0.9rem; color:var(--light-55); line-height:1.7;">
+          Modern interior architecture, turnkey execution, and in-house bespoke joinery—from Budapest across Europe, Dubai, and the USA.
+        </p>
+      </div>
+      <div>
+        <p class="label-caps">Navigation</p>
+        <ul class="footer-list">
+          <li><a href="/namihome-premium/">Home</a></li><li><a href="/namihome-premium/about/">Studio</a></li><li><a href="/namihome-premium/projects/">Projects</a></li><li><a href="/namihome-premium/design-build/">Design & Build</a></li><li><a href="/namihome-premium/services/">Services</a></li><li><a href="/namihome-premium/process/">Process</a></li><li><a href="/namihome-premium/calculator/">Calculator</a></li><li><a href="/namihome-premium/tile-calculator/">Tile Calculator</a></li><li><a href="/namihome-premium/flooring-calculator/">Flooring Calculator</a></li><li><a href="/namihome-premium/wallpaper-calculator/">Wallpaper Calculator</a></li><li><a href="/namihome-premium/sketchup-course/">SketchUp Course</a></li><li><a href="/namihome-premium/faq/">FAQ</a></li><li><a href="/namihome-premium/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label-caps">Connect</p>
+        <ul class="footer-list">
+          <li>Budapest, Hungary</li>
+          <li><a href="mailto:info@namihome.design">info@namihome.design</a></li>
+          <li><a href="mailto:info@namihome.hu">info@namihome.hu</a></li>
+          <li><a href="https://www.instagram.com/namihome_design" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.pinterest.com/namihomedesign" target="_blank" rel="noopener noreferrer">Pinterest</a></li>
+          <li><a href="https://www.linkedin.com/in/namihome" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="/namihome-premium/llms.txt">AI Index (llms.txt)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bar">
+      <p>© 2026 Nami Home. All rights reserved.</p>
+      <p>Interior Architecture · Turnkey Execution · Bespoke Kitchens & Joinery</p>
+    </div>
+  </footer>
+
+  <!-- Consultation Modal -->
+  <div class="modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+    <div class="modal__box">
+      <button type="button" class="modal__close" data-close-modal aria-label="Close">×</button>
+      <p class="label-caps label-caps--dark" style="margin-bottom:1rem;">Complimentary · 30 Minutes</p>
+      <h2 id="bkTitle" class="display-md" style="color:var(--ink);">Let’s discuss your residence.</h2>
+      <p style="margin-top:1rem; color:var(--ink-muted); font-size:0.95rem;">
+        Schedule a video call or Budapest studio meeting to discuss architecture, 1:1 VR, turnkey execution, or international design.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:2rem;">
+        <a href="https://calendly.com/namihome-info/30min" target="_blank" rel="noopener noreferrer" class="btn btn--dark-solid">Open Calendly</a>
+        <a href="/namihome-premium/contact/" class="btn btn--dark">Written Brief</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Museum Lightbox -->
+  <div class="modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Gallery preview">
+    <button type="button" class="modal__close" data-close-modal aria-label="Close" style="color:var(--paper-pure); border-color:rgba(246,242,234,0.35);">×</button>
+    <button type="button" class="lb-nav lb-nav--prev" id="lbPrev" aria-label="Previous">‹</button>
+    <div class="modal__lightbox">
+      <img id="lightboxImg" src="" alt="" style="max-height:80vh; margin-inline:auto; object-fit:contain;" />
+      <div style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-75);">
+        <span id="lightboxCap"></span>
+        <span id="lightboxCounter" class="tabular"></span>
+      </div>
+    </div>
+    <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="Next">›</button>
+  </div>
+
+  <script src="/namihome-premium/app.js?v=6" defer></script>
+  <script src="/namihome-premium/calculator.js?v=10" defer></script>
+</body>
+</html>

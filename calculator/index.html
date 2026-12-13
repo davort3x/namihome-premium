@@ -3,11 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nami Studio Spec — Tile, Stone, Floors & Wallpaper Material Estimator | Nami Home</title>
-  <meta name="description" content="Free luxury architectural tile, stone, floors, and wallpaper estimator with live laying schematic, Metric/Imperial units, and multi-brand showroom mode." />
+  <title>Architectural Material Estimator — Tile, Stone, Floors & Wallpaper | Nami Home</title>
+  <meta name="description" content="Free luxury architectural tile, stone, flooring, and wallpaper estimator with live laying schematic, cut-loss waste rules, HUF/EUR/USD budgets, and white-label PRO PDF export." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <meta name="theme-color" content="#0c0b0a" />
+  <meta name="theme-color" content="#11100e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nami Spec" />
   <link rel="icon" type="image/png" href="/namihome-premium/assets/brand/favicon.png" />
+  <link rel="apple-touch-icon" href="/namihome-premium/assets/brand/favicon.png" />
+  <link rel="manifest" href="/namihome-premium/manifest.webmanifest" />
 
   <link rel="canonical" href="https://namihome.design/calculator/" />
   <link rel="alternate" hreflang="en" href="https://namihome.design/calculator/" />
@@ -17,8 +22,8 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Nami Home" />
-  <meta property="og:title" content="Nami Studio Spec — Tile, Stone, Floors & Wallpaper Material Estimator | Nami Home" />
-  <meta property="og:description" content="Free luxury architectural tile, stone, floors, and wallpaper estimator with live laying schematic, Metric/Imperial units, and multi-brand showroom mode." />
+  <meta property="og:title" content="Architectural Material Estimator — Tile, Stone, Floors & Wallpaper | Nami Home" />
+  <meta property="og:description" content="Free luxury architectural tile, stone, flooring, and wallpaper estimator with live laying schematic, cut-loss waste rules, HUF/EUR/USD budgets, and white-label PRO PDF export." />
   <meta property="og:url" content="https://namihome.design/calculator/" />
   <meta property="og:image" content="https://namihome.design/assets/renders/open-plan-living-with-primavera-oak-5.jpg" />
   <meta property="og:locale" content="en_US" />
@@ -28,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/namihome-premium/styles.css?v=10" />
+  <link rel="stylesheet" href="/namihome-premium/styles.css?v=11" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -88,6 +93,50 @@
           "name": "United States"
         }
       ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Architectural Material Estimator — Tile, Stone, Floors & Wallpaper",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "creator": {
+        "@id": "https://namihome.design/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much cut-loss waste should I add for tiles, parquet, and wallpaper?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add 10% for straight grid tiles or staggered planks, 15% for large-format slabs (60×120 to 120×260 cm) or herringbone, and 18% for 45° French Chevron. Always round up to full manufacturer boxes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Nami Studio Spec calculate adhesive, grout, and skirting automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under-ordering S1 flexible adhesive or forgetting +10% mitre waste on baseboards halts installation crews. Our estimator calculates trade-accurate site consumables alongside boxes and rolls."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can multi-brand tile and flooring showrooms use this calculator for free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Any multi-brand distributor can launch a co-branded showroom URL (?partner=ShowroomName) or paste our 1-line iframe embed directly onto their website at zero cost."
+          }
+        }
+      ]
     }
   ]
 }
@@ -122,7 +171,7 @@
 
   <div class="mobile-drawer" id="mobileDrawer">
     <button type="button" class="mobile-drawer__close" id="drawerClose" aria-label="Close">×</button>
-    <a href="/namihome-premium/">Home</a><a href="/namihome-premium/about/">Studio</a><a href="/namihome-premium/projects/">Projects</a><a href="/namihome-premium/design-build/">Design & Build</a><a href="/namihome-premium/services/">Services</a><a href="/namihome-premium/process/">Process</a><a href="/namihome-premium/calculator/">Calculator</a><a href="/namihome-premium/faq/">FAQ</a><a href="/namihome-premium/contact/">Contact</a>
+    <a href="/namihome-premium/">Home</a><a href="/namihome-premium/about/">Studio</a><a href="/namihome-premium/projects/">Projects</a><a href="/namihome-premium/design-build/">Design & Build</a><a href="/namihome-premium/services/">Services</a><a href="/namihome-premium/process/">Process</a><a href="/namihome-premium/calculator/">Calculator</a><a href="/namihome-premium/tile-calculator/">Tile Calculator</a><a href="/namihome-premium/flooring-calculator/">Flooring Calculator</a><a href="/namihome-premium/wallpaper-calculator/">Wallpaper Calculator</a><a href="/namihome-premium/sketchup-course/">SketchUp Course</a><a href="/namihome-premium/faq/">FAQ</a><a href="/namihome-premium/contact/">Contact</a>
     <button type="button" class="btn btn--white" style="margin-top:2rem;" data-open-booking>Book consultation</button>
   </div>
 
@@ -135,15 +184,15 @@
       </div>
     </div>
 
-    <section class="atelier-band" id="calculator-app">
+    <section class="atelier-band" id="calculator-app" data-default-tab="tile">
       <div class="wrap">
         <!-- Unified Single-Row Command Bar (Zero Dead Space) -->
         <div class="atelier-head">
-          <div style="display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap;">
-            <h1 style="font-size:clamp(1.45rem, 2.2vw, 1.95rem); font-weight:200; letter-spacing:-0.025em; line-height:1.1; color:#e7e0d4;">
+          <div style="display:flex; align-items:baseline; gap:0.9rem; flex-wrap:wrap;">
+            <h1 style="font-size:clamp(1.38rem, 2.1vw, 1.9rem); font-weight:200; letter-spacing:-0.025em; line-height:1.1; color:#e7e0d4;">
               <strong style="font-weight:500;">Material</strong> Estimator.
             </h1>
-            <span style="font-size:0.62rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--clay);">Nami Studio Spec</span>
+            <span style="font-size:0.6rem; letter-spacing:0.24em; text-transform:uppercase; color:var(--clay);">Nami Studio Spec</span>
           </div>
 
           <div class="atelier-toolbar no-print">
@@ -152,11 +201,52 @@
               <button type="button" class="disc-tab" data-calc-tab="floor" role="tab" aria-selected="false"><span class="disc-tab__num">02</span><span class="disc-tab__lbl">Floors</span></button>
               <button type="button" class="disc-tab" data-calc-tab="wp" role="tab" aria-selected="false"><span class="disc-tab__num">03</span><span class="disc-tab__lbl">Wallpaper</span></button>
             </div>
-            <div style="display:inline-flex; border:1px solid var(--rule-dark);">
-              <button type="button" id="unitMetricBtn" style="padding:0.55rem 0.85rem; font-size:0.66rem; letter-spacing:0.18em; background:rgba(181,152,122,0.2); color:#e7e0d4; border:none; font-weight:500; cursor:pointer;">m²</button>
-              <button type="button" id="unitImperialBtn" style="padding:0.55rem 0.85rem; font-size:0.66rem; letter-spacing:0.18em; background:transparent; color:var(--light-75); border:none; cursor:pointer;">ft²</button>
+            <div class="cur-group" aria-label="Currency">
+              <button type="button" class="cur-btn" data-cur="HUF">Ft</button>
+              <button type="button" class="cur-btn" data-cur="EUR">€</button>
+              <button type="button" class="cur-btn" data-cur="USD">$</button>
             </div>
-            <button type="button" class="btn btn--outline-white btn--sm" id="loadSampleProjectBtn" style="padding:0.55rem 1rem; font-size:0.66rem;">200 m² Sample</button>
+            <div style="display:inline-flex; border:1px solid var(--rule-dark);">
+              <button type="button" id="unitMetricBtn" style="padding:0.55rem 0.78rem; font-size:0.64rem; letter-spacing:0.18em; background:rgba(181,152,122,0.2); color:#e7e0d4; border:none; font-weight:500; cursor:pointer;">m²</button>
+              <button type="button" id="unitImperialBtn" style="padding:0.55rem 0.78rem; font-size:0.64rem; letter-spacing:0.18em; background:transparent; color:var(--light-75); border:none; cursor:pointer;">ft²</button>
+            </div>
+            <button type="button" class="pro-pill" id="proToggleBtn">PRO Mode</button>
+            <button type="button" class="btn btn--outline-white btn--sm" id="loadSampleProjectBtn" style="padding:0.55rem 0.9rem; font-size:0.64rem;">200 m² Sample</button>
+          </div>
+        </div>
+
+        <!-- Collapsible Nami Studio PRO Student Drawer (White-Label PDF + Trade Chemistry) -->
+        <div id="proDrawer" class="pro-drawer no-print" hidden>
+          <div id="proLockFields">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:1rem;">
+              <div style="max-width:34rem;">
+                <p style="font-size:0.62rem; letter-spacing:0.24em; text-transform:uppercase; color:#b5987a; font-weight:500;">Nami Studio PRO · Architect & Student Edition</p>
+                <p style="font-size:0.84rem; color:rgba(231,224,212,0.72); margin-top:0.35rem; line-height:1.55;">
+                  Included free with Luca’s SketchUp course: white-label client PDF with your own studio logo + full site chemistry (primer, liquid waterproofing, self-leveling screed).
+                </p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; align-items:end; gap:0.65rem;">
+                <div class="arch-field" style="min-width:190px;">
+                  <label for="proCodeInput">Student / Pro Access Code</label>
+                  <input id="proCodeInput" class="arch-input" placeholder="SKETCHUP-2026" />
+                </div>
+                <button type="button" class="btn btn--sand btn--sm" id="proUnlockBtn" style="padding:0.65rem 1.15rem;">Unlock PRO</button>
+                <a href="/namihome-premium/sketchup-course/" class="btn btn--outline-white btn--sm" style="padding:0.65rem 1.05rem;">Get with Course →</a>
+              </div>
+            </div>
+            <p id="proStatusMsg" style="margin-top:0.6rem; font-size:0.74rem; color:#b5987a;"></p>
+          </div>
+
+          <div id="proUnlockedFields" hidden>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:0.9rem;">
+              <span style="font-size:0.64rem; letter-spacing:0.24em; text-transform:uppercase; color:#b5987a; font-weight:500;">✓ Nami Studio PRO Active · White-Label Studio PDF & Site Chemistry</span>
+              <button type="button" id="proResetBtn" style="background:none; border:none; color:rgba(231,224,212,0.5); font-size:0.66rem; letter-spacing:0.18em; text-transform:uppercase; cursor:pointer; text-decoration:underline;">Reset PRO</button>
+            </div>
+            <div class="arch-row-3">
+              <div class="arch-field"><label for="proStudioNameInput">Your Studio Name (PDF Header)</label><input id="proStudioNameInput" class="arch-input" placeholder="Pl. Kovács Anna Interior Studio" /></div>
+              <div class="arch-field"><label for="proStudioContactInput">Studio Contact on PDF</label><input id="proStudioContactInput" class="arch-input" placeholder="hello@studio.hu · +36 30 ..." /></div>
+              <div class="arch-field"><label for="proLogoUpload">Upload Your Studio Logo</label><input id="proLogoUpload" type="file" accept="image/*" class="arch-input" style="font-size:0.74rem; padding:0.25rem 0;" /></div>
+            </div>
           </div>
         </div>
 
@@ -222,7 +312,7 @@
               <div class="arch-row-3" style="padding-top:0.75rem; border-top:1px solid rgba(231,224,212,0.08);">
                 <div class="arch-field"><label for="packYield">Box / Pack (<span class="u-area">m²</span>)</label><input id="packYield" class="arch-input tabular" type="number" step="0.01" value="1.44" /></div>
                 <div class="arch-field"><label for="extraParam" id="lblExtraParam">Grout Joint (mm)</label><input id="extraParam" class="arch-input tabular" type="number" step="0.5" value="2.0" /></div>
-                <div class="arch-field"><label for="unitPrice">Unit Price (€/$)</label><input id="unitPrice" class="arch-input tabular" type="number" step="1" value="95" /></div>
+                <div class="arch-field"><label for="unitPrice">Unit Price (<span id="priceCurTag">€</span>)</label><input id="unitPrice" class="arch-input tabular" type="number" step="1" value="95" /></div>
               </div>
             </div>
           </div>
@@ -232,10 +322,11 @@
             <div>
               <div class="dossier-head">
                 <div style="display:flex; align-items:center; gap:0.7rem;">
-                  <img src="/namihome-premium/assets/brand/logo-mark-light.png" alt="Nami Home" style="height:26px; width:auto;" />
-                  <div style="line-height:1.1;">
-                    <span style="display:block; font-size:0.58rem; letter-spacing:0.24em; text-transform:uppercase; color:#b5987a; font-weight:500;">Specification Dossier</span>
+                  <img id="dosBrandLogo" src="/namihome-premium/assets/brand/logo-mark-light.png" data-default-src="/namihome-premium/assets/brand/logo-mark-light.png" alt="Nami Home" style="height:26px; max-width:96px; width:auto; object-fit:contain;" />
+                  <div style="line-height:1.15;">
+                    <span id="dosBrandTitle" style="display:block; font-size:0.58rem; letter-spacing:0.24em; text-transform:uppercase; color:#b5987a; font-weight:500;">Specification Dossier</span>
                     <span id="dosDiscipline" style="display:block; font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:rgba(231,224,212,0.55); margin-top:0.2rem;"></span>
+                    <span id="dosBrandContact" hidden style="display:block; font-size:0.62rem; color:rgba(231,224,212,0.52); margin-top:0.15rem;"></span>
                   </div>
                 </div>
                 <span class="tabular" style="font-size:0.58rem; letter-spacing:0.22em; text-transform:uppercase; color:rgba(231,224,212,0.4);">REF · 2026</span>
@@ -266,6 +357,10 @@
                 <div class="dossier-row"><span id="row3L"></span><strong id="row3V" class="tabular"></strong></div>
                 <div class="dossier-row"><span id="row4L"></span><strong id="row4V" class="tabular"></strong></div>
                 <div class="dossier-row"><span id="row5L"></span><strong id="row5V" class="tabular"></strong></div>
+                <div id="proExtraRows" class="pro-rows" hidden>
+                  <div class="dossier-row"><span id="proRow1L"></span><strong id="proRow1V" class="tabular"></strong></div>
+                  <div class="dossier-row"><span id="proRow2L"></span><strong id="proRow2V" class="tabular"></strong></div>
+                </div>
               </div>
             </div>
 
@@ -291,8 +386,14 @@
           </aside>
         </div>
 
+        <!-- SEO Dedicated Calculator Switcher Strip -->
+        <nav class="seo-calc-nav no-print" aria-label="Dedicated Calculators">
+          <span style="color:rgba(231,224,212,0.35);">Direct Tools:</span>
+          <a href="/namihome-premium/calculator/" class="is-current">All-in-One Hub</a><a href="/namihome-premium/tile-calculator/">Tile & Stone Calculator</a><a href="/namihome-premium/flooring-calculator/">Flooring & Parquet Calculator</a><a href="/namihome-premium/wallpaper-calculator/">Wallpaper Calculator</a>
+        </nav>
+
         <!-- Consolidated Multi-Room Schedule -->
-        <div id="schedule-section" style="margin-top:2.25rem; padding-top:1.75rem; border-top:1px solid var(--rule-dark);">
+        <div id="schedule-section" style="margin-top:2rem; padding-top:1.75rem; border-top:1px solid var(--rule-dark);">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:1rem; margin-bottom:1rem;">
             <div style="display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap;">
               <p class="label-caps" style="color:var(--clay);">Project Schedule</p>
@@ -308,6 +409,54 @@
             </table>
           </div>
         </div>
+
+        <!-- Subtle Editorial Funnel into Luca's Hungarian SketchUp Course -->
+        <div class="course-bridge no-print">
+          <div style="max-width:44rem;">
+            <p class="label-caps" style="color:#b5987a; margin-bottom:0.4rem;">For Interior Designers · Nami Academy (Hungarian)</p>
+            <p style="font-size:1.05rem; font-weight:300; color:#e7e0d4; line-height:1.5;">
+              Master SketchUp interior architecture, custom kitchen millwork CAD, and 1:1 VR workflows with founder Luca Thomson—including 
+              <strong style="color:#b5987a; font-weight:500;">free lifetime Nami Studio PRO access</strong>
+               (white-label PDFs & full site chemistry).
+            </p>
+          </div>
+          <a href="/namihome-premium/sketchup-course/" class="btn btn--sand btn--sm">Explore SketchUp Course</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Below-the-Fold SEO Architect Guide + Cut-Loss Reference Table + FAQ (Google & AI LLM Authority) -->
+    <section class="guide-band">
+      <div class="wrap guide-grid">
+        <div>
+          <p class="label-caps label-caps--dark" style="margin-bottom:0.85rem;">Architectural Estimating Standard</p>
+          <h2 class="display-sm">How Architects Calculate Exact Tile, Flooring & Wallpaper Quantities</h2>
+          <p style="margin-top:1rem; color:var(--ink-muted); font-size:0.96rem; line-height:1.75;">
+            Most site delays come from under-ordering (resulting in mismatched dye lots or calibers) or guessing cut-loss percentages. Below are Nami Home’s exact architectural estimating standards used across Budapest, Europe, Dubai, and the USA.
+          </p>
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Pattern / Material</th>
+                <th>Cut Loss</th>
+                <th>Site Specification</th>
+              </tr>
+            </thead>
+            <tbody><tr><td style="font-weight:500;">Straight Grid Ceramic / Porcelain (60×60)</td><td class="tabular" style="color:var(--clay-deep); font-weight:500; white-space:nowrap;">+10%</td><td style="color:var(--ink-muted);">5.0 kg/m² S1 flex adhesive · 2 mm rectified joint</td></tr><tr><td style="font-weight:500;">Large-Format Stone / Slab (60×120 – 120×260)</td><td class="tabular" style="color:var(--clay-deep); font-weight:500; white-space:nowrap;">+15%</td><td style="color:var(--ink-muted);">6.5 kg/m² S1/S2 adhesive (back-buttered)</td></tr><tr><td style="font-weight:500;">Wide Oak Plank / Engineered / SPC</td><td class="tabular" style="color:var(--clay-deep); font-weight:500; white-space:nowrap;">+8–10%</td><td style="color:var(--ink-muted);">1.25 kg/m² MS-polymer or acoustic underlay + 10% skirting</td></tr><tr><td style="font-weight:500;">Herringbone & 45° French Chevron Parquet</td><td class="tabular" style="color:var(--clay-deep); font-weight:500; white-space:nowrap;">+15–18%</td><td style="color:var(--ink-muted);">Full-trowel MS-polymer glue-down · 3 mm leveling screed</td></tr><tr><td style="font-weight:500;">Wallpaper (Free Match vs. 53 cm Repeat)</td><td class="tabular" style="color:var(--clay-deep); font-weight:500; white-space:nowrap;">+10–25%</td><td style="color:var(--ink-muted);">Ceiling height + 10 cm trim rounded to pattern repeat</td></tr></tbody>
+          </table>
+        </div>
+
+        <div>
+          <p class="label-caps label-caps--dark" style="margin-bottom:0.85rem;">Frequently Asked Questions</p>
+          <div class="ruled-list"><details class="faq-item" open><summary>How much cut-loss waste should I add for tiles, parquet, and wallpaper?</summary><p class="faq-item__body">Add 10% for straight grid tiles or staggered planks, 15% for large-format slabs (60×120 to 120×260 cm) or herringbone, and 18% for 45° French Chevron. Always round up to full manufacturer boxes.</p></details><details class="faq-item"><summary>Why does Nami Studio Spec calculate adhesive, grout, and skirting automatically?</summary><p class="faq-item__body">Under-ordering S1 flexible adhesive or forgetting +10% mitre waste on baseboards halts installation crews. Our estimator calculates trade-accurate site consumables alongside boxes and rolls.</p></details><details class="faq-item"><summary>Can multi-brand tile and flooring showrooms use this calculator for free?</summary><p class="faq-item__body">Yes. Any multi-brand distributor can launch a co-branded showroom URL (?partner=ShowroomName) or paste our 1-line iframe embed directly onto their website at zero cost.</p></details></div>
+          <div style="margin-top:2rem; padding:1.5rem; background:var(--sand); border-left:2px solid var(--clay-deep);">
+            <p style="font-size:0.86rem; color:var(--ink); line-height:1.65;">
+              <strong>Need a millimeter tile-cut & millwork plan?</strong>
+               Nami Home delivers complete interior architecture, 1:1 VR walkthroughs, turnkey renovations, and in-house bespoke kitchens.
+            </p>
+            <button type="button" class="btn btn--dark btn--sm" style="margin-top:1rem;" data-open-booking>Book Free 30-Min Consultation</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -317,20 +466,23 @@
         <div class="col-5">
           <p class="label-caps" style="color:var(--clay); margin-bottom:0.85rem;">Multi-Brand Distributor Embed</p>
           <h2 class="display-md">Co-brand for your showroom—free.</h2>
-          <div class="arch-field" style="margin-top:1.75rem;">
+          <p style="margin-top:0.85rem; font-size:0.9rem; color:var(--light-55); line-height:1.65;">
+            Zero development required: open the direct showroom link on tablets/QR cards or drop the 1-line iframe embed into any website.
+          </p>
+          <div class="arch-field" style="margin-top:1.5rem;">
             <label for="partnerNameInput">Distributor / Showroom Name</label>
             <input id="partnerNameInput" class="arch-input" type="text" value="Atelier Surface &amp; Stone Budapest" />
           </div>
-          <div style="margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
+          <div style="margin-top:1.35rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
             <button type="button" class="btn btn--sand btn--sm" id="previewPartnerBtn">Preview Showroom Mode</button>
             <button type="button" class="btn btn--outline-white btn--sm" id="copyEmbedBtn">Copy Iframe Code</button>
           </div>
           <p id="copyEmbedStatus" style="margin-top:0.75rem; font-size:0.8rem; color:var(--clay);"></p>
         </div>
         <div class="col-7">
-          <p class="label-caps" style="margin-bottom:0.5rem;">Iframe Embed</p>
+          <p class="label-caps" style="margin-bottom:0.5rem;">Iframe Embed (1-Line Copy &amp; Paste)</p>
           <pre class="code-block" id="embedCodeBox"></pre>
-          <p class="label-caps" style="margin:1.25rem 0 0.5rem;">Showroom Link</p>
+          <p class="label-caps" style="margin:1.25rem 0 0.5rem;">Direct Tablet / QR Showroom Link (Zero Code)</p>
           <pre class="code-block" id="partnerLinkBox"></pre>
         </div>
       </div>
@@ -349,7 +501,7 @@
       <div>
         <p class="label-caps">Navigation</p>
         <ul class="footer-list">
-          <li><a href="/namihome-premium/">Home</a></li><li><a href="/namihome-premium/about/">Studio</a></li><li><a href="/namihome-premium/projects/">Projects</a></li><li><a href="/namihome-premium/design-build/">Design & Build</a></li><li><a href="/namihome-premium/services/">Services</a></li><li><a href="/namihome-premium/process/">Process</a></li><li><a href="/namihome-premium/calculator/">Calculator</a></li><li><a href="/namihome-premium/faq/">FAQ</a></li><li><a href="/namihome-premium/contact/">Contact</a></li>
+          <li><a href="/namihome-premium/">Home</a></li><li><a href="/namihome-premium/about/">Studio</a></li><li><a href="/namihome-premium/projects/">Projects</a></li><li><a href="/namihome-premium/design-build/">Design & Build</a></li><li><a href="/namihome-premium/services/">Services</a></li><li><a href="/namihome-premium/process/">Process</a></li><li><a href="/namihome-premium/calculator/">Calculator</a></li><li><a href="/namihome-premium/tile-calculator/">Tile Calculator</a></li><li><a href="/namihome-premium/flooring-calculator/">Flooring Calculator</a></li><li><a href="/namihome-premium/wallpaper-calculator/">Wallpaper Calculator</a></li><li><a href="/namihome-premium/sketchup-course/">SketchUp Course</a></li><li><a href="/namihome-premium/faq/">FAQ</a></li><li><a href="/namihome-premium/contact/">Contact</a></li>
         </ul>
       </div>
       <div>
@@ -402,6 +554,6 @@
   </div>
 
   <script src="/namihome-premium/app.js?v=6" defer></script>
-  <script src="/namihome-premium/calculator.js?v=9" defer></script>
+  <script src="/namihome-premium/calculator.js?v=10" defer></script>
 </body>
 </html>

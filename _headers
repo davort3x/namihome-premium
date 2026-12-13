@@ -8,7 +8,31 @@
   X-Frame-Options: ALLOWALL
   Content-Security-Policy: frame-ancestors *
 
+/tile-calculator/*
+  X-Frame-Options: ALLOWALL
+  Content-Security-Policy: frame-ancestors *
+
+/flooring-calculator/*
+  X-Frame-Options: ALLOWALL
+  Content-Security-Policy: frame-ancestors *
+
+/wallpaper-calculator/*
+  X-Frame-Options: ALLOWALL
+  Content-Security-Policy: frame-ancestors *
+
 /hu/anyagkalkulator/*
+  X-Frame-Options: ALLOWALL
+  Content-Security-Policy: frame-ancestors *
+
+/hu/csempe-kalkulator/*
+  X-Frame-Options: ALLOWALL
+  Content-Security-Policy: frame-ancestors *
+
+/hu/parketta-kalkulator/*
+  X-Frame-Options: ALLOWALL
+  Content-Security-Policy: frame-ancestors *
+
+/hu/tapeta-kalkulator/*
   X-Frame-Options: ALLOWALL
   Content-Security-Policy: frame-ancestors *
 
