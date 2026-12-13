@@ -52,7 +52,7 @@
     proWallPrimer: 'PRO · Wall Sizing Primer',
     emptyBom: 'Add spaces above or click “200 m² Sample” to preview a multi-brand showroom specification.',
     copied: 'Embed snippet copied to clipboard.', copyHint: 'Copy the iframe snippet on the right.',
-    defTileRoom: 'Master Bathroom', defFloorRoom: 'Living & Dining Salon', defWpRoom: 'Master Suite Feature Wall',
+    defTileRoom: 'Master Bathroom', defFloorRoom: 'Living & Dining', defWpRoom: 'Bedroom Feature Wall',
     cutLoss: 'cut allowance', bags: 'bags', buckets: 'buckets',
     proUnlocked: 'Nami Studio PRO active — white-label studio PDF & full site chemistry unlocked.',
     proInvalid: 'Invalid code. Try your course code (e.g. SKETCHUP-2026 or NAMI-PRO).',
@@ -313,6 +313,10 @@
       $('extraParam').value = '53';
       $('unitPrice').value = defaultPriceFor('wp');
     }
+    if ($('wasteControl')) $('wasteControl').style.display = t === 'wp' ? 'none' : 'flex';
+    if ($('packField')) $('packField').hidden = t === 'wp';
+    if ($('band3ParamsRow')) $('band3ParamsRow').className = t === 'wp' ? 'arch-row-2' : 'arch-row-3';
+    if ($('lblUnitPrice')) $('lblUnitPrice').textContent = t === 'wp' ? (LANG === 'hu' ? 'Ár / tekercs' : 'Price / Roll') : (LANG === 'hu' ? 'Egységár' : 'Unit Price');
     renderPatterns();
     renderFormats();
     calc();

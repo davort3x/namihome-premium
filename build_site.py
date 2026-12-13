@@ -239,7 +239,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=18" />
+  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=20" />
   <script type="application/ld+json">
 {json_ld}
   </script>
@@ -1311,7 +1311,7 @@ def page_calculator(lang, preset='hub'):
                   <span style="font-size:0.65rem; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; color:#c9ab8b;">{'02 · Fektetési geometria' if is_hu else '02 · Laying Geometry'}</span>
                   <span id="wasteReadout" class="tabular" style="font-size:0.74rem; color:rgba(242,236,226,0.74);"></span>
                 </div>
-                <div style="display:flex; align-items:center; gap:0.65rem; min-width:190px; flex:0 1 230px;">
+                <div id="wasteControl" style="display:flex; align-items:center; gap:0.65rem; min-width:190px; flex:0 1 230px;">
                   <span style="font-size:0.62rem; letter-spacing:0.18em; text-transform:uppercase; color:rgba(242,236,226,0.68); white-space:nowrap;">{'Ráhagyás' if is_hu else 'Waste'}</span>
                   <input id="wasteRange" class="arch-range" type="range" min="5" max="25" value="15" />
                   <span id="wastePctTag" class="tabular" style="font-size:0.76rem; color:#f4efe6; font-weight:500; width:2.3rem; text-align:right;">15%</span>
@@ -1341,10 +1341,10 @@ def page_calculator(lang, preset='hub'):
                   </div>
                 </div>
               </div>
-              <div class="arch-row-3" style="padding-top:0.85rem; border-top:1px solid rgba(231,224,212,0.12);">
-                <div class="arch-field"><label for="packYield"><span>{'Doboz / Csomag' if is_hu else 'Box / Pack'}</span><span class="u-area" style="color:#c9ab8b;">m²</span></label><input id="packYield" class="arch-input tabular" type="number" step="0.01" value="1.44" /></div>
+              <div id="band3ParamsRow" class="arch-row-3" style="padding-top:0.85rem; border-top:1px solid rgba(231,224,212,0.12);">
+                <div id="packField" class="arch-field"><label for="packYield"><span>{'Doboz / Csomag' if is_hu else 'Box / Pack'}</span><span class="u-area" style="color:#c9ab8b;">m²</span></label><input id="packYield" class="arch-input tabular" type="number" step="0.01" value="1.44" /></div>
                 <div class="arch-field"><label for="extraParam"><span id="lblExtraParam">{'Fugaszélesség' if is_hu else 'Grout Joint'}</span><span id="unitExtraParam" style="color:#c9ab8b;">mm</span></label><input id="extraParam" class="arch-input tabular" type="number" step="0.5" value="2.0" /></div>
-                <div class="arch-field"><label for="unitPrice"><span>{'Egységár' if is_hu else 'Unit Price'}</span><span id="priceCurTag" style="color:#c9ab8b;">{'Ft' if is_hu else '€'}</span></label><input id="unitPrice" class="arch-input tabular" type="number" step="1" value="{'38000' if is_hu else '95'}" /></div>
+                <div class="arch-field"><label for="unitPrice"><span id="lblUnitPrice">{'Egységár' if is_hu else 'Unit Price'}</span><span id="priceCurTag" style="color:#c9ab8b;">{'Ft' if is_hu else '€'}</span></label><input id="unitPrice" class="arch-input tabular" type="number" step="1" value="{'38000' if is_hu else '95'}" /></div>
               </div>
             </div>
           </div>
@@ -1549,7 +1549,7 @@ def page_calculator(lang, preset='hub'):
         'floor': '/assets/renders/oak-and-stone-modern-living-room-17.jpg',
         'wp': '/assets/renders/halo3.jpg',
     }
-    return render_shell(route_key, lang, title, desc, body, extra_graph=extra_graph, solid_header=True, extra_scripts='<script src="/calculator.min.js?v=14" defer></script>', og_image=og_map.get(preset))
+    return render_shell(route_key, lang, title, desc, body, extra_graph=extra_graph, solid_header=True, extra_scripts='<script src="/calculator.min.js?v=16" defer></script>', og_image=og_map.get(preset))
 
 
 def page_kurzus_hu():
