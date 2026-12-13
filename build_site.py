@@ -16,7 +16,6 @@ ROUTES = [
     ('home',         '/',                      '/hu/',                           'Home',                 'Kezdőlap'),
     ('about',        '/about/',                '/hu/rolunk/',                    'Studio',               'Rólunk'),
     ('projects',     '/projects/',             '/hu/projektek/',                 'Projects',             'Munkáink'),
-    ('design_build', '/design-build/',         '/hu/tervezes-es-kivitelezes/',   'Design & Build',       'Kivitelezés'),
     ('services',     '/services/',             '/hu/szolgaltatasok/',            'Services',             'Szolgáltatások'),
     ('process',      '/process/',              '/hu/folyamat/',                  'Process',              'Folyamat'),
     ('calculator',   '/calculator/',           '/hu/anyagkalkulator/',           'Calculator',           'Kalkulátor'),
@@ -56,26 +55,26 @@ ROOM_GROUPS = [
 
 FAQ_EN = [
     ("Does Nami Home only design interiors, or do you execute the renovation and build custom furniture too?",
-     "We deliver complete end-to-end projects under one roof. Alongside interior architecture, lighting engineering, and 1:1 VR walkthroughs, our own renovation team handles full site execution and our dedicated carpentry workshop manufactures custom kitchens, stone islands, wardrobes, and architectural furniture."),
+     "We deliver complete end-to-end projects under one studio contract. Alongside interior architecture, lighting engineering, and 1:1 VR walkthroughs, our renovation team handles full site execution while our vetted master joinery partners build custom kitchens, stone islands, wardrobes, and architectural furniture directly from our shop drawings."),
     ("How do 1:1 VR walkthroughs prevent expensive construction mistakes?",
      "Renders show how a space will look; VR shows how it will feel at true human scale. Walking through your future rooms lets you verify ceiling heights, kitchen island clearances, storage ergonomics, and daylight before a single wall is moved."),
     ("Can Nami Home work on homes outside Hungary—across Europe, Dubai, or the United States?",
      "Yes. We provide full turnkey design, renovation execution, and bespoke joinery across Budapest, Hungary, and Central Europe. For Europe, Dubai (UAE), and the USA, we deliver remote interior architecture, 1:1 VR walkthrough reviews, shipped material palettes, and Metric/Imperial construction & millwork drawing sets."),
-    ("What makes your carpenter-crafted kitchens different from modular showroom brands?",
-     "Modular brands force architecture into standard widths and filler strips. Because our architects design directly for our own master joiners, every stone island, concealed appliance wall, fluted oak door, and recessed lighting cove aligns flush to the millimeter."),
+    ("What makes your bespoke kitchens different from modular showroom brands?",
+     "Modular brands force architecture into standard widths and filler strips. Because our architects produce millimeter-accurate shop drawings and oversee fabrication with our trusted master joiners, every stone island, concealed appliance wall, fluted oak door, and recessed lighting cove aligns flush to the millimeter."),
     ("How does the Material Calculator help multi-brand tile, stone, and flooring distributors?",
      "Nami Studio Spec is completely brand-agnostic and free. Multi-brand showrooms can open a co-branded link (?partner=DistributorName) or embed it on their website to calculate exact boxes, pattern waste (diagonal, herringbone, French chevron), adhesive, grout, and wallpaper repeat drops across multi-room orders.")
 ]
 
 FAQ_HU = [
     ("A Nami Home csak belsőépítészeti tervezést végez, vagy a kivitelezést és az egyedi bútorokat is vállaljátok?",
-     "Teljes körű, egy kézben tartott megvalósítást nyújtunk. A belsőépítészeti tervezés, világítástechnika és 1:1 VR bejárás mellett saját kivitelező csapatunk végzi a felújítást, saját asztalosműhelyünk pedig elkészíti az egyedi tervezésű konyhákat, kőszigeteket, gardróbok és beépített bútorokat."),
+     "Teljes körű, egy kézben tartott megvalósítást nyújtunk. A belsőépítészeti tervezés, világítástechnika és 1:1 VR bejárás mellett kivitelező csapatunk végzi a felújítást, bevált mesterasztalos partnereinkkel és közvetlen műszaki felügyeletünkkel pedig elkészítjük az egyedi tervezésű konyhákat, kőszigeteket, gardróbokat és beépített bútorokat."),
     ("Hogyan előzi meg az 1:1 VR bejárás a költséges helyszíni hibákat?",
      "A látványterv megmutatja, hogyan fog kinézni a tér; a VR megmutatja, milyen benne élni. Valódi léptékben ellenőrizheted a belmagasságot, a konyhasziget arányait és a fényeket még a bontás előtt."),
     ("Vállaltok projekteket Magyarországon kívül (Európa, Dubaj, USA)?",
      "Igen. Budapesten, Magyarországon és Közép-Európában kulcsrakész tervezést, kivitelezést és egyedi asztalosmunkát vállalunk. Európa többi részén, Dubajban és az USA-ban távoli belsőépítészeti csomagot, 1:1 VR bejárást, postázott anyagminta-dobozt és metrikus/imperiális kiviteli rajzokat biztosítunk."),
-    ("Miben más egy saját gyártású Nami Home konyha a moduláris konyhákhoz képest?",
-     "A moduláris konyhák kötött elemekhez és takarólécekhez kényszerítik a teret. Saját asztalosműhelyünk közvetlenül építészeink gyártmánytervei alapján dolgozik, így minden kősziget, rejtett gépfal és lamellás front milliméterpontosan illeszkedik."),
+    ("Miben más egy egyedi Nami Home konyha a moduláris konyhákhoz képest?",
+     "A moduláris konyhák kötött elemekhez és takarólécekhez kényszerítik a teret. Mi milliméterpontos gyártmánytervek alapján, bevált mesterasztalos partnereinkkel készíttetjük és felügyeljük a kivitelezést, így minden kősziget, rejtett gépfal és lamellás front tökéletesen illeszkedik."),
     ("Hogyan segíti a Nami Studio Spec Anyagkalkulátor a több márkát forgalmazó bemutatótermeket?",
      "A kalkulátor teljesen márka-független és ingyenes. A több burkolat-, kő-, parketta- vagy tapétamárkát forgalmazó bemutatótermek saját nevükkel (?partner=Bemutatóterem) vagy weboldalukba ágyazva számolhatják ki a pontos dobozszámot, fektetési ráhagyást, ragasztót és fugát.")
 ]
@@ -147,14 +146,14 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
         graph.extend(extra_graph)
     json_ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
 
-    # Top nav keeps a clean 6-link luxury exhibition hierarchy (NO course in top header!)
-    top_keys = ['home', 'about', 'projects', 'design_build', 'services', 'calculator']
+    # Top nav keeps a clean 5-link luxury exhibition hierarchy (NO course in top header!)
+    top_keys = ['home', 'about', 'projects', 'services', 'calculator']
     calc_keys = {'calculator', 'calc_tile', 'calc_floor', 'calc_wp'}
     nav_html = "".join(
         f'<a href="{ROUTE_MAP[k]["hu" if is_hu else "en"]}"{" class=\"is-active\"" if (k == route_key or (k == "calculator" and route_key in calc_keys)) else ""}>{ROUTE_MAP[k]["hu_nav" if is_hu else "en_nav"]}</a>'
         for k in top_keys
     )
-    mob_keys = ['home', 'about', 'projects', 'design_build', 'services', 'process', 'calculator', 'calc_tile', 'calc_floor', 'calc_wp', 'faq', 'contact']
+    mob_keys = ['home', 'about', 'projects', 'services', 'process', 'calculator', 'calc_tile', 'calc_floor', 'calc_wp', 'faq', 'contact']
     mob_html = "".join(
         f'<a href="{ROUTE_MAP[k]["hu" if is_hu else "en"]}">{ROUTE_MAP[k]["hu_nav" if is_hu else "en_nav"]}</a>'
         for k in mob_keys
@@ -250,7 +249,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
       <div>
         <img src="/assets/brand/logo-full-light.png" alt="Nami Home" class="footer-logo" width="54" height="54" loading="lazy" />
         <p style="margin-top:1.15rem; max-width:22rem; font-size:0.9rem; color:var(--light-55); line-height:1.7;">
-          {'Modern terek, kulcsrakész kivitelezés és egyedi asztalosmunkák egy kézből — Budapesttől Európán át Dubajig és az USA-ig.' if is_hu else 'Modern interior architecture, turnkey execution, and in-house bespoke joinery—from Budapest across Europe, Dubai, and the USA.'}
+          {'Modern terek, kulcsrakész kivitelezés és egyedi asztalosmunkák egy kézből — Budapesttől Európán át Dubajig és az USA-ig.' if is_hu else 'Modern interior architecture, turnkey execution, and bespoke kitchens & joinery—from Budapest across Europe, Dubai, and the USA.'}
         </p>
       </div>
       <div>
@@ -336,7 +335,7 @@ def page_home(lang):
     is_hu = lang == 'hu'
     lookbook = [
         ('open-plan-living-with-primavera-oak-5',            'NAPPALI & ÉTKEZŐ' if is_hu else 'OPEN-PLAN LIVING',   'Diósd Residence — Salon',             '200 m² · Architecture, 1:1 VR & Custom Millwork'),
-        ('modern-oak-kitchen-with-stone-island-22',          'EGYEDI KONYHA' if is_hu else 'BESPOKE KITCHEN',       'Monolithic Stone & Fluted Oak',       'In-House Carpentry · Veined Natural Stone Island'),
+        ('modern-oak-kitchen-with-stone-island-22',          'EGYEDI KONYHA' if is_hu else 'BESPOKE KITCHEN',       'Monolithic Stone & Fluted Oak',       'Bespoke Carpentry · Veined Natural Stone Island'),
         ('floating-staircase-with-mirror-and-glass-rail-11', 'ÉPÍTÉSZET & KIVITELEZÉS' if is_hu else 'ARCHITECTURE', 'Cantilevered Oak Staircase',          'Sculpted Illuminated Plinth & Bronze Mirror'),
         ('bathroom-1',                                       'FÜRDŐ & KŐBURKOLAT' if is_hu else 'SPA SANCTUARY',    'Reeded Glass & Veined Stone Bath',    'Bookmatched Slabs & Custom Floating Oak Vanity'),
         ('oval-dining-room-with-ring-chandelier-11',         'ÉTKEZŐ' if is_hu else 'DINING GALLERY',               'Panoramic Oak Dining Salon',          'Sculptural Dining Table & Crystal Ring Lighting'),
@@ -419,14 +418,14 @@ def page_home(lang):
         <p class="label-caps label-caps--dark">{'Rólunk · Stúdió' if is_hu else 'About · The Studio'}</p>
         <h2 class="display-md">{'Minden tér egy' if is_hu else 'Every space built'} <strong style="font-weight:500;">{'teljes megvalósítás.' if is_hu else 'without compromise.'}</strong></h2>
         <p class="split-50__copy">
-          {'A legtöbb stúdió a látványtervnél megáll. A Nami Home egy kézben egyesíti a belsőépítészeti tervezést, az 1:1 arányú VR bejárást, a saját csapattal végzett teljes kivitelezést és a saját asztalosműhelyben készülő egyedi konyhákat és bútorokat.' if is_hu else 'Most studios stop at 3D renders. Nami Home unites interior architecture, 1:1 immersive VR walkthroughs, full turnkey construction by our own renovation team, and in-house bespoke carpentry for custom kitchens and furniture.'}
+          {'A legtöbb stúdió a látványtervnél megáll. A Nami Home egy kézben egyesíti a belsőépítészeti tervezést, az 1:1 arányú VR bejárást, a teljes körű kivitelezést és a bevált mesterasztalos partnereinkkel készülő egyedi konyhákat és bútorokat.' if is_hu else 'Most studios stop at 3D renders. Nami Home unites interior architecture, 1:1 immersive VR walkthroughs, full turnkey construction, and bespoke kitchens & cabinetry crafted with our trusted master joinery partners.'}
         </p>
         <blockquote class="split-50__quote">
-          {'„Amikor az építész, a kivitelező és az asztalosmester egyetlen stúdióban dolgozik, a kész otthon pontosan olyan időtálló és nyugodt lesz, mint a terv.”' if is_hu else '“When the architect, builder, and master carpenter share one roof, nothing is ever lost between the vision and the finished home.”'}
+          {'„Amikor a tervezés, a kivitelezés és az egyedi bútorgyártás egyetlen kézben marad, a kész otthon pontosan olyan időtálló és nyugodt lesz, mint a terv.”' if is_hu else '“When design, site execution, and bespoke joinery are held under one studio standard, nothing is ever lost between the vision and the finished home.”'}
         </blockquote>
         <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:0.5rem;">
           <a href="{'/hu/rolunk/' if is_hu else '/about/'}" class="btn btn--dark">{'Ismerj meg minket' if is_hu else 'Meet the Studio'}</a>
-          <a href="{'/hu/tervezes-es-kivitelezes/' if is_hu else '/design-build/'}" class="btn btn--dark-solid">{'Tervezés & Kivitelezés' if is_hu else 'Design & Build'}</a>
+          <a href="{'/hu/szolgaltatasok/' if is_hu else '/services/'}" class="btn btn--dark-solid">{'Szolgáltatásaink' if is_hu else 'Explore Services'}</a>
         </div>
       </div>
       <div class="split-50__media">
@@ -464,7 +463,7 @@ def page_home(lang):
         </div>
         <div class="stat-cell">
           <p class="stat-cell__num tabular">100%</p>
-          <p class="stat-cell__lbl">{'Saját Asztalosműhely' if is_hu else 'In-House Carpentry'}</p>
+          <p class="stat-cell__lbl">{'Egyedi Bútor & Konyha' if is_hu else 'Bespoke Kitchens & Joinery'}</p>
         </div>
         <div class="stat-cell">
           <p class="stat-cell__num tabular">360°</p>
@@ -502,7 +501,7 @@ def page_home(lang):
         <div class="grid-12" style="align-items:end; margin-bottom:4.5rem;">
           <div class="col-7">
             <p class="label-caps label-caps--dark" style="margin-bottom:1rem;">{'Egyetlen felelős stúdió' if is_hu else 'One Studio · Total Accountability'}</p>
-            <h2 class="display-md">{'Belsőépítészet, kivitelezés és egyedi konyhagyártás egy kézben.' if is_hu else 'Architecture, site execution, and bespoke kitchens under one roof.'}</h2>
+            <h2 class="display-md">{'Belsőépítészet, kivitelezés és egyedi konyhák egy kézben.' if is_hu else 'Architecture, site execution, and bespoke kitchens under one roof.'}</h2>
           </div>
           <p class="col-5" style="color:var(--ink-muted); font-size:1.05rem;">
             {'Magyarországon és Közép-Európában kulcsrakész megvalósítással, Európa többi részén, Dubajban és az Egyesült Államokban teljes belsőépítészeti, VR és gyártmánytervi csomaggal.' if is_hu else 'Turnkey build and custom joinery across Hungary & Central Europe; remote architecture, 1:1 VR, and Metric/Imperial millwork documentation across Europe, Dubai, and the USA.'}
@@ -518,15 +517,15 @@ def page_home(lang):
           </article>
           <article class="pillar">
             <div class="pillar__img"><img src="/assets/renders/stone-island-kitchen-with-lounge-beyond-8.jpg" alt="Bespoke stone kitchen & joinery" loading="lazy" /></div>
-            <p class="label-caps label-caps--dark">02 · {'Asztalosműhely' if is_hu else 'Bespoke Joinery'}</p>
-            <h3 class="display-sm">{'Egyedi konyhák & bútorok' if is_hu else 'Custom Kitchens & Millwork'}</h3>
-            <p style="color:var(--ink-muted); font-size:0.95rem;">{'Saját mesterasztalosaink gyártják a monolit kőszigeteket, lamellás tölgy konyhákat, gardróbszobákat és beépített falakat.' if is_hu else 'In-house master joiners crafting monolithic stone islands, fluted oak kitchens, ceiling-height wardrobes, and integrated library walls.'}</p>
+            <p class="label-caps label-caps--dark">02 · {'Egyedi bútorok' if is_hu else 'Bespoke Joinery'}</p>
+            <h3 class="display-sm">{'Egyedi konyhák & asztalosmunka' if is_hu else 'Custom Kitchens & Millwork'}</h3>
+            <p style="color:var(--ink-muted); font-size:0.95rem;">{'Milliméterpontos gyártmánytervek alapján, bevált mesterasztalos partnereinkkel valósítjuk meg a monolit kőszigeteket, tölgy konyhákat és gardróbszobákat.' if is_hu else 'Millimeter-accurate shop drawings crafted with our vetted master joinery partners for monolithic stone islands, fluted oak kitchens, and wardrobes.'}</p>
           </article>
           <article class="pillar">
             <div class="pillar__img"><img src="/assets/renders/smoky-glass-stair-in-modern-foyer-4.jpg" alt="Turnkey execution & foyer" loading="lazy" /></div>
             <p class="label-caps label-caps--dark">03 · {'Kivitelezés' if is_hu else 'Turnkey Build'}</p>
-            <h3 class="display-sm">{'Saját kivitelező csapat' if is_hu else 'Full Site Execution'}</h3>
-            <p style="color:var(--ink-muted); font-size:0.95rem;">{'Teljes körű felújítás bontástól a gépészeten, nagylapos burkoláson és parkettázáson át a kulcsátadásig.' if is_hu else 'Complete renovation execution—demolition, MEP, large-format stonework, chevron flooring, and handover under direct architectural control.'}</p>
+            <h3 class="display-sm">{'Kulcsrakész megvalósítás' if is_hu else 'Full Site Execution'}</h3>
+            <p style="color:var(--ink-muted); font-size:0.95rem;">{'Teljes körű felújítás bontástól a gépészeten, nagylapos burkoláson és parkettázáson át a kulcsátadásig, szigorú építész felügyelettel.' if is_hu else 'Complete renovation execution—demolition, MEP, large-format stonework, chevron flooring, and handover under direct architectural control.'}</p>
           </article>
         </div>
 
@@ -547,7 +546,7 @@ def page_home(lang):
     {closing_cta_band(is_hu)}
     '''
     title = "Nami Home — Luxus Belsőépítészet, Kulcsrakész Kivitelezés & Egyedi Konyhák | Budapest" if is_hu else "Nami Home — Luxury Interior Architecture, Turnkey Execution & Bespoke Joinery | Budapest · Europe · Dubai · USA"
-    desc = "Prémium belsőépítészet Budapesten: 1:1 VR bejárás, kulcsrakész felújítás saját kivitelező csapattal és egyedi asztalos konyhák gyártása. Magyarország, Európa, Dubaj és USA." if is_hu else "Luxury interior architecture, 1:1 immersive VR walkthroughs, full turnkey renovation execution, and in-house bespoke kitchens & joinery across Budapest, Europe, Dubai, and the USA."
+    desc = "Prémium belsőépítészet Budapesten: 1:1 VR bejárás, kulcsrakész felújítás és egyedi tervezésű konyhák kivitelezése. Magyarország, Európa, Dubaj és USA." if is_hu else "Luxury interior architecture, 1:1 immersive VR walkthroughs, full turnkey renovation execution, and bespoke kitchens & joinery across Budapest, Europe, Dubai, and the USA."
     return render_shell('home', lang, title, desc, body, solid_header=False, preload_hero=True)
 
 
@@ -637,46 +636,6 @@ def page_about(lang):
     return render_shell('about', lang, title, desc, body, solid_header=True)
 
 
-def page_design_build(lang):
-    is_hu = lang == 'hu'
-    body = f'''
-    <section class="page-hero-dark">
-      <div class="wrap">
-        <p class="label-caps" style="margin-bottom:1.25rem;">{'Kulcsrakész kivitelezés & asztalosműhely' if is_hu else 'Turnkey Execution & Bespoke Carpentry'}</p>
-        <h1 class="display-lg" style="max-width:56rem;">{'A látványtervtől a kulcsátadásig és az egyedi konyháig.' if is_hu else 'From architectural render to custom kitchen and handover.'}</h1>
-      </div>
-    </section>
-    <section class="band-paper reveal">
-      <div class="wrap">
-        <div class="pillars-3">
-          <div class="pillar">
-            <div class="pillar__img"><img src="/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg" alt="Custom kitchen" /></div>
-            <p class="label-caps label-caps--dark">01 · {'Asztalosműhely' if is_hu else 'Joinery Workshop'}</p>
-            <h2 class="display-sm">{'Egyedi konyhák & bútorok' if is_hu else 'Bespoke Kitchens & Millwork'}</h2>
-            <p style="color:var(--ink-muted);">{'Monolit kőszigetek, lamellás tölgy szekrények, rejtett gépfalak, gardróbszobák és könyvesfalak saját gyártásban.' if is_hu else 'Monolithic stone islands, fluted oak cabinetry, concealed appliance walls, wardrobes, and libraries built in-house.'}</p>
-          </div>
-          <div class="pillar">
-            <div class="pillar__img"><img src="/assets/renders/bathroom-1.jpg" alt="Turnkey stone bathroom" /></div>
-            <p class="label-caps label-caps--dark">02 · {'Kivitelezés' if is_hu else 'Renovation Team'}</p>
-            <h2 class="display-sm">{'Teljes körű felújítás' if is_hu else 'Full Turnkey Construction'}</h2>
-            <p style="color:var(--ink-muted);">{'Bontás, gépészet, elektromos hálózat, nagyformátumú kőburkolás, parkettázás és világítástechnika egyetlen csapat kezében.' if is_hu else 'Demolition, MEP, electrical, large-format stone cladding, parquet flooring, and architectural lighting executed by our own crew.'}</p>
-          </div>
-          <div class="pillar">
-            <div class="pillar__img"><img src="/assets/renders/floating-staircase-with-mirror-and-glass-rail-11.jpg" alt="Architectural supervision" /></div>
-            <p class="label-caps label-caps--dark">03 · {'Nemzetközi' if is_hu else 'International'}</p>
-            <h2 class="display-sm">{'Európa, Dubaj & USA' if is_hu else 'Europe, Dubai & USA'}</h2>
-            <p style="color:var(--ink-muted);">{'Közép-Európában teljes helyszíni megvalósítás; távolabbi projektekhez metrikus/imperiális kiviteli és gyártmányterv csomag 1:1 VR-ral.' if is_hu else 'Full on-site build across Central Europe; Metric & Imperial construction and millwork CAD packages with remote 1:1 VR worldwide.'}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    {closing_cta_band(is_hu)}
-    '''
-    title = "Kulcsrakész Kivitelezés & Egyedi Konyhák | Nami Home" if is_hu else "Design & Build — Turnkey Renovation & Bespoke Carpentry | Nami Home"
-    desc = "Saját kivitelező csapat és egyedi asztalosműhely belsőépítészeti tervek kompromisszummentes megvalósításához." if is_hu else "Dedicated renovation team and in-house bespoke carpentry workshop delivering custom kitchens and turnkey homes."
-    return render_shell('design_build', lang, title, desc, body, solid_header=True)
-
-
 def page_services(lang):
     is_hu = lang == 'hu'
     commissions = [
@@ -684,12 +643,12 @@ def page_services(lang):
          "Kulcsrakész rezidencia" if is_hu else "Turnkey Residence",
          "Tervezés · Kivitelezés · Átadás" if is_hu else "Architecture · Site Build · Handover",
          "/assets/renders/open-plan-living-with-primavera-oak-5.jpg",
-         "Teljes térszervezés, rétegzett világítás, 1:1 VR bejárás és saját budapesti kivitelező csapatunkkal megvalósított felújítás — bontástól a kulcsátadásig." if is_hu else "Spatial architecture, layered lighting, 1:1 VR review, and complete renovation executed by our own Budapest crew—from demolition to keys."),
+         "Teljes térszervezés, rétegzett világítás, 1:1 VR bejárás és kivitelező csapatunkkal megvalósított felújítás — bontástól a kulcsátadásig." if is_hu else "Spatial architecture, layered lighting, 1:1 VR review, and complete renovation executed by our Budapest build crew—from demolition to keys."),
         ("02",
          "Egyedi konyhák & asztalosmunka" if is_hu else "Bespoke Kitchens & Joinery",
-         "Saját asztalosműhely" if is_hu else "In-House Carpentry Workshop",
+         "Bevált mesterasztalos partnerekkel" if is_hu else "Engineered & Crafted to Measure",
          "/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg",
-         "Monolit kőszigetek, lamellás tölgy konyhák, rejtett gépfalak, gardróbszobák és könyvesfalak közvetlenül építészeink gyártmánytervei alapján." if is_hu else "Monolithic stone islands, fluted oak cabinetry, concealed appliance walls, walk-in wardrobes, and libraries built directly from our shop drawings."),
+         "Monolit kőszigetek, lamellás tölgy konyhák, rejtett gépfalak, gardróbszobák és könyvesfalak építészeink milliméterpontos gyártmánytervei alapján, bevált asztalos partnereinkkel." if is_hu else "Monolithic stone islands, fluted oak cabinetry, concealed appliance walls, walk-in wardrobes, and libraries engineered by our studio and crafted with our vetted master joinery partners."),
         ("03",
          "Nemzetközi megbízások" if is_hu else "International Commissions",
          "Európa · Dubaj · USA" if is_hu else "Europe · Dubai · United States",
@@ -767,7 +726,7 @@ def page_services(lang):
     {closing_cta_band(is_hu)}
     '''
     title = "Szolgáltatások — Belsőépítészet, Kivitelezés & Egyedi Konyha | Nami Home" if is_hu else "Services — Interior Architecture, Turnkey Build & Bespoke Joinery | Nami Home"
-    desc = "Kulcsrakész belsőépítészet Budapesten, saját asztalosműhelyben készült egyedi konyhák és nemzetközi megbízások (Európa, Dubaj, USA)." if is_hu else "Turnkey residential architecture in Budapest, in-house bespoke kitchens & joinery, and international commissions across Europe, Dubai, and the USA."
+    desc = "Kulcsrakész belsőépítészet Budapesten, egyedi tervezésű konyhák és bútorok, valamint nemzetközi megbízások (Európa, Dubaj, USA)." if is_hu else "Turnkey residential architecture in Budapest, bespoke kitchens & custom joinery, and international commissions across Europe, Dubai, and the USA."
     return render_shell('services', lang, title, desc, body, solid_header=True)
 
 
@@ -783,7 +742,7 @@ def page_process(lang):
         ("04", "Milliméterpontos kiviteli & bútortervek" if is_hu else "Millimeter Construction & Joinery CAD",
          "Burkolatkiosztás, elektromos és világítási terv, gépészeti kiállások és egyedi asztalos gyártmánytervek." if is_hu else "Tile layouts, electrical & lighting schedules, MEP rough-ins, material schedules, and carpentry shop drawings."),
         ("05", "Kulcsrakész kivitelezés & átadás" if is_hu else "Turnkey Execution, Carpentry & Handover",
-         "Saját kivitelező és asztalos csapatunk összehangolt megvalósítása a kulcsátadásig." if is_hu else "Coordinated execution by our renovation team and joinery workshop through final handover.")
+         "Kivitelező csapatunk és bevált asztalos partnereink összehangolt megvalósítása a kulcsátadásig." if is_hu else "Coordinated execution by our renovation team and master joinery partners through final handover.")
     ]
     body = f'''
     <section class="page-hero-dark"><div class="wrap"><p class="label-caps" style="margin-bottom:1.25rem;">{'Folyamat' if is_hu else 'Process'}</p><h1 class="display-lg">{'5 lépés a vázlattól a kulcsátadásig.' if is_hu else '5 structured steps from sketch to keys.'}</h1></div></section>
@@ -1341,7 +1300,7 @@ def page_calculator(lang, preset='hub'):
           <div style="margin-top:2rem; padding:1.5rem; background:var(--sand); border-left:2px solid var(--clay-deep);">
             <p style="font-size:0.86rem; color:var(--ink); line-height:1.65;">
               <strong>{'Kivitelezésre kész burkolatkiosztás kell?' if is_hu else 'Need a millimeter tile-cut & millwork plan?'}</strong>
-              {' A Nami Home budapesti csapata teljes belsőépítészeti tervezést, 1:1 VR bejárást, kulcsrakész felújítást és egyedi asztalosmunkát vállal.' if is_hu else ' Nami Home delivers complete interior architecture, 1:1 VR walkthroughs, turnkey renovations, and in-house bespoke kitchens.'}
+              {' A Nami Home budapesti csapata teljes belsőépítészeti tervezést, 1:1 VR bejárást, kulcsrakész felújítást és egyedi asztalosmunkát vállal.' if is_hu else ' Nami Home delivers complete interior architecture, 1:1 VR walkthroughs, turnkey renovations, and bespoke kitchens & joinery.'}
             </p>
             <button type="button" class="btn btn--dark btn--sm" style="margin-top:1rem;" data-open-booking>{'Ingyenes 30 perces konzultáció' if is_hu else 'Book Free 30-Min Consultation'}</button>
           </div>
@@ -1556,7 +1515,7 @@ def page_kurzus_hu():
           <p class="label-caps" style="color:#b5987a; margin-bottom:0.85rem;">Élő Tematikus Workshop · Budapest / Online · 1 napos intenzív</p>
           <h2 class="display-md" style="color:#e7e0d4;">Egyedi Konyhatervezés &amp; 1:1 VR Workshop — Asztalosműhely szemmel.</h2>
           <p style="margin-top:1.15rem; font-size:0.96rem; color:rgba(231,224,212,0.74); line-height:1.75;">
-            A konyha a legdrágább és legkockázatosabb helyiség minden projektben. Ezen az 1 napos, gyakorlati intenzíven saját asztalosműhelyünk tapasztalataival mutatjuk meg, mitől lesz egy konyha nemcsak szép, hanem hibátlanul gyártható is.
+            A konyha a legdrágább és legkockázatosabb helyiség minden projektben. Ezen az 1 napos, gyakorlati intenzíven mesterasztalos partnereinkkel szerzett gyártási tapasztalatainkkal mutatjuk meg, mitől lesz egy konyha nemcsak szép, hanem hibátlanul gyártható is.
           </p>
           <ul style="margin-top:1.35rem; list-style:none; display:grid; gap:0.65rem; font-size:0.9rem; color:rgba(231,224,212,0.8);">
             <li>✓ Konyhai ergonómia, munkaháromszög és közlekedési méretek a gyakorlatban</li>
@@ -1721,7 +1680,6 @@ BUILDERS = {
     'home':         page_home,
     'about':        page_about,
     'projects':     page_projects,
-    'design_build': page_design_build,
     'services':     page_services,
     'process':      page_process,
     'calculator':   lambda l: page_calculator(l, 'hub'),
