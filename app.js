@@ -175,12 +175,13 @@
   const NAMI_WEB3FORMS_KEY = (window.NAMI_WEB3FORMS_KEY || '').trim();
   const DEFAULT_FORM_ENDPOINT = (window.NAMI_FORM_ENDPOINT || '').trim() || 'https://formspree.io/f/xgaykzla';
 
-  async function submitFormPayload(customEndpoint, payload, timeoutMs = 8000) {
-    const useWeb3 = !customEndpoint && !!NAMI_WEB3FORMS_KEY;
+  async function submitFormPayload(customEndpoint, payload, timeoutMs = 8000, web3Key = '') {
+    const activeWeb3Key = (web3Key || NAMI_WEB3FORMS_KEY || '').trim();
+    const useWeb3 = !customEndpoint && !!activeWeb3Key;
     const url = customEndpoint || (useWeb3 ? 'https://api.web3forms.com/submit' : DEFAULT_FORM_ENDPOINT);
     const isFormspree = /formspree\.io/i.test(url);
     const bodyObj = useWeb3
-      ? Object.assign({ access_key: NAMI_WEB3FORMS_KEY, from_name: 'Nami Home Website', replyto: payload.email || '' }, payload)
+      ? Object.assign({ access_key: activeWeb3Key, from_name: payload.from_name || 'Nami Home Website', replyto: payload.email || '', botcheck: false }, payload)
       : Object.assign({}, payload);
     if (useWeb3) {
       if (bodyObj._subject && !bodyObj.subject) bodyObj.subject = bodyObj._subject;
@@ -454,19 +455,21 @@
       }
       errBox.hidden = true;
 
+      const botcheck = kwForm.querySelector('input[name="botcheck"]');
+      if (botcheck && botcheck.checked) return;
+
       const customEndpoint = (kwForm.dataset.endpoint || '').trim();
+      const courseWeb3Key = (kwForm.dataset.web3formsKey || 'e6355201-d24e-452b-b5c8-c8104d4d19c3').trim();
       const utm = new URLSearchParams(window.location.search);
       const payload = {
+        from_name: 'Nami Home Kurzus',
         form: 'HU Kurzus VIP Waitlist',
         name,
         email,
         interest,
         utm_source: utm.get('utm_source') || 'direct',
         utm_medium: utm.get('utm_medium') || 'organic',
-        _cc: 'info@namihome.hu',
-        _subject: `Nami Home Kurzus VIP Előjegyzés — ${name} (${interest})`,
-        _template: 'table',
-        _captcha: 'false'
+        subject: `Nami Home Kurzus VIP Előjegyzés — ${name} (${interest})`
       };
 
       // Unlock instant Thank You screen + PDF download immediately without blocking the user
@@ -480,8 +483,8 @@
         successCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
-      // Send lead to configured backend (Web3Forms / Formspree / FormSubmit) with timeout protection
-      submitFormPayload(customEndpoint, payload, 10000).catch(() => {});
+      // Send lead to Web3Forms (250/mo free, separate from studio Formspree quota)
+      submitFormPayload(customEndpoint, payload, 10000, courseWeb3Key).catch(() => {});
     });
   }
 })();
