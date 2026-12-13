@@ -171,8 +171,46 @@
     roomPanels.forEach((p) => { p.hidden = p.getAttribute('data-room-panel') !== key; });
   }));
 
-  // 7. Contact Project Brief Form (Direct Email AJAX -> info@namihome.design + CC info@namihome.hu)
-  const DEFAULT_FORM_ENDPOINT = 'https://formsubmit.co/ajax/info@namihome.design';
+  // 7. Contact Project Brief Form (Supports Web3Forms, Formspree/Custom Webhook, or FormSubmit with strict 8s timeout)
+  const NAMI_WEB3FORMS_KEY = (window.NAMI_WEB3FORMS_KEY || '').trim();
+  const DEFAULT_FORM_ENDPOINT = (window.NAMI_FORM_ENDPOINT || '').trim() || 'https://formsubmit.co/ajax/info@namihome.design';
+
+  async function submitFormPayload(customEndpoint, payload, timeoutMs = 8000) {
+    const useWeb3 = !customEndpoint && !!NAMI_WEB3FORMS_KEY;
+    const url = customEndpoint || (useWeb3 ? 'https://api.web3forms.com/submit' : DEFAULT_FORM_ENDPOINT);
+    const bodyObj = useWeb3
+      ? Object.assign({ access_key: NAMI_WEB3FORMS_KEY, from_name: 'Nami Home Website', replyto: payload.email || '' }, payload)
+      : payload;
+    if (useWeb3 && bodyObj._subject && !bodyObj.subject) {
+      bodyObj.subject = bodyObj._subject;
+      delete bodyObj._subject;
+      delete bodyObj._cc;
+      delete bodyObj._template;
+      delete bodyObj._captcha;
+    }
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyObj),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if (timer) clearTimeout(timer);
+      if (!res.ok) return { ok: false, status: res.status };
+      let data = null;
+      try { data = await res.json(); } catch (_) {}
+      if (data && (data.success === false || data.success === 'false')) {
+        return { ok: false, message: data.message || '' };
+      }
+      return { ok: true, data };
+    } catch (err) {
+      if (timer) clearTimeout(timer);
+      return { ok: false, aborted: err && err.name === 'AbortError' };
+    }
+  }
+
   const form = document.getElementById('briefForm');
   const fb = document.getElementById('briefFeedback');
   if (form && fb) {
@@ -180,7 +218,7 @@
       e.preventDefault();
       const esc = (s) => String(s).replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const target = isHu ? 'info@namihome.hu' : 'info@namihome.design';
-      const endpoint = (form.dataset.endpoint || '').trim() || DEFAULT_FORM_ENDPOINT;
+      const customEndpoint = (form.dataset.endpoint || '').trim();
       const submitBtn = form.querySelector('button[type="submit"]');
 
       const name = (document.getElementById('fName').value || '').trim();
@@ -204,43 +242,43 @@
         submitBtn.textContent = isHu ? 'Küldés...' : 'Sending...';
       }
 
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name,
-            email,
-            location: loc,
-            area,
-            scope,
-            notes,
-            lang: isHu ? 'HU' : 'EN',
-            page: window.location.href,
-            _cc: 'info@namihome.hu',
-            _subject: `Nami Home Megkeresés — ${loc} (${name})`,
-            _template: 'table',
-            _captcha: 'false'
-          })
-        });
-        if (res.ok) {
-          window.namiTrack('contact_submit', { scope, location: loc });
-          fb.innerHTML = isHu
-            ? `<strong>Köszönjük, ${esc(name)}!</strong> Megkeresésedet megkaptuk (${esc(loc)}) — 24 órán belül válaszolunk. Sürgős esetben írj közvetlenül <a href="https://wa.me/36702329444" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp-on (+36 70 232 9444)</a>.`
-            : `<strong>Thank you, ${esc(name)}!</strong> Your brief for ${esc(loc)} has been received—we reply within 24 hours. For urgent inquiries, message us directly on <a href="https://wa.me/36702329444" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp (+36 70 232 9444)</a>.`;
-          fb.style.display = 'block';
-          form.reset();
-          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = prevLabel; }
-          return;
-        }
-      } catch (_) {}
+      const result = await submitFormPayload(customEndpoint, {
+        name,
+        email,
+        location: loc,
+        area,
+        scope,
+        notes,
+        lang: isHu ? 'HU' : 'EN',
+        page: window.location.href,
+        _cc: 'info@namihome.hu',
+        _subject: `Nami Home Megkeresés — ${loc} (${name})`,
+        _template: 'table',
+        _captcha: 'false'
+      }, 8000);
 
-      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = prevLabel; }
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = prevLabel;
+      }
+
+      if (result.ok) {
+        window.namiTrack('contact_submit', { scope, location: loc });
+        fb.innerHTML = isHu
+          ? `<strong>Köszönjük, ${esc(name)}!</strong> Megkeresésedet megkaptuk (${esc(loc)}) — 24 órán belül válaszolunk. Sürgős esetben írj közvetlenül <a href="https://wa.me/36702329444" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp-on (+36 70 232 9444)</a>.`
+          : `<strong>Thank you, ${esc(name)}!</strong> Your brief for ${esc(loc)} has been received—we reply within 24 hours. For urgent inquiries, message us directly on <a href="https://wa.me/36702329444" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp (+36 70 232 9444)</a>.`;
+        fb.style.display = 'block';
+        form.reset();
+        return;
+      }
+
+      const plainSummary = `Nami Home — ${loc} (${name})\nEmail: ${email}\nArea: ${area}\nScope: ${scope}\nNotes: ${notes}`;
       const subject = encodeURIComponent(`Nami Home — ${loc} (${name})`);
-      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nLocation: ${loc}\nArea: ${area}\nScope: ${scope}\n\nNotes:\n${notes}`);
+      const body = encodeURIComponent(plainSummary);
+      const waLink = `https://wa.me/36702329444?text=${encodeURIComponent(plainSummary)}`;
       fb.innerHTML = isHu
-        ? `<strong>Köszönjük, ${esc(name)}!</strong> A hálózati kapcsolat miatt kattints ide a közvetlen elküldéshez: <a href="mailto:${target}?subject=${subject}&body=${body}" style="text-decoration:underline;">Küldés e-mailben →</a>`
-        : `<strong>Thank you, ${esc(name)}.</strong> Click to send directly via email: <a href="mailto:${target}?subject=${subject}&body=${body}" style="text-decoration:underline;">Send via email →</a>`;
+        ? `<strong>Köszönjük, ${esc(name)}!</strong> Az automatikus űrlapküldő szerver most lassan válaszolt, de adataid megmaradtak — küldd el egy kattintással:<br/><span style="display:inline-flex; flex-wrap:wrap; gap:0.85rem; margin-top:0.6rem;"><a href="${waLink}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:500;">Küldés WhatsApp-on (+36 70 232 9444) →</a> <a href="mailto:${target}?cc=info@namihome.design&subject=${subject}&body=${body}" style="text-decoration:underline; font-weight:500;">Küldés e-mailben →</a></span>`
+        : `<strong>Thank you, ${esc(name)}.</strong> Our mail relay took longer than expected, but your brief is ready—send it in one click:<br/><span style="display:inline-flex; flex-wrap:wrap; gap:0.85rem; margin-top:0.6rem;"><a href="${waLink}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:500;">Send via WhatsApp (+36 70 232 9444) →</a> <a href="mailto:${target}?cc=info@namihome.hu&subject=${subject}&body=${body}" style="text-decoration:underline; font-weight:500;">Send via email →</a></span>`;
       fb.style.display = 'block';
     });
   }
@@ -412,7 +450,7 @@
       }
       errBox.hidden = true;
 
-      const endpoint = (kwForm.dataset.endpoint || '').trim() || DEFAULT_FORM_ENDPOINT;
+      const customEndpoint = (kwForm.dataset.endpoint || '').trim();
       const utm = new URLSearchParams(window.location.search);
       const payload = {
         form: 'HU Kurzus VIP Waitlist',
@@ -438,15 +476,8 @@
         successCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
-      // Send lead to info@namihome.design (+ CC info@namihome.hu) or custom CRM webhook
-      try {
-        fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-          keepalive: true
-        }).catch(() => {});
-      } catch (_) {}
+      // Send lead to configured backend (Web3Forms / Formspree / FormSubmit) with timeout protection
+      submitFormPayload(customEndpoint, payload, 10000).catch(() => {});
     });
   }
 })();
