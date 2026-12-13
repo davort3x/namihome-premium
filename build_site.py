@@ -238,7 +238,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=15" />
+  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=16" />
   <script type="application/ld+json">
 {json_ld}
   </script>
@@ -363,7 +363,7 @@ def closing_cta_band(is_hu):
         <p style="margin:1.75rem auto 0; max-width:36rem; color:var(--light-75); font-size:1.05rem;">
           {'Az első 30 perces konzultáció ingyenes — 8 hét alatt 1:1 VR-ban látod otthonodat, 4–6 hónap alatt kulcsrakészen átadjuk Budapesten, Magyarországon és Európában.' if is_hu else 'Your initial 30-minute consultation is complimentary—experience your home in 1:1 VR within 8 weeks, and move in turnkey in 4–6 months across Budapest, Hungary, and Europe.'}
         </p>
-        <div style="margin-top:2.75rem; display:flex; flex-wrap:wrap; justify-content:center; gap:1rem;">
+        <div class="btn-pair btn-pair--center" style="margin-top:2.75rem;">
           <button type="button" class="btn btn--white" data-open-booking>{'Kapcsolatfelvétel' if is_hu else 'Book Consultation'}</button>
           <a href="{wa_href}" target="_blank" rel="noopener noreferrer" class="btn btn--outline-white">WhatsApp · {PHONE_DISPLAY}</a>
         </div>
@@ -463,7 +463,7 @@ def page_home(lang):
         <blockquote class="split-50__quote">
           {'„Amikor a tervezés, a kivitelezés és az egyedi bútorgyártás egyetlen kézben marad, a kész otthon pontosan olyan időtálló és nyugodt lesz, mint a terv.”' if is_hu else '“When design, site execution, and bespoke joinery are held under one studio standard, nothing is ever lost between the vision and the finished home.”'}
         </blockquote>
-        <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:0.5rem;">
+        <div class="btn-pair" style="max-width:30rem; margin-top:0.5rem;">
           <a href="{'/hu/rolunk/' if is_hu else '/about/'}" class="btn btn--dark">{'Ismerj meg minket' if is_hu else 'Meet the Studio'}</a>
           <a href="{'/hu/szolgaltatasok/' if is_hu else '/services/'}" class="btn btn--dark-solid">{'Szolgáltatásaink' if is_hu else 'Explore Services'}</a>
         </div>
@@ -575,7 +575,7 @@ def page_home(lang):
             <p class="label-caps label-caps--dark" style="margin-bottom:0.85rem;">{'Nami Studio Spec · Többmárkás Anyagkalkulátor' if is_hu else 'Nami Studio Spec · Trade & Showroom Tool'}</p>
             <h2 class="display-sm">{'Burkolat-, kő-, parketta- és tapétakalkulátor forgalmazóknak és építkezőknek.' if is_hu else 'Precision Tile, Stone, Flooring & Wallpaper Calculator for Multi-Brand Distributors.'}</h2>
           </div>
-          <div class="col-5" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:1rem;">
+          <div class="col-5 btn-pair" style="align-self:center;">
             <a href="{'/hu/anyagkalkulator/' if is_hu else '/calculator/'}" class="btn btn--dark-solid">{'Kalkulátor megnyitása' if is_hu else 'Launch Calculator'}</a>
             <a href="{'/hu/anyagkalkulator/#partner-embed' if is_hu else '/calculator/#partner-embed'}" class="btn btn--dark">{'Bemutatótermeknek' if is_hu else 'For Showrooms'}</a>
           </div>
@@ -890,7 +890,7 @@ def page_contact(lang):
               <div><p class="label-caps label-caps--dark">{'Stúdió & Terület' if is_hu else 'Studio & Coverage'}</p><p style="margin-top:0.35rem;">Budapest, {'Magyarország · Európa' if is_hu else 'Hungary · Europe'}</p></div>
               <div><p class="label-caps label-caps--dark">{'Telefon & WhatsApp (Luca Thomson)' if is_hu else 'Phone & WhatsApp (Luca Thomson)'}</p><p style="margin-top:0.35rem;"><a href="{PHONE_HREF}" style="text-decoration:underline;">{PHONE_DISPLAY}</a> · <a href="{wa_href}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp →</a></p></div>
               <div><p class="label-caps label-caps--dark">E-mail</p><p style="margin-top:0.35rem;"><a href="mailto:info@namihome.design" style="text-decoration:underline;">info@namihome.design</a> · <a href="mailto:info@namihome.hu" style="text-decoration:underline;">info@namihome.hu</a></p></div>
-              <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+              <div class="btn-pair">
                 <button type="button" class="btn btn--dark" data-open-booking>{'30 perces Calendly hívás' if is_hu else 'Schedule Calendly Call'}</button>
                 <a href="{wa_href}" target="_blank" rel="noopener noreferrer" class="btn btn--dark-solid">WhatsApp</a>
               </div>
@@ -1455,7 +1455,7 @@ def page_calculator(lang, preset='hub'):
             <label for="partnerNameInput">{'Bemutatóterem / Forgalmazó neve' if is_hu else 'Distributor / Showroom Name'}</label>
             <input id="partnerNameInput" class="arch-input" type="text" value="Atelier Surface &amp; Stone Budapest" />
           </div>
-          <div style="margin-top:1.35rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
+          <div class="btn-pair" style="margin-top:1.35rem;">
             <button type="button" class="btn btn--sand btn--sm" id="previewPartnerBtn">{'Partner mód előnézet' if is_hu else 'Preview Showroom Mode'}</button>
             <button type="button" class="btn btn--outline-white btn--sm" id="copyEmbedBtn">{'Kód másolása' if is_hu else 'Copy Iframe Code'}</button>
           </div>
