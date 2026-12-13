@@ -1552,6 +1552,157 @@ a { color: inherit; text-decoration: none; }
   .course-stat-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
+/* ==========================================================================
+   /hu/kurzus/ — ROI Calculator, Sprint Modules, Workshop, VIP Form & GDPR Bar
+   ========================================================================== */
+.roi-panel {
+  background: linear-gradient(180deg, #1d1a16 0%, #151311 100%);
+  border: 1px solid rgba(181, 152, 122, 0.3);
+  border-top: 2px solid #b5987a;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+.roi-metrics {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(231, 224, 212, 0.1);
+}
+@media (min-width: 720px) {
+  .roi-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
+}
+.roi-metric {
+  padding-left: 1rem;
+  border-left: 1px solid rgba(181, 152, 122, 0.35);
+}
+.roi-metric__val {
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-weight: 200;
+  letter-spacing: -0.03em;
+  color: #f0eae0;
+  line-height: 1.1;
+  margin-top: 0.35rem;
+}
+
+.audience-3 {
+  display: grid;
+  gap: 1.75rem;
+}
+@media (min-width: 860px) {
+  .audience-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem; }
+}
+.audience-card {
+  border-top: 1px solid var(--ink);
+  padding-top: 1.5rem;
+}
+
+.interest-pills {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+}
+.interest-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.78rem 1rem;
+  border: 1px solid rgba(231, 224, 212, 0.16);
+  background: rgba(231, 224, 212, 0.02);
+  color: rgba(231, 224, 212, 0.8);
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.interest-pill:hover { border-color: rgba(181, 152, 122, 0.55); }
+.interest-pill input[type="radio"] { accent-color: #b5987a; width: 15px; height: 15px; flex-shrink: 0; }
+.interest-pill.is-selected {
+  border-color: #b5987a;
+  background: rgba(181, 152, 122, 0.14);
+  color: #e7e0d4;
+}
+
+.gdpr-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: rgba(231, 224, 212, 0.65);
+  cursor: pointer;
+}
+.gdpr-check input[type="checkbox"] {
+  accent-color: #b5987a;
+  margin-top: 0.2rem;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.pdf-unlock-card {
+  border: 1px solid rgba(181, 152, 122, 0.45);
+  border-top: 2px solid #b5987a;
+  background: linear-gradient(180deg, #211d18 0%, #171412 100%);
+  padding: 2rem;
+}
+
+/* HU Calculator Post-Export Micro-Trigger */
+.post-export-toast {
+  margin-top: 0.9rem;
+  padding: 0.9rem 1rem;
+  background: linear-gradient(135deg, #231e19 0%, #171412 100%);
+  border: 1px solid rgba(181, 152, 122, 0.42);
+  border-left: 2px solid #b5987a;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: rgba(231, 224, 212, 0.85);
+  position: relative;
+}
+.post-export-toast__close {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.55rem;
+  background: none;
+  border: none;
+  color: rgba(231, 224, 212, 0.45);
+  font-size: 1rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.post-export-toast__close:hover { color: #e7e0d4; }
+
+/* GDPR Cookie Consent Bar (GA4 + Meta Pixel Gate) */
+.cookie-bar {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 95;
+  max-width: 720px;
+  margin-inline: auto;
+  background: rgba(23, 20, 18, 0.97);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(181, 152, 122, 0.32);
+  border-top: 2px solid #b5987a;
+  padding: 1.05rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
+}
+.cookie-bar__text {
+  flex: 1 1 300px;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: rgba(231, 224, 212, 0.78);
+}
+.cookie-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
 /* Mobile Calculator Touch Ergonomics */
 @media (max-width: 767px) {
   .atelier-band { padding: 4.75rem 0 3rem; }
@@ -1565,7 +1716,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media print {
-  .site-header, .site-footer, .no-print, .guide-band, .course-bridge, .seo-calc-nav, .pro-drawer { display: none !important; }
+  .site-header, .site-footer, .no-print, .guide-band, .course-bridge, .seo-calc-nav, .pro-drawer, .cookie-bar, .post-export-toast { display: none !important; }
   body, .atelier-band { background: #fff !important; color: #111 !important; padding: 0 !important; }
   .atelier-grid { display: block !important; padding-top: 0 !important; }
   .atelier-left { display: none !important; }
@@ -1578,4 +1729,5 @@ a { color: inherit; text-decoration: none; }
   }
   .spec-dossier *, .dossier-row span, .dossier-row strong, .dossier-kpi__big { color: #111 !important; }
 }
+
 

@@ -257,4 +257,189 @@
       fb.style.display = 'block';
     });
   }
+
+  // 8. GDPR Cookie Consent + GA4 & Meta Pixel (Strict Consent-First Loading)
+  // Replace these two IDs with your live GA4 Measurement ID & Meta Pixel ID when going live on namihome.design
+  const NAMI_GA4_ID = window.NAMI_GA4_ID || 'G-XXXXXXXXXX';
+  const NAMI_META_PIXEL_ID = window.NAMI_META_PIXEL_ID || '000000000000000';
+  let analyticsLoaded = false;
+
+  function initAnalytics() {
+    if (analyticsLoaded) return;
+    analyticsLoaded = true;
+    // GA4
+    if (NAMI_GA4_ID && !NAMI_GA4_ID.includes('XXXX')) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(NAMI_GA4_ID)}`;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', NAMI_GA4_ID, { anonymize_ip: true });
+    }
+    // Meta Pixel
+    if (NAMI_META_PIXEL_ID && !/^0+$/.test(NAMI_META_PIXEL_ID)) {
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+        if (!f._fbq) f._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+        t = b.createElement(e); t.async = true; t.src = v;
+        s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+      })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init', NAMI_META_PIXEL_ID);
+      window.fbq('track', 'PageView');
+    }
+  }
+
+  window.namiTrack = function (eventName, params) {
+    const p = Object.assign({ page: window.location.pathname, lang: isHu ? 'hu' : 'en' }, params || {});
+    const consent = (() => { try { return localStorage.getItem('nami_cookie_consent'); } catch (_) { return null; } })();
+    if (consent !== 'granted') return;
+    if (typeof window.gtag === 'function') window.gtag('event', eventName, p);
+    if (typeof window.fbq === 'function') {
+      if (eventName === 'waitlist_submit') window.fbq('track', 'Lead', p);
+      window.fbq('trackCustom', eventName, p);
+    }
+  };
+
+  // Show GDPR Cookie Banner if not yet decided (skip inside partner iframes)
+  const inIframe = (() => { try { return window.self !== window.top; } catch (_) { return true; } })();
+  const savedConsent = (() => { try { return localStorage.getItem('nami_cookie_consent'); } catch (_) { return null; } })();
+  if (savedConsent === 'granted') {
+    initAnalytics();
+  } else if (!savedConsent && !inIframe) {
+    const bar = document.createElement('div');
+    bar.id = 'cookieBanner';
+    bar.className = 'cookie-bar no-print';
+    bar.setAttribute('role', 'dialog');
+    bar.setAttribute('aria-label', isHu ? 'Süti beállítások' : 'Cookie preferences');
+    bar.innerHTML = isHu
+      ? `<p class="cookie-bar__text">A weboldal sütiket használ a látogatottság mérésére (GA4, Meta Pixel), hogy pontosabb kalkulátort és tartalmat nyújthassunk.</p>
+         <div class="cookie-bar__actions">
+           <button type="button" id="ckReject" class="btn btn--outline-white btn--sm" style="padding:0.55rem 0.95rem; font-size:0.64rem;">Csak szükségesek</button>
+           <button type="button" id="ckAccept" class="btn btn--sand btn--sm" style="padding:0.55rem 1.05rem; font-size:0.64rem;">Elfogadom</button>
+         </div>`
+      : `<p class="cookie-bar__text">We use optional analytics cookies (GA4, Meta Pixel) only with your consent to measure calculator usage and improve our studio experience.</p>
+         <div class="cookie-bar__actions">
+           <button type="button" id="ckReject" class="btn btn--outline-white btn--sm" style="padding:0.55rem 0.95rem; font-size:0.64rem;">Essential Only</button>
+           <button type="button" id="ckAccept" class="btn btn--sand btn--sm" style="padding:0.55rem 1.05rem; font-size:0.64rem;">Accept</button>
+         </div>`;
+    document.body.appendChild(bar);
+    document.getElementById('ckAccept').addEventListener('click', () => {
+      try { localStorage.setItem('nami_cookie_consent', 'granted'); } catch (_) {}
+      bar.remove();
+      initAnalytics();
+    });
+    document.getElementById('ckReject').addEventListener('click', () => {
+      try { localStorage.setItem('nami_cookie_consent', 'denied'); } catch (_) {}
+      bar.remove();
+    });
+  }
+
+  // Declarative event tracking for course_cta_click & pdf_download
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-track]');
+    if (!el) return;
+    const evt = el.getAttribute('data-track');
+    const label = el.getAttribute('data-track-label') || el.getAttribute('href') || '';
+    window.namiTrack(evt, { label });
+  });
+
+  // 9. /hu/kurzus/ Interactive ROI Calculator (40–300 m² slider)
+  const roiRange = document.getElementById('roiAreaRange');
+  if (roiRange) {
+    const fmtHu = (n) => Math.round(n).toLocaleString('hu-HU') + ' Ft';
+    const updateRoi = () => {
+      const m2 = Math.max(40, Math.min(300, parseInt(roiRange.value, 10) || 120));
+      const oneProj = m2 * 3500;
+      const annual = oneProj * 5;
+      const areaEl = document.getElementById('roiAreaVal');
+      const oneEl = document.getElementById('roiOneVal');
+      const yrEl = document.getElementById('roiYearVal');
+      if (areaEl) areaEl.textContent = `${m2} m²`;
+      if (oneEl) oneEl.textContent = fmtHu(oneProj);
+      if (yrEl) yrEl.textContent = fmtHu(annual);
+    };
+    roiRange.addEventListener('input', updateRoi);
+    roiRange.addEventListener('change', updateRoi);
+    updateRoi();
+  }
+
+  // 10. /hu/kurzus/ VIP Waitlist Form + Instant 10-Page PDF Gyorspuska Unlock
+  const kwForm = document.getElementById('kurzusWaitlistForm');
+  if (kwForm) {
+    const pills = Array.from(kwForm.querySelectorAll('.interest-pill'));
+    const syncPills = () => {
+      pills.forEach((lbl) => {
+        const inp = lbl.querySelector('input[type="radio"]');
+        lbl.classList.toggle('is-selected', !!(inp && inp.checked));
+      });
+    };
+    pills.forEach((lbl) => lbl.addEventListener('change', syncPills));
+    syncPills();
+
+    // Workshop button shortcut pre-selects workshop option & scrolls to form
+    const wsBtn = document.getElementById('selectWorkshopBtn');
+    if (wsBtn) {
+      wsBtn.addEventListener('click', () => {
+        const wsRadio = kwForm.querySelector('input[value="workshop"]');
+        if (wsRadio) { wsRadio.checked = true; syncPills(); }
+      });
+    }
+
+    kwForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = (document.getElementById('kwName').value || '').trim();
+      const email = (document.getElementById('kwEmail').value || '').trim();
+      const gdpr = document.getElementById('kwGdpr').checked;
+      const chosen = kwForm.querySelector('input[name="kwInterest"]:checked');
+      const interest = chosen ? chosen.value : 'ipad_vr';
+      const errBox = document.getElementById('kwError');
+
+      if (!name || !email.includes('@')) {
+        errBox.textContent = 'Kérjük, add meg a keresztneved és egy érvényes e-mail címet.';
+        errBox.hidden = false;
+        return;
+      }
+      if (!gdpr) {
+        errBox.textContent = 'A jelentkezéshez és a Gyorspuska letöltéséhez fogadd el az adatkezelési tájékoztatót (GDPR).';
+        errBox.hidden = false;
+        return;
+      }
+      errBox.hidden = true;
+
+      const endpoint = (kwForm.dataset.endpoint || '').trim();
+      const utm = new URLSearchParams(window.location.search);
+      const payload = {
+        form: 'HU Kurzus VIP Waitlist',
+        name,
+        email,
+        interest,
+        utm_source: utm.get('utm_source') || 'direct',
+        utm_medium: utm.get('utm_medium') || 'organic'
+      };
+      if (endpoint) {
+        try {
+          await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch (_) {}
+      }
+
+      window.namiTrack('waitlist_submit', { interest, utm_source: payload.utm_source, utm_medium: payload.utm_medium });
+
+      // Show instant Thank You screen + direct 10-page PDF download button
+      const successCard = document.getElementById('kwSuccessCard');
+      const nameSpan = document.getElementById('kwSuccessName');
+      if (nameSpan) nameSpan.textContent = name;
+      kwForm.hidden = true;
+      if (successCard) {
+        successCard.hidden = false;
+        successCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+  }
 })();

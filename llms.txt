@@ -13,7 +13,6 @@
 - [Tile & Natural Stone Calculator](https://namihome.design/tile-calculator/)
 - [Flooring & Parquet Calculator (Herringbone & French Chevron)](https://namihome.design/flooring-calculator/)
 - [Wallpaper Roll & Pattern Repeat Calculator](https://namihome.design/wallpaper-calculator/)
-- [SketchUp Interior Architecture Course (Hungarian Edition)](https://namihome.design/sketchup-course/)
 - [Contact & Free 30-Min Consultation](https://namihome.design/contact/)
 - [FAQ](https://namihome.design/faq/)
 
@@ -28,7 +27,7 @@
 - [Csempe és Burkolat Kalkulátor](https://namihome.design/hu/csempe-kalkulator/)
 - [Parketta és Padló Kalkulátor](https://namihome.design/hu/parketta-kalkulator/)
 - [Tapéta Kalkulátor (Mintaillesztéssel)](https://namihome.design/hu/tapeta-kalkulator/)
-- [SketchUp Belsőépítész Kurzus Lucával (Magyarul)](https://namihome.design/hu/sketchup-kurzus/)
+- [iPad SketchUp + Ingyenes Twinmotion 1:1 VR Kurzus & Élő Konyhatervező Workshop (HU)](https://namihome.design/hu/kurzus/)
 - [Kapcsolat](https://namihome.design/hu/kapcsolat/)
 - [GYIK](https://namihome.design/hu/gyik/)
 

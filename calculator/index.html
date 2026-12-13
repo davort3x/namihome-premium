@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/namihome-premium/styles.css?v=11" />
+  <link rel="stylesheet" href="/namihome-premium/styles.css?v=12" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -171,7 +171,7 @@
 
   <div class="mobile-drawer" id="mobileDrawer">
     <button type="button" class="mobile-drawer__close" id="drawerClose" aria-label="Close">×</button>
-    <a href="/namihome-premium/">Home</a><a href="/namihome-premium/about/">Studio</a><a href="/namihome-premium/projects/">Projects</a><a href="/namihome-premium/design-build/">Design & Build</a><a href="/namihome-premium/services/">Services</a><a href="/namihome-premium/process/">Process</a><a href="/namihome-premium/calculator/">Calculator</a><a href="/namihome-premium/tile-calculator/">Tile Calculator</a><a href="/namihome-premium/flooring-calculator/">Flooring Calculator</a><a href="/namihome-premium/wallpaper-calculator/">Wallpaper Calculator</a><a href="/namihome-premium/sketchup-course/">SketchUp Course</a><a href="/namihome-premium/faq/">FAQ</a><a href="/namihome-premium/contact/">Contact</a>
+    <a href="/namihome-premium/">Home</a><a href="/namihome-premium/about/">Studio</a><a href="/namihome-premium/projects/">Projects</a><a href="/namihome-premium/design-build/">Design & Build</a><a href="/namihome-premium/services/">Services</a><a href="/namihome-premium/process/">Process</a><a href="/namihome-premium/calculator/">Calculator</a><a href="/namihome-premium/tile-calculator/">Tile Calculator</a><a href="/namihome-premium/flooring-calculator/">Flooring Calculator</a><a href="/namihome-premium/wallpaper-calculator/">Wallpaper Calculator</a><a href="/namihome-premium/faq/">FAQ</a><a href="/namihome-premium/contact/">Contact</a>
     <button type="button" class="btn btn--white" style="margin-top:2rem;" data-open-booking>Book consultation</button>
   </div>
 
@@ -231,7 +231,7 @@
                   <input id="proCodeInput" class="arch-input" placeholder="SKETCHUP-2026" />
                 </div>
                 <button type="button" class="btn btn--sand btn--sm" id="proUnlockBtn" style="padding:0.65rem 1.15rem;">Unlock PRO</button>
-                <a href="/namihome-premium/sketchup-course/" class="btn btn--outline-white btn--sm" style="padding:0.65rem 1.05rem;">Get with Course →</a>
+                
               </div>
             </div>
             <p id="proStatusMsg" style="margin-top:0.6rem; font-size:0.74rem; color:#b5987a;"></p>
@@ -378,6 +378,8 @@
                 </div>
               </div>
 
+              
+
               <p style="margin-top:0.8rem; font-size:0.68rem; line-height:1.5; color:rgba(231,224,212,0.44);">
                 <strong style="color:rgba(231,224,212,0.78); font-weight:500;">Studio Tip:</strong>
                 Millimeter cut-plans & slab matching typically save 10–15% stone waste.
@@ -410,17 +412,34 @@
           </div>
         </div>
 
-        <!-- Subtle Editorial Funnel into Luca's Hungarian SketchUp Course -->
-        <div class="course-bridge no-print">
-          <div style="max-width:44rem;">
-            <p class="label-caps" style="color:#b5987a; margin-bottom:0.4rem;">For Interior Designers · Nami Academy (Hungarian)</p>
-            <p style="font-size:1.05rem; font-weight:300; color:#e7e0d4; line-height:1.5;">
-              Master SketchUp interior architecture, custom kitchen millwork CAD, and 1:1 VR workflows with founder Luca Thomson—including 
-              <strong style="color:#b5987a; font-weight:500;">free lifetime Nami Studio PRO access</strong>
-               (white-label PDFs & full site chemistry).
-            </p>
+        
+      </div>
+    </section>
+
+    <!-- Multi-Brand Distributor Embed Section -->
+    <section class="band-charcoal no-print" id="partner-embed" style="padding-block:4rem;">
+      <div class="wrap grid-12">
+        <div class="col-5">
+          <p class="label-caps" style="color:var(--clay); margin-bottom:0.85rem;">Multi-Brand Distributor Embed</p>
+          <h2 class="display-md">Co-brand for your showroom—free.</h2>
+          <p style="margin-top:0.85rem; font-size:0.9rem; color:var(--light-55); line-height:1.65;">
+            Zero development required: open the direct showroom link on tablets/QR cards or drop the 1-line iframe embed into any website.
+          </p>
+          <div class="arch-field" style="margin-top:1.5rem;">
+            <label for="partnerNameInput">Distributor / Showroom Name</label>
+            <input id="partnerNameInput" class="arch-input" type="text" value="Atelier Surface &amp; Stone Budapest" />
           </div>
-          <a href="/namihome-premium/sketchup-course/" class="btn btn--sand btn--sm">Explore SketchUp Course</a>
+          <div style="margin-top:1.35rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
+            <button type="button" class="btn btn--sand btn--sm" id="previewPartnerBtn">Preview Showroom Mode</button>
+            <button type="button" class="btn btn--outline-white btn--sm" id="copyEmbedBtn">Copy Iframe Code</button>
+          </div>
+          <p id="copyEmbedStatus" style="margin-top:0.75rem; font-size:0.8rem; color:var(--clay);"></p>
+        </div>
+        <div class="col-7">
+          <p class="label-caps" style="margin-bottom:0.5rem;">Iframe Embed (1-Line Copy &amp; Paste)</p>
+          <pre class="code-block" id="embedCodeBox"></pre>
+          <p class="label-caps" style="margin:1.25rem 0 0.5rem;">Direct Tablet / QR Showroom Link (Zero Code)</p>
+          <pre class="code-block" id="partnerLinkBox"></pre>
         </div>
       </div>
     </section>
@@ -459,34 +478,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Multi-Brand Distributor Embed Section -->
-    <section class="band-charcoal no-print" id="partner-embed" style="padding-block:4rem;">
-      <div class="wrap grid-12">
-        <div class="col-5">
-          <p class="label-caps" style="color:var(--clay); margin-bottom:0.85rem;">Multi-Brand Distributor Embed</p>
-          <h2 class="display-md">Co-brand for your showroom—free.</h2>
-          <p style="margin-top:0.85rem; font-size:0.9rem; color:var(--light-55); line-height:1.65;">
-            Zero development required: open the direct showroom link on tablets/QR cards or drop the 1-line iframe embed into any website.
-          </p>
-          <div class="arch-field" style="margin-top:1.5rem;">
-            <label for="partnerNameInput">Distributor / Showroom Name</label>
-            <input id="partnerNameInput" class="arch-input" type="text" value="Atelier Surface &amp; Stone Budapest" />
-          </div>
-          <div style="margin-top:1.35rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
-            <button type="button" class="btn btn--sand btn--sm" id="previewPartnerBtn">Preview Showroom Mode</button>
-            <button type="button" class="btn btn--outline-white btn--sm" id="copyEmbedBtn">Copy Iframe Code</button>
-          </div>
-          <p id="copyEmbedStatus" style="margin-top:0.75rem; font-size:0.8rem; color:var(--clay);"></p>
-        </div>
-        <div class="col-7">
-          <p class="label-caps" style="margin-bottom:0.5rem;">Iframe Embed (1-Line Copy &amp; Paste)</p>
-          <pre class="code-block" id="embedCodeBox"></pre>
-          <p class="label-caps" style="margin:1.25rem 0 0.5rem;">Direct Tablet / QR Showroom Link (Zero Code)</p>
-          <pre class="code-block" id="partnerLinkBox"></pre>
-        </div>
-      </div>
-    </section>
     
   </main>
 
@@ -501,7 +492,8 @@
       <div>
         <p class="label-caps">Navigation</p>
         <ul class="footer-list">
-          <li><a href="/namihome-premium/">Home</a></li><li><a href="/namihome-premium/about/">Studio</a></li><li><a href="/namihome-premium/projects/">Projects</a></li><li><a href="/namihome-premium/design-build/">Design & Build</a></li><li><a href="/namihome-premium/services/">Services</a></li><li><a href="/namihome-premium/process/">Process</a></li><li><a href="/namihome-premium/calculator/">Calculator</a></li><li><a href="/namihome-premium/tile-calculator/">Tile Calculator</a></li><li><a href="/namihome-premium/flooring-calculator/">Flooring Calculator</a></li><li><a href="/namihome-premium/wallpaper-calculator/">Wallpaper Calculator</a></li><li><a href="/namihome-premium/sketchup-course/">SketchUp Course</a></li><li><a href="/namihome-premium/faq/">FAQ</a></li><li><a href="/namihome-premium/contact/">Contact</a></li>
+          <li><a href="/namihome-premium/">Home</a></li><li><a href="/namihome-premium/about/">Studio</a></li><li><a href="/namihome-premium/projects/">Projects</a></li><li><a href="/namihome-premium/design-build/">Design & Build</a></li><li><a href="/namihome-premium/services/">Services</a></li><li><a href="/namihome-premium/process/">Process</a></li><li><a href="/namihome-premium/calculator/">Calculator</a></li><li><a href="/namihome-premium/tile-calculator/">Tile Calculator</a></li><li><a href="/namihome-premium/flooring-calculator/">Flooring Calculator</a></li><li><a href="/namihome-premium/wallpaper-calculator/">Wallpaper Calculator</a></li><li><a href="/namihome-premium/faq/">FAQ</a></li><li><a href="/namihome-premium/contact/">Contact</a></li>
+          
         </ul>
       </div>
       <div>
@@ -553,7 +545,7 @@
     <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="Next">›</button>
   </div>
 
-  <script src="/namihome-premium/app.js?v=7" defer></script>
-  <script src="/namihome-premium/calculator.js?v=10" defer></script>
+  <script src="/namihome-premium/app.js?v=8" defer></script>
+  <script src="/namihome-premium/calculator.js?v=11" defer></script>
 </body>
 </html>

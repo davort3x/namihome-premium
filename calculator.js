@@ -433,16 +433,52 @@
     $('partnerLinkBox').textContent = url;
   }
 
+  // Analytics & B2B Showroom Protection helpers
+  let calcUsedFired = false;
+  function track(evt, payload) {
+    if (typeof window.namiTrack === 'function') window.namiTrack(evt, payload);
+  }
+  function markCalcUsed() {
+    if (calcUsedFired) return;
+    calcUsedFired = true;
+    track('calc_used', { discipline: tab, currency, unit });
+  }
+  let partnerPreviewOn = false;
+  function isB2bMode() {
+    let inIframe = false;
+    try { inIframe = window.self !== window.top; } catch (_) { inIframe = true; }
+    const hasPartner = new URLSearchParams(window.location.search).has('partner');
+    return inIframe || hasPartner || partnerPreviewOn;
+  }
+  function applyB2bProtection() {
+    const hideCourse = isB2bMode();
+    const banner = $('huCourseBanner');
+    const postExp = $('postExportTrigger');
+    const proLink = $('proCourseLink');
+    if (banner) banner.hidden = hideCourse;
+    if (postExp && hideCourse) postExp.hidden = true;
+    if (proLink) proLink.hidden = hideCourse;
+  }
+  function triggerPostExport() {
+    if (LANG !== 'hu' || isB2bMode()) return;
+    const toast = $('postExportTrigger');
+    if (toast) toast.hidden = false;
+  }
+
   // Event bindings
-  document.querySelectorAll('.disc-tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.calcTab)));
-  document.querySelectorAll('[data-cur]').forEach((b) => b.addEventListener('click', () => setCurrency(b.dataset.cur)));
+  document.querySelectorAll('.disc-tab').forEach((b) => b.addEventListener('click', () => { switchTab(b.dataset.calcTab); markCalcUsed(); }));
+  document.querySelectorAll('[data-cur]').forEach((b) => b.addEventListener('click', () => { setCurrency(b.dataset.cur); markCalcUsed(); }));
   ['roomLabel','brandLabel','skuLabel','dimA','dimB','dimC','wasteRange','packYield','extraParam','unitPrice'].forEach((id) => {
-    const el = $(id); if (el) { el.addEventListener('input', calc); el.addEventListener('change', calc); }
+    const el = $(id); if (el) {
+      el.addEventListener('input', () => { calc(); markCalcUsed(); });
+      el.addEventListener('change', () => { calc(); markCalcUsed(); });
+    }
   });
-  $('unitMetricBtn').addEventListener('click', () => setUnit('metric'));
-  $('unitImperialBtn').addEventListener('click', () => setUnit('imperial'));
+  $('unitMetricBtn').addEventListener('click', () => { setUnit('metric'); markCalcUsed(); });
+  $('unitImperialBtn').addEventListener('click', () => { setUnit('imperial'); markCalcUsed(); });
   $('addToScheduleBtn').addEventListener('click', () => {
     calc();
+    markCalcUsed();
     if (latest) {
       bom.push({ ...latest });
       saveBom();
@@ -452,6 +488,7 @@
   });
   $('clearScheduleBtn').addEventListener('click', () => { bom = []; saveBom(); drawBom(); });
   $('loadSampleProjectBtn').addEventListener('click', () => {
+    markCalcUsed();
     const r = CURRENCIES[currency].rateFromEur;
     bom = [
       { rm: T.defTileRoom, br: 'Italian Stone Line', sk: 'Honed Travertine (60 × 120 cm)', qty: `26 ${T.boxes} (37.4 m²)`, aux: `8× 25kg · 14 kg`, bud: 3557 * r },
@@ -462,14 +499,23 @@
     drawBom();
     $('schedule-section').scrollIntoView({ behavior: 'smooth' });
   });
-  $('printSpecBtn').addEventListener('click', () => window.print());
+  $('printSpecBtn').addEventListener('click', () => {
+    track('calc_export', { format: 'pdf', discipline: tab, currency });
+    triggerPostExport();
+    window.print();
+  });
   $('exportCsvBtn').addEventListener('click', () => {
     const rows = bom.length ? bom : (latest ? [latest] : []);
     if (!rows.length) return;
+    track('calc_export', { format: 'csv', discipline: tab, currency });
     const csv = [`Room,Brand,Material,Order Qty,Supplies,Budget (${currency})`].concat(rows.map((r) => [r.rm, r.br, r.sk, r.qty, r.aux, Math.round(r.bud || 0)].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))).join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'nami-studio-spec.csv';
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    triggerPostExport();
   });
+  if ($('postExportClose')) {
+    $('postExportClose').addEventListener('click', () => { if ($('postExportTrigger')) $('postExportTrigger').hidden = true; });
+  }
 
   // Nami Studio PRO Student Mode bindings
   const proToggleBtn = $('proToggleBtn');
@@ -543,8 +589,10 @@
   if ($('partnerNameInput')) $('partnerNameInput').addEventListener('input', updatePartnerSnippets);
   if ($('previewPartnerBtn')) {
     $('previewPartnerBtn').addEventListener('click', () => {
+      partnerPreviewOn = true;
       $('partnerBannerName').textContent = ($('partnerNameInput').value || 'Partner Showroom').trim();
       $('partnerBanner').style.display = 'block';
+      applyB2bProtection();
       updatePartnerSnippets();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
@@ -576,6 +624,7 @@
   const initTab = ['tile', 'floor', 'wp'].includes(params.get('tab')) ? params.get('tab') : defaultTab;
 
   applyProUi();
+  applyB2bProtection();
   setCurrency(currency);
   switchTab(initTab);
   if (params.get('unit') === 'imperial') setUnit('imperial');

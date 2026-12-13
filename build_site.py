@@ -23,7 +23,6 @@ ROUTES = [
     ('calc_tile',    '/tile-calculator/',      '/hu/csempe-kalkulator/',         'Tile Calculator',      'Csempe kalkulátor'),
     ('calc_floor',   '/flooring-calculator/',  '/hu/parketta-kalkulator/',       'Flooring Calculator',  'Parketta kalkulátor'),
     ('calc_wp',      '/wallpaper-calculator/', '/hu/tapeta-kalkulator/',         'Wallpaper Calculator', 'Tapéta kalkulátor'),
-    ('course',       '/sketchup-course/',      '/hu/sketchup-kurzus/',           'SketchUp Course',      'SketchUp Kurzus'),
     ('faq',          '/faq/',                  '/hu/gyik/',                      'FAQ',                  'GYIK'),
     ('contact',      '/contact/',              '/hu/kapcsolat/',                 'Contact',              'Kapcsolat'),
 ]
@@ -125,26 +124,37 @@ def base_graph(lang):
     ]
 
 
-def render_shell(route_key, lang, title, description, body_html, extra_graph=None, solid_header=False, preload_hero=False, extra_scripts=''):
+def render_shell(route_key, lang, title, description, body_html, extra_graph=None, solid_header=False, preload_hero=False, extra_scripts='', hu_only_path=None):
     is_hu = lang == 'hu'
-    r = ROUTE_MAP[route_key]
-    canonical = DOMAIN + r[lang]
-    en_url = DOMAIN + r['en']
-    hu_url = DOMAIN + r['hu']
+    if hu_only_path:
+        canonical = DOMAIN + hu_only_path
+        en_switch = '/'
+        hu_switch = hu_only_path
+        hreflang_tags = f'  <link rel="alternate" hreflang="hu" href="{canonical}" />'
+    else:
+        r = ROUTE_MAP[route_key]
+        canonical = DOMAIN + r[lang]
+        en_url = DOMAIN + r['en']
+        hu_url = DOMAIN + r['hu']
+        en_switch = r['en']
+        hu_switch = r['hu']
+        hreflang_tags = f'''  <link rel="alternate" hreflang="en" href="{en_url}" />
+  <link rel="alternate" hreflang="hu" href="{hu_url}" />
+  <link rel="alternate" hreflang="x-default" href="{en_url}" />'''
 
     graph = base_graph(lang)
     if extra_graph:
         graph.extend(extra_graph)
     json_ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2)
 
-    # Top nav keeps a clean luxury exhibition hierarchy (Contact is the right outlined button!)
-    top_keys = ['home', 'about', 'projects', 'design_build', 'calculator', 'course'] if is_hu else ['home', 'about', 'projects', 'design_build', 'services', 'calculator']
+    # Top nav keeps a clean 6-link luxury exhibition hierarchy (NO course in top header!)
+    top_keys = ['home', 'about', 'projects', 'design_build', 'services', 'calculator']
     calc_keys = {'calculator', 'calc_tile', 'calc_floor', 'calc_wp'}
     nav_html = "".join(
         f'<a href="{ROUTE_MAP[k]["hu" if is_hu else "en"]}"{" class=\"is-active\"" if (k == route_key or (k == "calculator" and route_key in calc_keys)) else ""}>{ROUTE_MAP[k]["hu_nav" if is_hu else "en_nav"]}</a>'
         for k in top_keys
     )
-    mob_keys = ['home', 'about', 'projects', 'design_build', 'services', 'process', 'calculator', 'calc_tile', 'calc_floor', 'calc_wp', 'course', 'faq', 'contact']
+    mob_keys = ['home', 'about', 'projects', 'design_build', 'services', 'process', 'calculator', 'calc_tile', 'calc_floor', 'calc_wp', 'faq', 'contact']
     mob_html = "".join(
         f'<a href="{ROUTE_MAP[k]["hu" if is_hu else "en"]}">{ROUTE_MAP[k]["hu_nav" if is_hu else "en_nav"]}</a>'
         for k in mob_keys
@@ -153,6 +163,11 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
     preload_tag = (
         '<link rel="preload" as="image" href="/assets/renders/open-plan-living-with-primavera-oak-5.jpg" type="image/jpeg" fetchpriority="high" />\n  '
         if preload_hero else ''
+    )
+
+    hu_footer_course = (
+        '<li><a href="/hu/kurzus/" data-track="course_cta_click" data-track-label="footer_hu">SketchUp + VR Kurzus (Tervezőknek)</a></li>'
+        if is_hu else ''
     )
 
     return f'''<!DOCTYPE html>
@@ -172,9 +187,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="manifest" href="/manifest.webmanifest" />
 
   <link rel="canonical" href="{canonical}" />
-  <link rel="alternate" hreflang="en" href="{en_url}" />
-  <link rel="alternate" hreflang="hu" href="{hu_url}" />
-  <link rel="alternate" hreflang="x-default" href="{en_url}" />
+{hreflang_tags}
   <link rel="alternate" type="text/markdown" title="Nami Home AI Index" href="{DOMAIN}/llms.txt" />
 
   <meta property="og:type" content="website" />
@@ -190,7 +203,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  {preload_tag}<link rel="stylesheet" href="/styles.css?v=11" />
+  {preload_tag}<link rel="stylesheet" href="/styles.css?v=12" />
   <script type="application/ld+json">
 {json_ld}
   </script>
@@ -211,9 +224,9 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
       <div class="header-right">
         <button type="button" class="header-cta-btn" data-open-booking>{'Kapcsolat' if is_hu else 'Consultation'}</button>
         <div class="lang-switch" aria-label="Language">
-          <a href="{r['hu']}" class="{'is-active' if is_hu else ''}" hreflang="hu">HU</a>
+          <a href="{hu_switch}" class="{'is-active' if is_hu else ''}" hreflang="hu">HU</a>
           <span class="lang-switch__sep">|</span>
-          <a href="{r['en']}" class="{'is-active' if not is_hu else ''}" hreflang="en">EN</a>
+          <a href="{en_switch}" class="{'is-active' if not is_hu else ''}" hreflang="en">EN</a>
         </div>
         <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><line x1="2" y1="6" x2="18" y2="6" stroke="currentColor" stroke-width="1.4"/><line x1="2" y1="14" x2="18" y2="14" stroke="currentColor" stroke-width="1.4"/></svg>
@@ -244,6 +257,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
         <p class="label-caps">{'Navigáció' if is_hu else 'Navigation'}</p>
         <ul class="footer-list">
           {"".join(f'<li><a href="{ROUTE_MAP[k]["hu" if is_hu else "en"]}">{ROUTE_MAP[k]["hu_nav" if is_hu else "en_nav"]}</a></li>' for k, *_ in ROUTES)}
+          {hu_footer_course}
         </ul>
       </div>
       <div>
@@ -295,7 +309,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
     <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="Next">›</button>
   </div>
 
-  <script src="/app.js?v=7" defer></script>
+  <script src="/app.js?v=8" defer></script>
   {extra_scripts}
 </body>
 </html>'''
@@ -603,6 +617,7 @@ def page_about(lang):
             <h2 class="display-sm" style="margin-top:1.5rem;">Luca Thomson</h2>
             <p class="label-caps label-caps--dark" style="margin-top:0.35rem;">{'Alapító & Vezető Belsőépítész' if is_hu else 'Founder & Principal Interior Architect'}</p>
             <p style="margin-top:1rem; color:var(--ink-muted);">{'A térszervezés, a természetes kő- és faanyagok és a kompromisszummentes kivitelezés-orientált belsőépítészet felelőse.' if is_hu else 'Leads spatial architecture, natural material curation, and turnkey quality across Hungary and international residences.'}</p>
+            {('<p style="margin-top:0.85rem; font-size:0.9rem; color:var(--ink-muted); line-height:1.65;">A stúdió munkái mellett gyakorlati <a href="/hu/kurzus/" data-track="course_cta_click" data-track-label="about_bio" style="color:var(--clay-deep); text-decoration:underline; text-underline-offset:3px;">SketchUp iPad + 1:1 VR kurzusokon</a> és konyhatervező workshopokon is átadja tervezési módszertanunkat.</p>' if is_hu else '')}
           </article>
           <article class="col-6">
             <div style="aspect-ratio:4/5; overflow:hidden; background:var(--sand);">
@@ -1072,7 +1087,7 @@ def page_calculator(lang, preset='hub'):
                   <input id="proCodeInput" class="arch-input" placeholder="SKETCHUP-2026" />
                 </div>
                 <button type="button" class="btn btn--sand btn--sm" id="proUnlockBtn" style="padding:0.65rem 1.15rem;">{'PRO feloldása' if is_hu else 'Unlock PRO'}</button>
-                <a href="{ROUTE_MAP['course']['hu' if is_hu else 'en']}" class="btn btn--outline-white btn--sm" style="padding:0.65rem 1.05rem;">{'SketchUp Kurzus →' if is_hu else 'Get with Course →'}</a>
+                {('<a id="proCourseLink" href="/hu/kurzus/?utm_source=calculator&amp;utm_medium=pro_drawer" data-track="course_cta_click" data-track-label="pro_drawer" class="btn btn--outline-white btn--sm" style="padding:0.65rem 1.05rem;">SketchUp + VR Kurzus →</a>') if is_hu else ''}
               </div>
             </div>
             <p id="proStatusMsg" style="margin-top:0.6rem; font-size:0.74rem; color:#b5987a;"></p>
@@ -1219,6 +1234,13 @@ def page_calculator(lang, preset='hub'):
                 </div>
               </div>
 
+              {('''<div id="postExportTrigger" class="post-export-toast no-print" hidden>
+                <button type="button" id="postExportClose" class="post-export-toast__close" aria-label="Bezárás">×</button>
+                <strong style="display:block; color:#b5987a; font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:0.28rem;">Tervezőknek · Ingyenes 10 oldalas Gyorspuska</strong>
+                Tervezz bárhonnan iPad-en SketchUp-pal &amp; készíts 1:1 VR bejárást ingyenes Twinmotion-nel — 3 500 Ft/m² külső költség nélkül.
+                <a href="/hu/kurzus/?utm_source=calculator&amp;utm_medium=post_export" data-track="course_cta_click" data-track-label="post_export" style="display:inline-block; margin-top:0.35rem; color:#e7e0d4; text-decoration:underline; text-underline-offset:3px; font-weight:500;">Gyorspuska letöltése &amp; Luca kurzusa →</a>
+              </div>''') if is_hu else ''}
+
               <p style="margin-top:0.8rem; font-size:0.68rem; line-height:1.5; color:rgba(231,224,212,0.44);">
                 <strong style="color:rgba(231,224,212,0.78); font-weight:500;">{'Stúdió tipp:' if is_hu else 'Studio Tip:'}</strong>
                 {'Pontos vágáskiosztással átlagosan 10–15% kő- és burkolatveszteség spórolható meg.' if is_hu else 'Millimeter cut-plans & slab matching typically save 10–15% stone waste.'}
@@ -1251,17 +1273,43 @@ def page_calculator(lang, preset='hub'):
           </div>
         </div>
 
-        <!-- Subtle Editorial Funnel into Luca's Hungarian SketchUp Course -->
-        <div class="course-bridge no-print">
-          <div style="max-width:44rem;">
-            <p class="label-caps" style="color:#b5987a; margin-bottom:0.4rem;">{'Belsőépítészeknek & Lakberendezőknek · Nami Academy' if is_hu else 'For Interior Designers · Nami Academy (Hungarian)'}</p>
-            <p style="font-size:1.05rem; font-weight:300; color:#e7e0d4; line-height:1.5;">
-              {'Szeretnél magabiztosan 3D-ben tervezni, 1:1 VR sétát és pontos kiviteli rajzokat készíteni? Luca magyar nyelvű SketchUp kurzusához a ' if is_hu else 'Master SketchUp interior architecture, custom kitchen millwork CAD, and 1:1 VR workflows with founder Luca Thomson—including '}
-              <strong style="color:#b5987a; font-weight:500;">{'Nami Studio PRO (saját logós PDF + teljes kémia)' if is_hu else 'free lifetime Nami Studio PRO access'}</strong>
-              {' örökre ingyenesen jár.' if is_hu else ' (white-label PDFs & full site chemistry).'}
+        {('''<!-- HU-Only Soft Editorial Course Banner (Hidden in B2B ?partner= / iframe mode) -->
+        <div id="huCourseBanner" class="course-bridge no-print">
+          <div style="max-width:48rem;">
+            <p class="label-caps" style="color:#b5987a; margin-bottom:0.45rem;">Tervezőknek &amp; Hallgatóknak · Nami Academy</p>
+            <p style="font-size:1.02rem; font-weight:300; color:#e7e0d4; line-height:1.6;">
+              Lakberendező vagy, vagy most tanulod a szakmát? Tervezz bárhonnan iPad-en SketchUp-pal, és készíts 1:1 VR bejárást ingyenes Twinmotion-nel — <strong style="color:#b5987a; font-weight:500;">3 500 Ft/m² külső költség nélkül</strong>.
             </p>
           </div>
-          <a href="{ROUTE_MAP['course']['hu' if is_hu else 'en']}" class="btn btn--sand btn--sm">{'SketchUp Kurzus megtekintése' if is_hu else 'Explore SketchUp Course'}</a>
+          <a href="/hu/kurzus/?utm_source=calculator&amp;utm_medium=editorial_banner" data-track="course_cta_click" data-track-label="editorial_banner" class="btn btn--sand btn--sm" style="white-space:normal; text-align:center;">Töltsd le az ingyenes 10 oldalas Gyorspuskát &amp; nézd meg Luca kurzusát →</a>
+        </div>''') if is_hu else ''}
+      </div>
+    </section>
+
+    <!-- Multi-Brand Distributor Embed Section -->
+    <section class="band-charcoal no-print" id="partner-embed" style="padding-block:4rem;">
+      <div class="wrap grid-12">
+        <div class="col-5">
+          <p class="label-caps" style="color:var(--clay); margin-bottom:0.85rem;">{'Forgalmazóknak & Bemutatótermeknek' if is_hu else 'Multi-Brand Distributor Embed'}</p>
+          <h2 class="display-md">{'Használd saját bemutatótermed nevével.' if is_hu else 'Co-brand for your showroom—free.'}</h2>
+          <p style="margin-top:0.85rem; font-size:0.9rem; color:var(--light-55); line-height:1.65;">
+            {'Nincs szükség programozásra: használd a közvetlen bemutatótermi linket tableten/QR-kódon, vagy illeszd be az 1 soros iframe kódot a weboldaladba.' if is_hu else 'Zero development required: open the direct showroom link on tablets/QR cards or drop the 1-line iframe embed into any website.'}
+          </p>
+          <div class="arch-field" style="margin-top:1.5rem;">
+            <label for="partnerNameInput">{'Bemutatóterem / Forgalmazó neve' if is_hu else 'Distributor / Showroom Name'}</label>
+            <input id="partnerNameInput" class="arch-input" type="text" value="Atelier Surface &amp; Stone Budapest" />
+          </div>
+          <div style="margin-top:1.35rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
+            <button type="button" class="btn btn--sand btn--sm" id="previewPartnerBtn">{'Partner mód előnézet' if is_hu else 'Preview Showroom Mode'}</button>
+            <button type="button" class="btn btn--outline-white btn--sm" id="copyEmbedBtn">{'Kód másolása' if is_hu else 'Copy Iframe Code'}</button>
+          </div>
+          <p id="copyEmbedStatus" style="margin-top:0.75rem; font-size:0.8rem; color:var(--clay);"></p>
+        </div>
+        <div class="col-7">
+          <p class="label-caps" style="margin-bottom:0.5rem;">Iframe Embed (1-Line Copy &amp; Paste)</p>
+          <pre class="code-block" id="embedCodeBox"></pre>
+          <p class="label-caps" style="margin:1.25rem 0 0.5rem;">{'Közvetlen Tablet / QR-kód Link (0 kódolás)' if is_hu else 'Direct Tablet / QR Showroom Link (Zero Code)'}</p>
+          <pre class="code-block" id="partnerLinkBox"></pre>
         </div>
       </div>
     </section>
@@ -1300,34 +1348,6 @@ def page_calculator(lang, preset='hub'):
         </div>
       </div>
     </section>
-
-    <!-- Multi-Brand Distributor Embed Section -->
-    <section class="band-charcoal no-print" id="partner-embed" style="padding-block:4rem;">
-      <div class="wrap grid-12">
-        <div class="col-5">
-          <p class="label-caps" style="color:var(--clay); margin-bottom:0.85rem;">{'Forgalmazóknak & Bemutatótermeknek' if is_hu else 'Multi-Brand Distributor Embed'}</p>
-          <h2 class="display-md">{'Használd saját bemutatótermed nevével.' if is_hu else 'Co-brand for your showroom—free.'}</h2>
-          <p style="margin-top:0.85rem; font-size:0.9rem; color:var(--light-55); line-height:1.65;">
-            {'Nincs szükség programozásra: használd a közvetlen bemutatótermi linket tableten/QR-kódon, vagy illeszd be az 1 soros iframe kódot a weboldaladba.' if is_hu else 'Zero development required: open the direct showroom link on tablets/QR cards or drop the 1-line iframe embed into any website.'}
-          </p>
-          <div class="arch-field" style="margin-top:1.5rem;">
-            <label for="partnerNameInput">{'Bemutatóterem / Forgalmazó neve' if is_hu else 'Distributor / Showroom Name'}</label>
-            <input id="partnerNameInput" class="arch-input" type="text" value="Atelier Surface &amp; Stone Budapest" />
-          </div>
-          <div style="margin-top:1.35rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
-            <button type="button" class="btn btn--sand btn--sm" id="previewPartnerBtn">{'Partner mód előnézet' if is_hu else 'Preview Showroom Mode'}</button>
-            <button type="button" class="btn btn--outline-white btn--sm" id="copyEmbedBtn">{'Kód másolása' if is_hu else 'Copy Iframe Code'}</button>
-          </div>
-          <p id="copyEmbedStatus" style="margin-top:0.75rem; font-size:0.8rem; color:var(--clay);"></p>
-        </div>
-        <div class="col-7">
-          <p class="label-caps" style="margin-bottom:0.5rem;">Iframe Embed (1-Line Copy &amp; Paste)</p>
-          <pre class="code-block" id="embedCodeBox"></pre>
-          <p class="label-caps" style="margin:1.25rem 0 0.5rem;">{'Közvetlen Tablet / QR-kód Link (0 kódolás)' if is_hu else 'Direct Tablet / QR Showroom Link (Zero Code)'}</p>
-          <pre class="code-block" id="partnerLinkBox"></pre>
-        </div>
-      </div>
-    </section>
     '''
 
     extra_graph = [
@@ -1347,37 +1367,38 @@ def page_calculator(lang, preset='hub'):
     ]
     title = meta['hu_title'] if is_hu else meta['en_title']
     desc = meta['hu_desc'] if is_hu else meta['en_desc']
-    return render_shell(route_key, lang, title, desc, body, extra_graph=extra_graph, solid_header=True, extra_scripts='<script src="/calculator.js?v=10" defer></script>')
+    return render_shell(route_key, lang, title, desc, body, extra_graph=extra_graph, solid_header=True, extra_scripts='<script src="/calculator.js?v=11" defer></script>')
 
 
-def page_course(lang):
-    is_hu = lang == 'hu'
-    modules = [
-        ("01", "Lézeres felmérés & tiszta alaprajzi struktúra" if is_hu else "Site Survey & Clean Architectural Base",
-         "Hogyan építs hibamentes, rétegezett SketchUp modellt alaprajzból percek alatt — felesleges geometria és lelassuló fájlok nélkül." if is_hu else "Build lightweight, cleanly tagged SketchUp interiors from CAD or laser surveys without messy geometry."),
-        ("02", "Térszervezés, gipszkarton & világítási sávok" if is_hu else "Spatial Architecture & Lighting Coves",
-         "Rejtett függönykarnisok, álmennyezeti fényvályúk, falburkolati ritmusok és arányrendszerek a Nami Home stúdió szabványa szerint." if is_hu else "Concealed curtain pockets, recessed ceiling coves, fluted wall rhythm, and architectural proportion rules."),
-        ("03", "Egyedi konyhák & asztalos bútorok modellezése" if is_hu else "Bespoke Kitchen & Joinery Modeling",
-         "Monolit kőszigetek, rejtett gépfalak, gardróbszobák és milliméterpontos bútorkiosztások, amelyeket az asztalosok valóban le tudnak gyártani." if is_hu else "Monolithic stone islands, concealed appliance walls, and joinery tolerances master carpenters can build directly."),
-        ("04", "Természetes anyagok, fotorealisztikus látvány & 1:1 VR" if is_hu else "Natural Materials, Photorealism & 1:1 VR",
-         "Valósághű travertin, tölgy, füstölt üveg és rétegzett fények beállítása, valamint ügyfél-prezentáció 1:1 méretarányú VR sétával." if is_hu else "Dial in travertine, smoked oak, fluted glass, layered lighting, and true-scale 1:1 VR client walkthroughs."),
-        ("05", "Kiviteli dokumentáció LayOut-ban (burkolat, villany, gépészet)" if is_hu else "Construction Docs in LayOut (Tile, MEP, Millwork)",
-         "Burkolatkiosztási falnézetek, kiállási tervek és méretezett asztalos gyártmánytervek exportálása közvetlenül a 3D modellből." if is_hu else "Generate tile-cut elevations, electrical/lighting plans, and dimensioned millwork drawings directly from your 3D model."),
-        ("06", "Ügyfélkezelés, árazás & Nami Studio PRO munkafolyamat" if is_hu else "Client Handover, Pricing & Nami Studio PRO",
-         "Hogyan adj át prémium anyagkiírást saját logós PDF-ben a Nami Studio PRO segítségével, és hogyan árazd magabiztosan a tervezési munkádat." if is_hu else "Deliver white-label client material schedules via Nami Studio PRO and price luxury commissions confidently.")
+def page_kurzus_hu():
+    sprint_modules = [
+        ("01", "iPad SketchUp · Alaprajz & helyszíni felmérés bárhonnan",
+         "10–15 perces gyakorlati leckék: tiszta falstruktúra, rétegrend és arányok felépítése iPad-en Apple Pencil-lel — akár közvetlenül az ügyfél lakásában, vagy utazás közben."),
+        ("02", "iPad SketchUp · Térszervezés, gipszkarton & világítási sávok",
+         "Rejtett függönykarnisok, álmennyezeti fényvályúk, falburkolati ritmusok és nyílászáró-arányok modellezése a Nami Home stúdió szabványa szerint."),
+        ("03", "iPad SketchUp · Egyedi konyhák, kőszigetek & bútor-ergonómia",
+         "Monolit kőszigetek, rejtett gépfalak, gardróbszobák és milliméterpontos bútortömegek, amelyek a kivitelezésnél és az asztalosműhelyben is működnek."),
+        ("04", "iPad SketchUp · Anyagkiosztás, rendszerezés & tiszta VR export",
+         "Hibamentes csoportosítás, textúra-igazítás és könnyű fájlstruktúra előkészítése, hogy a modell egyetlen kattintással hibátlanul megnyíljon Twinmotion-ben."),
+        ("05", "PC / Mac · Ingyenes Twinmotion alapok: természetes fény & anyagok",
+         "Hogyan hozz ki fotorealisztikus travertint, füstölt tölgyet, mészfestéket és rétegzett esti hangulatfényeket a teljesen ingyenes Twinmotion felületén."),
+        ("06", "PC / Mac · 1:1 VR bejárás, ügyfél-prezentáció & látvány export",
+         "Valós léptékű 1:1 VR séta beállítása, gyors kameraállások és lenyűgöző látványtervek exportálása — 3 500 Ft/m² külső látványtervezői költség nélkül.")
     ]
     course_faqs = [
-        ("Kezdőként, előképzettség nélkül is elvégezhető Luca SketchUp kurzusa?" if is_hu else "Is the SketchUp course suitable for beginners?",
-         "Igen. Az alapoktól építjük fel a teljes belsőépítészeti munkafolyamatot, így kezdő lakberendezők és haladóbb tervezők is azonnal használható, kivitelezés-orientált rendszert kapnak." if is_hu else "Yes. It starts from clean fundamentals and scales up to turnkey interior architecture, bespoke millwork, and 1:1 VR."),
-        ("Valóban ingyenesen jár a Nami Studio PRO anyagkalkulátor a kurzushoz?" if is_hu else "Is Nami Studio PRO really included free with the course?",
-         "Igen! Minden hallgató saját hozzáférési kódot kap a Nami Studio PRO módhoz (külön értéke: 39 000 Ft/év), amely feloldja a saját logós ügyfél PDF exportot és a teljes építési kémia kalkulációt." if is_hu else "Yes. Every enrolled student receives a personal unlock code for Nami Studio PRO (white-label studio PDFs, HUF/EUR/USD budgets, and full site chemistry)."),
-        ("Milyen nyelven érhető el a képzés?" if is_hu else "What language is the course taught in?",
-         "A teljes tananyag, videók, sablonfájlok és élő Q&A alkalmak magyar nyelven készülnek, valós budapesti prémium projektek (pl. a 200 m²-es diósdi családi ház) példáján keresztül." if is_hu else "The inaugural cohort is taught in Hungarian by founder Luca Thomson, built around real Budapest residential projects.")
+        ("Kell iPad a kurzushoz, vagy PC/Mac-en is elvégezhető?",
+         "A 3 hetes sprint 1–4. modulja iPad SketchUp-ra épül, de minden modellezési logika, rétegezés és térszervezési lépés ugyanúgy követhető PC/Mac SketchUp-on is. Az 5–6. modul (ingyenes Twinmotion & 1:1 VR) eleve PC/Mac-en fut — az Élő Konyhatervező Workshop pedig iPad nélkül is teljes értékűen elvégezhető."),
+        ("Valóban teljesen ingyenes a Twinmotion?",
+         "Igen. Az Epic Games Twinmotion Community Edition licence 1 millió dollár alatti éves árbevételű stúdióknak és egyéni tervezőknek teljesen ingyenes (0 Ft) — beleértve a valós idejű renderelést és az 1:1 VR módot is."),
+        ("Szükséges VR-szemüveg a kurzus elvégzéséhez?",
+         "Nem kötelező! A Twinmotion valós idejű 3D bejárást és fotorealisztikus képeket/videókat VR-szemüveg nélkül, monitoron és interaktív felhő-linken is nyújt. Megmutatjuk azt is, hogyan csatlakoztathatsz később VR-szemüveget (pl. Meta Quest) az 1:1 méretarányú ügyfél-élményhez."),
+        ("Heti hány órát vesz igénybe a 3 hetes sprint?",
+         "A tananyag tudatosan rövid, 10–15 perces, fókuszált leckékre van bontva. Heti 3–4 órával (napi kb. 30–40 perc gyakorlással) kényelmesen, aktív munka vagy iskola mellett is elvégezhető 3 hét alatt.")
     ]
 
     mod_html = "".join(
         f'<div class="process-row"><span class="process-row__num tabular">{n}</span><h3 class="display-sm">{t}</h3><p style="color:var(--ink-muted);">{d}</p></div>'
-        for n, t, d in modules
+        for n, t, d in sprint_modules
     )
     faq_html = "".join(
         f'<details class="faq-item"{" open" if i == 0 else ""}><summary>{q}</summary><p class="faq-item__body">{a}</p></details>'
@@ -1385,101 +1406,288 @@ def page_course(lang):
     )
 
     body = f'''
+    <!-- 1. HERO (Dark Gallery) -->
     <section class="course-hero">
       <div class="wrap course-hero__grid">
         <div>
-          <p class="label-caps" style="color:var(--clay); margin-bottom:1.1rem;">{'Nami Academy · Magyar nyelvű online képzés' if is_hu else 'Nami Academy · Hungarian Interior Design Course'}</p>
-          <h1 class="display-lg">
-            {'<strong style="font-weight:500;">SketchUp</strong> Belsőépítész Kurzus Lucával.' if is_hu else '<strong style="font-weight:500;">SketchUp</strong> Interior Architecture Course.'}
+          <p class="label-caps" style="color:#b5987a; margin-bottom:1.1rem;">Nami Academy · 3 hetes online sprint tervezőknek &amp; hallgatóknak</p>
+          <h1 class="display-lg" style="font-size:clamp(2.25rem, 4.1vw, 3.85rem); line-height:1.08;">
+            Tervezz bárhonnan <strong style="font-weight:500;">iPad-en SketchUp-pal</strong> — és keltsd életre 1:1 VR-ban az ingyenes Twinmotion-nel.
           </h1>
-          <p style="margin-top:1.5rem; font-size:1.05rem; color:rgba(231,224,212,0.72); max-width:38rem; line-height:1.75;">
-            {'Tanuld meg a teljes prémium belsőépítészeti munkafolyamatot az alaprajztól a gyártásra kész egyedi konyhaterveken át a fotorealisztikus látványig és az 1:1 VR bejárásig — egy aktív, saját kivitelező és asztalos csapattal dolgozó budapesti stúdió alapítójától.' if is_hu else 'Learn the complete luxury interior architecture workflow—from floorplan to bespoke carpentry shop drawings, photorealistic visuals, and 1:1 VR—directly from Nami Home founder Luca Thomson (taught in Hungarian).'}
+          <p style="margin-top:1.45rem; font-size:1.04rem; color:rgba(231,224,212,0.75); max-width:40rem; line-height:1.75;">
+            Külső látványtervezőre átlagosan <strong style="color:#e7e0d4; font-weight:500;">3 500 Ft/m²</strong> megy el minden projekten — egyetlen 120 m²-es háznál ez <strong style="color:#b5987a; font-weight:500;">420 000 Ft</strong>. Tanuld meg Luca Thomson gyakorlati munkafolyamatát: iPad modellezés bárhonnan + 0 Ft-os Twinmotion 1:1 VR prezentáció.
           </p>
-          <div style="margin-top:2rem; display:flex; flex-wrap:wrap; gap:0.85rem;">
-            <a href="#course-waitlist" class="btn btn--sand">{'Csatlakozom az előjegyzéshez' if is_hu else 'Join Early-Access Waitlist'}</a>
-            <a href="{ROUTE_MAP['calculator']['hu' if is_hu else 'en']}" class="btn btn--outline-white">{'PRO Kalkulátor kipróbálása' if is_hu else 'Try PRO Calculator'}</a>
+          <div style="margin-top:2rem; display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center;">
+            <a href="#vip-waitlist" class="btn btn--sand" data-track="course_cta_click" data-track-label="kurzus_hero_cta">Kérem az ingyenes 10 oldalas Gyorspuskát + próbaórát →</a>
+            <a href="#roi-szamolo" class="btn btn--outline-white">Mennyit spórolsz? ↓</a>
           </div>
 
           <div class="course-stat-row">
-            <div><span class="tabular" style="font-size:1.5rem; font-weight:200; color:#e7e0d4;">6 {'modul' if is_hu else 'Modules'}</span><p style="font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-55); margin-top:0.25rem;">{'Alaprajztól a VR-ig' if is_hu else 'CAD to 1:1 VR'}</p></div>
-            <div><span class="tabular" style="font-size:1.5rem; font-weight:200; color:#b5987a;">39 000 Ft</span><p style="font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-55); margin-top:0.25rem;">{'Ingyenes PRO Bónusz' if is_hu else 'Free PRO Bonus'}</p></div>
-            <div><span class="tabular" style="font-size:1.5rem; font-weight:200; color:#e7e0d4;">200 m²</span><p style="font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-55); margin-top:0.25rem;">{'Valós esettanulmány' if is_hu else 'Real Case Study'}</p></div>
-            <div><span class="tabular" style="font-size:1.5rem; font-weight:200; color:#e7e0d4;">100%</span><p style="font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-55); margin-top:0.25rem;">{'Magyar nyelven' if is_hu else 'Hungarian Edition'}</p></div>
+            <div><span class="tabular" style="font-size:1.45rem; font-weight:200; color:#e7e0d4;">3 hét · 6 modul</span><p style="font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-55); margin-top:0.25rem;">10–15 perces leckék</p></div>
+            <div><span class="tabular" style="font-size:1.45rem; font-weight:200; color:#b5987a;">0 Ft</span><p style="font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-55); margin-top:0.25rem;">Twinmotion + 1:1 VR</p></div>
+            <div><span class="tabular" style="font-size:1.45rem; font-weight:200; color:#e7e0d4;">3 500 Ft/m²</span><p style="font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-55); margin-top:0.25rem;">Megspórolt külső díj</p></div>
+            <div><span class="tabular" style="font-size:1.45rem; font-weight:200; color:#e7e0d4;">10 oldal</span><p style="font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-55); margin-top:0.25rem;">Ingyenes PDF Gyorspuska</p></div>
           </div>
         </div>
 
         <div>
-          <div style="aspect-ratio:4/5; overflow:hidden; border:1px solid var(--rule-dark); max-width:440px; margin-inline:auto;">
-            <img src="/assets/team/luca.jpg" alt="Luca Thomson — SketchUp Kurzus oktató, Nami Home alapító" style="width:100%; height:100%; object-fit:cover; object-position:top center;" />
+          <div style="aspect-ratio:4/5; overflow:hidden; border:1px solid var(--rule-dark); max-width:450px; margin-inline:auto; position:relative;">
+            <img src="/assets/renders/minimalist-open-plan-living-room-28.jpg" alt="SketchUp iPad és Twinmotion 1:1 VR belsőépítészeti látványterv — Nami Home Diósd" style="width:100%; height:100%; object-fit:cover;" />
+            <div style="position:absolute; inset:auto 0 0 0; padding:1.15rem 1.25rem; background:linear-gradient(180deg, transparent, rgba(17,16,14,0.88));">
+              <p style="font-size:0.62rem; letter-spacing:0.22em; text-transform:uppercase; color:#b5987a;">Valós Nami Home projekt · 200 m² Diósd</p>
+              <p style="font-size:0.84rem; color:#e7e0d4; margin-top:0.2rem; font-weight:300;">Teljes modell, egyedi konyha &amp; 1:1 VR bejárás</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Included FREE Bonus: Nami Studio PRO -->
-    <section class="band-charcoal" style="padding-block:4.5rem;">
-      <div class="wrap grid-12" style="align-items:center;">
-        <div class="col-6">
-          <div class="course-bonus-card">
-            <p class="label-caps" style="color:#b5987a; margin-bottom:0.85rem;">{'Exkluzív Hallgatói Bónusz · 0 Ft a kurzus mellé' if is_hu else 'Included Student Bonus · Free with Enrollment'}</p>
-            <h2 class="display-sm" style="color:#e7e0d4;">{'Nami Studio PRO Tervezői Anyagkalkulátor' if is_hu else 'Nami Studio PRO Estimator (White-Label Edition)'}</h2>
-            <ul style="margin-top:1.25rem; list-style:none; display:grid; gap:0.75rem; font-size:0.92rem; color:rgba(231,224,212,0.75);">
-              <li>✓ {'Saját stúdió logó és elérhetőség a letölthető PDF specifikáción' if is_hu else 'Upload your own studio logo & contact details on client PDF dossiers'}</li>
-              <li>✓ {'Teljes építési kémia: mélyalapozó, 2 rétegű folyékony fólia, aljzatkiegyenlítő' if is_hu else 'Full trade chemistry: deep primer, 2-coat waterproofing, leveling screed'}</li>
-              <li>✓ {'Korlátlan helyiség-összesítő, HUF / EUR / USD árazás és Excel CSV export' if is_hu else 'Unlimited multi-room BOM, HUF/EUR/USD budgeting, and CSV export'}</li>
-              <li>✓ {'Letölthető SketchUp burkolatkiosztási és asztalos LayOut sablonok' if is_hu else 'Downloadable SketchUp tile-cut & carpentry LayOut templates'}</li>
-            </ul>
-            <p style="margin-top:1.25rem; font-size:0.78rem; color:#b5987a; letter-spacing:0.12em; text-transform:uppercase;">{'Külön megvásárolva: 39 000 Ft / év · Kurzus mellé: 0 Ft' if is_hu else 'Standalone Value: 39,000 HUF / yr · With Course: Free'}</p>
-          </div>
-        </div>
-        <div class="col-6">
-          <div style="aspect-ratio:16/10; overflow:hidden; border:1px solid var(--rule-dark);">
-            <img src="/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg" alt="SketchUp 3D belsőépítészeti projekt — egyedi konyha és kősziget" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
-          </div>
-          <p style="margin-top:0.9rem; font-size:0.84rem; color:var(--light-55);">
-            {'Valós projekt a tananyagból: a 200 m²-es diósdi családi ház teljes SketchUp modellje, egyedi konyhái és kiviteli dokumentációja.' if is_hu else 'Real case study from the curriculum: full 200 m² Diósd residence SketchUp architecture, custom kitchen joinery, and site docs.'}
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6-Module Curriculum -->
-    <section class="band-paper reveal">
+    <!-- 2. INTERAKTÍV ROI-KALKULÁTOR (1 slider, 40–300 m²) -->
+    <section class="band-charcoal" id="roi-szamolo" style="padding-block:4.5rem;">
       <div class="wrap">
-        <div style="max-width:44rem; margin-bottom:3rem;">
-          <p class="label-caps label-caps--dark" style="margin-bottom:0.85rem;">{'Tematika · 6 gyakorlati modul' if is_hu else 'Curriculum · 6 Practical Modules'}</p>
-          <h2 class="display-md">{'Nem elméleti szoftverismertető — hanem valódi stúdió-munkafolyamat.' if is_hu else 'Not generic software clicks—a complete luxury studio workflow.'}</h2>
+        <div class="roi-panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem 2rem;">
+            <div style="max-width:38rem;">
+              <p class="label-caps" style="color:#b5987a; margin-bottom:0.55rem;">Interaktív ROI-kalkulátor · Külső látványtervezés helyett</p>
+              <h2 class="display-sm" style="color:#e7e0d4;">Mennyi marad a zsebedben, ha magad készíted a 3D + 1:1 VR látványt?</h2>
+            </div>
+            <div style="text-align:right;">
+              <span style="display:block; font-size:0.64rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--light-55);">Átlagos projektméret</span>
+              <strong id="roiAreaVal" class="tabular" style="font-size:2.1rem; font-weight:200; color:#b5987a; line-height:1.1;">120 m²</strong>
+            </div>
+          </div>
+
+          <div style="margin-top:1.5rem;">
+            <label for="roiAreaRange" class="skip-link">Projekt alapterülete négyzetméterben</label>
+            <input id="roiAreaRange" class="arch-range" type="range" min="40" max="300" step="10" value="120" style="width:100%;" />
+            <div style="display:flex; justify-content:space-between; margin-top:0.5rem; font-size:0.7rem; letter-spacing:0.14em; color:rgba(231,224,212,0.45);" class="tabular">
+              <span>40 m² (garzon)</span>
+              <span>120 m² (családi lakás)</span>
+              <span>200 m² (ház)</span>
+              <span>300 m² (villa)</span>
+            </div>
+          </div>
+
+          <div class="roi-metrics">
+            <div class="roi-metric">
+              <p style="font-size:0.64rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--light-55);">1 projekt megtakarítása (3 500 Ft/m²)</p>
+              <p id="roiOneVal" class="roi-metric__val tabular">420 000 Ft</p>
+            </div>
+            <div class="roi-metric">
+              <p style="font-size:0.64rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--light-55);">Éves megtakarítás (5 projekt / év)</p>
+              <p id="roiYearVal" class="roi-metric__val tabular" style="color:#b5987a;">2 100 000 Ft</p>
+            </div>
+            <div class="roi-metric">
+              <p style="font-size:0.64rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--light-55);">Twinmotion szoftver költség</p>
+              <p class="roi-metric__val tabular">0 Ft</p>
+              <p style="font-size:0.74rem; color:rgba(231,224,212,0.5); margin-top:0.25rem;">Community Edition · 1:1 VR-ral együtt</p>
+            </div>
+          </div>
+
+          <div style="margin-top:1.65rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem; padding-top:1.25rem; border-top:1px solid rgba(231,224,212,0.08);">
+            <p style="font-size:0.84rem; color:rgba(231,224,212,0.62);">
+              Már az első saját 3D + VR projekted többszörösen visszahozza a teljes képzés árát — plusz ajándék <strong style="color:#e7e0d4; font-weight:500;">Nami Studio PRO</strong> anyagkalkulátorral.
+            </p>
+            <a href="#vip-waitlist" class="btn btn--sand btn--sm" data-track="course_cta_click" data-track-label="roi_cta">Kérem az ingyenes Gyorspuskát →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KINEK SZÓL A KURZUS (3 kártya — Warm Alabaster) -->
+    <section class="band-paper reveal" style="padding-block:5.5rem;">
+      <div class="wrap">
+        <div style="max-width:42rem; margin-bottom:3rem;">
+          <p class="label-caps label-caps--dark" style="margin-bottom:0.85rem;">Kinek szól a 3 hetes sprint?</p>
+          <h2 class="display-md">Három szint, egy közös cél: gyors, prémium látvány &amp; magabiztos ügyfél-igen.</h2>
+        </div>
+        <div class="audience-3">
+          <div class="audience-card">
+            <p class="label-caps label-caps--dark" style="margin-bottom:0.65rem;">01 · Hallgatók</p>
+            <h3 class="display-sm">Lakberendező &amp; belsőépítész tanulók</h3>
+            <p style="margin-top:0.85rem; color:var(--ink-muted); font-size:0.94rem; line-height:1.7;">
+              Akik nem elavult, nehézkes programokkal akarnak hónapokat tölteni, hanem már az első vizsgamunkájukat 1:1 VR sétával és tiszta portfólió-látványokkal szeretnék prezentálni.
+            </p>
+          </div>
+          <div class="audience-card">
+            <p class="label-caps label-caps--dark" style="margin-bottom:0.65rem;">02 · Kezdő szabadúszók</p>
+            <h3 class="display-sm">Önállóan induló tervezők</h3>
+            <p style="margin-top:0.85rem; color:var(--ink-muted); font-size:0.94rem; line-height:1.7;">
+              Akik elegük van abból, hogy projektjük profitját elviszi a 3 500 Ft/m²-es külső látványtervezés, és saját kezükben akarják tartani a módosításokat és a határidőket.
+            </p>
+          </div>
+          <div class="audience-card">
+            <p class="label-caps label-caps--dark" style="margin-bottom:0.65rem;">03 · Gyakorló tervezők</p>
+            <h3 class="display-sm">Aktív stúdiók &amp; tervezők</h3>
+            <p style="margin-top:0.85rem; color:var(--ink-muted); font-size:0.94rem; line-height:1.7;">
+              Akik helyszíni felmérés közben, kávézóban vagy utazás alatt iPad-en modelleznének, majd az ingyenes Twinmotion-nel szintet lépnének a prémium 1:1 VR ügyfélélményre.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 3 HETES SPRINT TEMATIKA (6 modul, 10–15 perc + AI bónusz teaser) -->
+    <section class="band-paper reveal" style="padding-top:0; padding-bottom:5.5rem;">
+      <div class="wrap">
+        <div style="max-width:46rem; margin-bottom:2.75rem;">
+          <p class="label-caps label-caps--dark" style="margin-bottom:0.85rem;">Tematika · 3 hetes sprint · 6 modul · 10–15 perces leckék</p>
+          <h2 class="display-md">iPad SketchUp-tól a fotorealisztikus, ingyenes Twinmotion 1:1 VR-ig.</h2>
         </div>
         <div class="ruled-list">{mod_html}</div>
+
+        <!-- AI Bonus Teaser -->
+        <div style="margin-top:2.25rem; padding:1.75rem 2rem; background:var(--sand); border-left:2px solid var(--clay-deep); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1.25rem;">
+          <div style="max-width:44rem;">
+            <p class="label-caps label-caps--dark" style="margin-bottom:0.4rem;">+ AI Bónusz Előzetes · Hamarosan az induló csoportnak</p>
+            <p style="font-size:0.96rem; color:var(--ink); line-height:1.65;">
+              <strong>AI-támogatott koncepció &amp; hangulat-variációk:</strong> hogyan generálj másodpercek alatt anyag- és fényvariációkat közvetlenül a pontos SketchUp vázad fölé — hogy az ügyfél már az első egyeztetésen beleszeressen az irányba.
+            </p>
+          </div>
+          <span class="tabular" style="font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--clay-deep); font-weight:500;">VIP Listásoknak Ingyenes Bónusz</span>
+        </div>
       </div>
     </section>
 
-    <!-- Waitlist + Course FAQ -->
-    <section class="band-dark" id="course-waitlist" style="padding-block:5.5rem;">
+    <!-- 5. ÉLŐ TEMATIKUS WORKSHOP (Budapest / Online — iPad nélkül is!) -->
+    <section class="band-charcoal" id="workshop" style="padding-block:5.5rem;">
+      <div class="wrap grid-12" style="align-items:center;">
+        <div class="col-6">
+          <p class="label-caps" style="color:#b5987a; margin-bottom:0.85rem;">Élő Tematikus Workshop · Budapest / Online · 1 napos intenzív</p>
+          <h2 class="display-md" style="color:#e7e0d4;">Egyedi Konyhatervezés &amp; 1:1 VR Workshop — Asztalosműhely szemmel.</h2>
+          <p style="margin-top:1.15rem; font-size:0.96rem; color:rgba(231,224,212,0.74); line-height:1.75;">
+            A konyha a legdrágább és legkockázatosabb helyiség minden projektben. Ezen az 1 napos, gyakorlati intenzíven saját asztalosműhelyünk tapasztalataival mutatjuk meg, mitől lesz egy konyha nemcsak szép, hanem hibátlanul gyártható is.
+          </p>
+          <ul style="margin-top:1.35rem; list-style:none; display:grid; gap:0.65rem; font-size:0.9rem; color:rgba(231,224,212,0.8);">
+            <li>✓ Konyhai ergonómia, munkaháromszög és közlekedési méretek a gyakorlatban</li>
+            <li>✓ Monolit kősziget csomópontok, rejtett gépfalak és villany/víz kiállási csapdák</li>
+            <li>✓ A leggyakoribb asztalos-gyártási hibák, amelyeket már a 3D tervben kivédesz</li>
+            <li>✓ Élő 1:1 VR konyha-bejárás — <strong style="color:#b5987a; font-weight:500;">azoknak is tökéletes, akiknek nincs iPad-jük!</strong></li>
+          </ul>
+          <div style="margin-top:1.85rem;">
+            <a href="#vip-waitlist" id="selectWorkshopBtn" class="btn btn--sand" data-track="course_cta_click" data-track-label="workshop_cta">Jelentkezem a Workshop értesítőre →</a>
+          </div>
+        </div>
+        <div class="col-6">
+          <div style="aspect-ratio:16/11; overflow:hidden; border:1px solid var(--rule-dark);">
+            <img src="/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg" alt="Egyedi tölgyfa konyha és monolit kősziget — Nami Home Konyhatervező Workshop" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
+          </div>
+          <p style="margin-top:0.85rem; font-size:0.8rem; color:var(--light-55);">
+            Élő esettanulmány: egyedi füstölt tölgy konyha és monolit kősziget — a 3D modelltől az asztalos gyártmánytervig.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LUCÁRÓL & VALÓS NAMI HOME RENDEREK -->
+    <section class="band-paper reveal" style="padding-block:5.5rem;">
+      <div class="wrap">
+        <div class="grid-12" style="align-items:center;">
+          <div class="col-5">
+            <div style="aspect-ratio:4/5; overflow:hidden; max-width:400px;">
+              <img src="/assets/team/luca.jpg" alt="Luca Thomson — a Nami Home alapítója és a SketchUp + VR kurzus oktatója" style="width:100%; height:100%; object-fit:cover; object-position:top center;" loading="lazy" />
+            </div>
+          </div>
+          <div class="col-7">
+            <p class="label-caps label-caps--dark" style="margin-bottom:0.85rem;">Az oktató · Luca Thomson · Nami Home</p>
+            <h2 class="display-md">Aktív belsőépítésztől tanulsz, aki a saját terveit le is kivitelezi.</h2>
+            <p style="margin-top:1.25rem; color:var(--ink-muted); font-size:0.98rem; line-height:1.8;">
+              A legtöbb szoftvertanfolyam ott ér véget, ahol a valódi projekt elkezdődik. A Nami Home-nál nemcsak megtervezzük, hanem saját kivitelező és asztalos csapatunkkal meg is építjük a belső tereket és az egyedi konyhákat.
+            </p>
+            <p style="margin-top:1rem; color:var(--ink-muted); font-size:0.98rem; line-height:1.8;">
+              Ezért a kurzusban pontosan azt a letisztult, mobilis iPad SketchUp + ingyenes Twinmotion 1:1 VR rendszert kapod meg, amivel mi magunk is nap mint nap dolgozunk a 200 m²-es budapesti és nemzetközi projekteken — nulla felesleges elmélettel.
+            </p>
+            <div style="margin-top:1.75rem; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.75rem;">
+              <div style="aspect-ratio:4/3; overflow:hidden;"><img src="/assets/renders/minimalist-open-plan-living-room-28.jpg" alt="Nami Home nappali látványterv" style="width:100%; height:100%; object-fit:cover;" loading="lazy" /></div>
+              <div style="aspect-ratio:4/3; overflow:hidden;"><img src="/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg" alt="Nami Home egyedi konyha látványterv" style="width:100%; height:100%; object-fit:cover;" loading="lazy" /></div>
+              <div style="aspect-ratio:4/3; overflow:hidden;"><img src="/assets/renders/sculptural-travertine-bathroom-vanity-42.jpg" alt="Nami Home travertin fürdőszoba látványterv" style="width:100%; height:100%; object-fit:cover;" loading="lazy" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. VIP ELŐJEGYZÉS + AZONNALI 10 OLDALAS PDF GYORSPUSKA -->
+    <section class="band-dark" id="vip-waitlist" style="padding-block:5.5rem;">
       <div class="wrap grid-12" style="align-items:start;">
         <div class="col-5">
-          <p class="label-caps" style="color:#b5987a; margin-bottom:0.85rem;">{'Induló csoport · Early-Bird lista' if is_hu else 'First Cohort · Early-Bird Access'}</p>
-          <h2 class="display-md">{'Iratkozz fel az első magyar csoport előjegyzésére.' if is_hu else 'Reserve early access to Luca’s first cohort.'}</h2>
-          <p style="margin-top:1rem; font-size:0.95rem; color:var(--light-55); line-height:1.7;">
-            {'Az előjegyzők elsőként kapnak értesítést az indulásról, kedvezményes nyitóárat, és egy ajándék SketchUp réteg- és kiviteli sabloncsomagot.' if is_hu else 'Waitlist members receive early-bird tuition pricing, launch priority, and Luca’s starter SketchUp layering template pack.'}
+          <p class="label-caps" style="color:#b5987a; margin-bottom:0.85rem;">VIP Előjegyzés + Azonnali Ajándék PDF</p>
+          <h2 class="display-md" style="color:#e7e0d4;">Töltsd le most az ingyenes 10 oldalas Gyorspuskát.</h2>
+          <p style="margin-top:1rem; font-size:0.95rem; color:var(--light-55); line-height:1.75;">
+            A regisztráció után <strong style="color:#e7e0d4; font-weight:500;">azonnal megnyílik a letöltési gomb</strong> a 10 oldalas SketchUp iPad + Twinmotion 1:1 VR Gyorspuskához, emellett elsőként kapsz meghívót az ingyenes próbaórára és a nyitó csoport VIP árára.
           </p>
-          <form id="briefForm" style="margin-top:2rem; border:1px solid var(--rule-dark); background:#171513; padding:1.75rem;" novalidate>
-            <div style="display:grid; gap:1.15rem;">
-              <div class="arch-field"><label for="bfName">{'Név' if is_hu else 'Full Name'} *</label><input id="bfName" class="arch-input" required placeholder="Pl. Kiss Eszter" /></div>
-              <div class="arch-field"><label for="bfEmail">E-mail *</label><input id="bfEmail" class="arch-input" type="email" required placeholder="nev@email.hu" /></div>
-              <div class="arch-field"><label for="bfMsg">{'Jelenlegi szinted (kezdő / gyakorló tervező)' if is_hu else 'Your Experience Level'}</label><input id="bfMsg" class="arch-input" placeholder="{'Pl. Lakberendező hallgató, szeretnék kiviteli terveket készíteni' if is_hu else 'e.g. Junior designer wanting faster 3D + LayOut drawings'}" /></div>
-            </div>
-            <button type="submit" class="btn btn--sand" style="margin-top:1.5rem; width:100%;">{'Feliratkozom az előjegyzésre' if is_hu else 'Join Waitlist'}</button>
-            <div id="briefFeedback" style="display:none; margin-top:1rem; padding:0.9rem; border:1px solid #b5987a; background:rgba(181,152,122,0.12); font-size:0.86rem; color:#e7e0d4;"></div>
-          </form>
+          <ul style="margin-top:1.5rem; list-style:none; display:grid; gap:0.65rem; font-size:0.86rem; color:rgba(231,224,212,0.72);">
+            <li>✓ Azonnali letöltés: 10 oldalas iPad SketchUp + Twinmotion Gyorspuska (PDF)</li>
+            <li>✓ Meghívó Luca ingyenes élő próbaórájára</li>
+            <li>✓ VIP nyitóár + ajándék Nami Studio PRO (saját logós PDF kalkulátor)</li>
+          </ul>
         </div>
 
         <div class="col-7">
-          <p class="label-caps" style="color:#b5987a; margin-bottom:1rem;">{'Kérdések a kurzusról' if is_hu else 'Course FAQ'}</p>
-          <div style="border-top:1px solid var(--rule-dark);">
-            {"".join(f'<details style="border-bottom:1px solid var(--rule-dark); padding:1.25rem 0;"{" open" if i == 0 else ""}><summary style="cursor:pointer; font-size:1.05rem; font-weight:300; color:#e7e0d4; list-style:none;">{q}</summary><p style="margin-top:0.8rem; font-size:0.9rem; color:var(--light-55); line-height:1.7;">{a}</p></details>' for i, (q, a) in enumerate(course_faqs))}
+          <form id="kurzusWaitlistForm" data-endpoint="" style="border:1px solid var(--rule-dark); border-top:2px solid #b5987a; background:#171513; padding:clamp(1.5rem, 3vw, 2.25rem);" novalidate>
+            <div style="display:grid; gap:1.25rem;">
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:1rem;">
+                <div class="arch-field">
+                  <label for="kwName">Keresztnév *</label>
+                  <input id="kwName" class="arch-input" type="text" required placeholder="Pl. Eszter" autocomplete="given-name" />
+                </div>
+                <div class="arch-field">
+                  <label for="kwEmail">E-mail *</label>
+                  <input id="kwEmail" class="arch-input" type="email" required placeholder="nev@email.hu" autocomplete="email" />
+                </div>
+              </div>
+
+              <div>
+                <span style="display:block; font-size:0.64rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(231,224,212,0.58);">Mi érdekel a legjobban? (Eszköz / Irány)</span>
+                <div class="interest-pills">
+                  <label class="interest-pill is-selected">
+                    <input type="radio" name="kwInterest" value="ipad_vr" checked />
+                    <span><strong>iPad SketchUp + VR</strong> — 3 hetes teljes online sprint</span>
+                  </label>
+                  <label class="interest-pill">
+                    <input type="radio" name="kwInterest" value="pc_twinmotion" />
+                    <span><strong>PC/Mac Twinmotion 1:1 VR &amp; AI</strong> — iPad nélküli látványtervezés</span>
+                  </label>
+                  <label class="interest-pill">
+                    <input type="radio" name="kwInterest" value="workshop" />
+                    <span><strong>Élő Konyhatervező Workshop</strong> — Budapest / Online (asztalosműhely szemmel)</span>
+                  </label>
+                </div>
+              </div>
+
+              <label class="gdpr-check">
+                <input id="kwGdpr" type="checkbox" required />
+                <span>Elfogadom az adatkezelési tájékoztatót (GDPR), és hozzájárulok, hogy a Nami Home elküldje az ingyenes 10 oldalas Gyorspuskát, a próbaóra linkjét és a kurzus indulási információit. Bármikor egy kattintással leiratkozhatok.</span>
+              </label>
+
+              <p id="kwError" hidden style="padding:0.75rem 0.9rem; border:1px solid rgba(181,152,122,0.6); background:rgba(181,152,122,0.12); font-size:0.82rem; color:#f0eae0;"></p>
+
+              <button type="submit" class="btn btn--sand" style="width:100%; justify-content:center;">Kérem az ingyenes 10 oldalas Gyorspuskát + próbaórát →</button>
+            </div>
+          </form>
+
+          <!-- Instant Thank You + Direct PDF Download Card -->
+          <div id="kwSuccessCard" class="pdf-unlock-card" hidden>
+            <p class="label-caps" style="color:#b5987a; margin-bottom:0.55rem;">✓ Sikeres VIP jelentkezés · PDF feloldva</p>
+            <h3 class="display-sm" style="color:#e7e0d4;">Köszönjük, <span id="kwSuccessName"></span>! A Gyorspuska készen áll.</h3>
+            <p style="margin-top:0.85rem; font-size:0.92rem; color:rgba(231,224,212,0.75); line-height:1.7;">
+              Az alábbi gombbal azonnal letöltheted a 10 oldalas <strong>SketchUp iPad + Twinmotion 1:1 VR Gyorspuskát</strong>. A próbaóra időpontjáról és a VIP nyitó kedvezményről e-mailben értesítünk.
+            </p>
+            <div style="margin-top:1.5rem; display:grid; gap:0.75rem;">
+              <a href="/assets/downloads/nami-home-sketchup-ipad-twinmotion-gyorspuska.pdf" download="Nami_Home_SketchUp_iPad_Twinmotion_Gyorspuska_HU.pdf" class="btn btn--sand" data-track="pdf_download" data-track-label="gyorspuska_hu" style="width:100%; justify-content:center;">10 oldalas Gyorspuska letöltése (PDF) ↓</a>
+              <a href="/hu/anyagkalkulator/" class="btn btn--outline-white btn--sm" style="width:100%; justify-content:center;">Vissza az Anyagkalkulátorhoz</a>
+            </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 8. MINI-FAQ (4 kérdés) -->
+    <section class="band-paper reveal" style="padding-block:5.5rem;">
+      <div class="wrap" style="max-width:56rem;">
+        <p class="label-caps label-caps--dark" style="margin-bottom:0.85rem;">Gyakori kérdések a kurzusról</p>
+        <h2 class="display-md" style="margin-bottom:2.25rem;">Minden fontos tudnivaló röviden.</h2>
+        <div class="ruled-list">{faq_html}</div>
       </div>
     </section>
     '''
@@ -1487,20 +1695,26 @@ def page_course(lang):
     extra_graph = [
         {
             "@type": "Course",
-            "name": "SketchUp Belsőépítész Kurzus (Magyar nyelven) — Luca Thomson | Nami Home" if is_hu else "SketchUp Interior Architecture Course (Hungarian) — Luca Thomson | Nami Home",
-            "description": "Gyakorlati magyar nyelvű SketchUp belsőépítész tanfolyam alaprajztól a kiviteli rajzokig, egyedi konyhatervezésig és 1:1 VR bejárásig, ingyenes Nami Studio PRO hozzáféréssel." if is_hu else "Practical Hungarian SketchUp interior architecture course from floorplan to carpentry drawings and 1:1 VR, including free Nami Studio PRO.",
+            "name": "iPad SketchUp + Ingyenes Twinmotion 1:1 VR Kurzus — Luca Thomson | Nami Home",
+            "description": "3 hetes gyakorlati magyar nyelvű online sprint belsőépítészeknek és lakberendezőknek: iPad SketchUp modellezés bárhonnan + ingyenes Twinmotion fotorealisztikus látvány és 1:1 VR bejárás 3 500 Ft/m² külső költség nélkül. Élő Egyedi Konyhatervezés Workshoppal és ingyenes 10 oldalas Gyorspuskával.",
             "inLanguage": "hu",
+            "timeRequired": "P3W",
             "provider": {"@id": f"{DOMAIN}/#organization"},
-            "instructor": {"@type": "Person", "name": "Luca Thomson", "jobTitle": "Alapító & Vezető Belsőépítész"}
+            "instructor": {"@type": "Person", "name": "Luca Thomson", "jobTitle": "Alapító & Vezető Belsőépítész"},
+            "hasCourseInstance": {
+                "@type": "CourseInstance",
+                "courseMode": "online",
+                "courseWorkload": "PT4H"
+            }
         },
         {
             "@type": "FAQPage",
             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in course_faqs]
         }
     ]
-    title = "SketchUp Belsőépítész Kurzus Magyarul — Luca Thomson | Nami Home" if is_hu else "SketchUp Interior Architecture Course (Hungarian) — Luca Thomson | Nami Home"
-    desc = "Tanuld meg a teljes SketchUp belsőépítészeti, konyhatervezési és 1:1 VR munkafolyamatot Lucával magyar nyelven — ajándék Nami Studio PRO anyagkalkulátorral." if is_hu else "Learn SketchUp interior architecture, custom kitchen modeling, LayOut CAD, and 1:1 VR with Luca Thomson—includes free Nami Studio PRO."
-    return render_shell('course', lang, title, desc, body, extra_graph=extra_graph, solid_header=True)
+    title = "iPad SketchUp + Ingyenes Twinmotion 1:1 VR Kurzus | Nami Home"
+    desc = "Tervezz bárhonnan iPad-en SketchUp-pal, és készíts 1:1 VR bejárást ingyenes Twinmotion-nel 3 500 Ft/m² külső költség nélkül. Töltsd le az ingyenes 10 oldalas Gyorspuskát!"
+    return render_shell('kurzus', 'hu', title, desc, body, extra_graph=extra_graph, solid_header=True, hu_only_path='/hu/kurzus/')
 
 
 BUILDERS = {
@@ -1514,7 +1728,6 @@ BUILDERS = {
     'calc_tile':    lambda l: page_calculator(l, 'tile'),
     'calc_floor':   lambda l: page_calculator(l, 'floor'),
     'calc_wp':      lambda l: page_calculator(l, 'wp'),
-    'course':       page_course,
     'faq':          page_faq,
     'contact':      page_contact,
 }
@@ -1545,7 +1758,8 @@ def main():
     for key, en_p, hu_p, *_ in ROUTES:
         write_page(en_p, BUILDERS[key]('en'), base=base)
         write_page(hu_p, BUILDERS[key]('hu'), base=base)
-    print(f'Rebuilt all {len(ROUTES) * 2} EN/HU pages (base="{base or "/"}")!')
+    write_page('/hu/kurzus/', page_kurzus_hu(), base=base)
+    print(f'Rebuilt all {len(ROUTES) * 2 + 1} pages ({len(ROUTES)} EN + {len(ROUTES) + 1} HU, base="{base or "/"}")!')
 
 
 if __name__ == '__main__':
