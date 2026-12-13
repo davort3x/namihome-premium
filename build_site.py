@@ -186,7 +186,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
         f'<a href="{ROUTE_MAP[k]["hu" if is_hu else "en"]}"{" class=\"is-active\"" if (k == route_key or (k == "calculator" and route_key in calc_keys)) else ""}>{ROUTE_MAP[k]["hu_nav" if is_hu else "en_nav"]}</a>'
         for k in top_keys
     )
-    mob_keys = ['home', 'about', 'projects', 'services', 'process', 'calculator', 'calc_tile', 'calc_floor', 'calc_wp', 'faq', 'contact']
+    mob_keys = ['home', 'about', 'projects', 'services', 'process', 'calculator', 'faq', 'contact']
     mob_html = "".join(
         f'<a href="{ROUTE_MAP[k]["hu" if is_hu else "en"]}">{ROUTE_MAP[k]["hu_nav" if is_hu else "en_nav"]}</a>'
         for k in mob_keys
@@ -239,7 +239,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=21" />
+  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=22" />
   <script type="application/ld+json">
 {json_ld}
   </script>
