@@ -171,19 +171,24 @@
     roomPanels.forEach((p) => { p.hidden = p.getAttribute('data-room-panel') !== key; });
   }));
 
-  // 7. Contact Project Brief Form (Supports Web3Forms, Formspree/Custom Webhook, or FormSubmit with strict 8s timeout)
+  // 7. Contact Project Brief Form (Formspree primary + optional Web3Forms/custom webhook, strict 8s timeout)
   const NAMI_WEB3FORMS_KEY = (window.NAMI_WEB3FORMS_KEY || '').trim();
-  const DEFAULT_FORM_ENDPOINT = (window.NAMI_FORM_ENDPOINT || '').trim() || 'https://formsubmit.co/ajax/info@namihome.design';
+  const DEFAULT_FORM_ENDPOINT = (window.NAMI_FORM_ENDPOINT || '').trim() || 'https://formspree.io/f/xgaykzla';
 
   async function submitFormPayload(customEndpoint, payload, timeoutMs = 8000) {
     const useWeb3 = !customEndpoint && !!NAMI_WEB3FORMS_KEY;
     const url = customEndpoint || (useWeb3 ? 'https://api.web3forms.com/submit' : DEFAULT_FORM_ENDPOINT);
+    const isFormspree = /formspree\.io/i.test(url);
     const bodyObj = useWeb3
       ? Object.assign({ access_key: NAMI_WEB3FORMS_KEY, from_name: 'Nami Home Website', replyto: payload.email || '' }, payload)
-      : payload;
-    if (useWeb3 && bodyObj._subject && !bodyObj.subject) {
-      bodyObj.subject = bodyObj._subject;
+      : Object.assign({}, payload);
+    if (useWeb3) {
+      if (bodyObj._subject && !bodyObj.subject) bodyObj.subject = bodyObj._subject;
       delete bodyObj._subject;
+      delete bodyObj._cc;
+      delete bodyObj._template;
+      delete bodyObj._captcha;
+    } else if (isFormspree) {
       delete bodyObj._cc;
       delete bodyObj._template;
       delete bodyObj._captcha;
@@ -198,11 +203,11 @@
         signal: ctrl ? ctrl.signal : undefined
       });
       if (timer) clearTimeout(timer);
-      if (!res.ok) return { ok: false, status: res.status };
       let data = null;
       try { data = await res.json(); } catch (_) {}
-      if (data && (data.success === false || data.success === 'false')) {
-        return { ok: false, message: data.message || '' };
+      if (!res.ok) return { ok: false, status: res.status, data };
+      if (data && (data.success === false || data.success === 'false' || data.ok === false)) {
+        return { ok: false, message: data.message || '', data };
       }
       return { ok: true, data };
     } catch (err) {
@@ -216,6 +221,8 @@
   if (form && fb) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const honeypot = form.querySelector('input[name="_gotcha"]');
+      if (honeypot && honeypot.value) { form.reset(); return; }
       const esc = (s) => String(s).replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const target = isHu ? 'info@namihome.hu' : 'info@namihome.design';
       const customEndpoint = (form.dataset.endpoint || '').trim();
@@ -248,13 +255,10 @@
         location: loc,
         area,
         scope,
-        notes,
+        message: notes,
         lang: isHu ? 'HU' : 'EN',
         page: window.location.href,
-        _cc: 'info@namihome.hu',
-        _subject: `Nami Home Megkeresés — ${loc} (${name})`,
-        _template: 'table',
-        _captcha: 'false'
+        _subject: `Nami Home Megkeresés — ${loc} (${name})`
       }, 8000);
 
       if (submitBtn) {

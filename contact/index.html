@@ -173,19 +173,20 @@
             </div>
           </div>
           <div class="col-7">
-            <form id="briefForm" data-endpoint="" style="border:1px solid var(--rule-light); background:var(--paper-pure); padding:2.5rem;" novalidate>
+            <form id="briefForm" action="https://formspree.io/f/xgaykzla" method="POST" data-endpoint="https://formspree.io/f/xgaykzla" style="border:1px solid var(--rule-light); background:var(--paper-pure); padding:2.5rem;" novalidate>
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
               <p class="label-caps label-caps--dark" style="margin-bottom:1.5rem;">Project Inquiry</p>
               <div class="form-grid">
-                <div class="field"><label for="fName">Full Name</label><input id="fName" type="text" required placeholder="Anna Kovács" /></div>
-                <div class="field"><label for="fEmail">E-mail</label><input id="fEmail" type="email" required placeholder="anna@example.com" /></div>
-                <div class="field"><label for="fLoc">City / Country</label><input id="fLoc" type="text" required placeholder="Budapest / Vienna / Europe" /></div>
-                <div class="field"><label for="fArea">Approx. Area</label><input id="fArea" type="text" placeholder="120–200 m²" /></div>
-                <div class="field form-full"><label for="fScope">Scope</label><select id="fScope">
+                <div class="field"><label for="fName">Full Name</label><input id="fName" name="name" type="text" required placeholder="Anna Kovács" /></div>
+                <div class="field"><label for="fEmail">E-mail</label><input id="fEmail" name="email" type="email" required placeholder="anna@example.com" /></div>
+                <div class="field"><label for="fLoc">City / Country</label><input id="fLoc" name="location" type="text" required placeholder="Budapest / Vienna / Europe" /></div>
+                <div class="field"><label for="fArea">Approx. Area</label><input id="fArea" name="area" type="text" placeholder="120–200 m²" /></div>
+                <div class="field form-full"><label for="fScope">Scope</label><select id="fScope" name="scope">
                   <option>Full Turnkey: Architecture (8 wk) + Build (4–6 mo) + Bespoke Kitchen</option>
                   <option>European Remote Interior Architecture & 1:1 VR (8 wk)</option>
                   <option>Multi-Brand Distributor Calculator Partnership</option>
                 </select></div>
-                <div class="field form-full"><label for="fNotes">Project Notes</label><textarea id="fNotes"></textarea></div>
+                <div class="field form-full"><label for="fNotes">Project Notes</label><textarea id="fNotes" name="message"></textarea></div>
               </div>
               <p style="margin-top:1rem; font-size:0.78rem; color:var(--ink-muted);">
                 By submitting this form, you agree to our <a href="/namihome-premium/privacy/" style="text-decoration:underline;">Privacy Policy (GDPR)</a>.
@@ -267,7 +268,7 @@
     <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="Next">›</button>
   </div>
 
-  <script src="/namihome-premium/app.min.js?v=10" defer></script>
+  <script src="/namihome-premium/app.min.js?v=11" defer></script>
   
 </body>
 </html>
