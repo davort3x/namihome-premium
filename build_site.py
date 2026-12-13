@@ -238,7 +238,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=14" />
+  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=15" />
   <script type="application/ld+json">
 {json_ld}
   </script>
@@ -249,7 +249,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <header class="site-header{' is-solid' if solid_header else ''}" id="siteHeader">
     <div class="header-inner">
       <a href="{'/hu/' if is_hu else '/'}" class="brand-logo" aria-label="Nami Home">
-        <img src="/assets/brand/logo-full-light.png" alt="Nami Home Design" width="53" height="48" />
+        <img src="/assets/brand/logo-horizontal-light.png" alt="Nami Home Design" width="146" height="44" />
       </a>
 
       <nav class="header-nav" aria-label="{'Fő navigáció' if is_hu else 'Primary navigation'}">
