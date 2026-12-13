@@ -278,7 +278,15 @@ a { color: inherit; text-decoration: none; }
 .site-header.is-scrolled .brand-logo img { height: 38px; }
 @media (max-width: 480px) {
   .brand-logo img,
-  .site-header.is-scrolled .brand-logo img { height: 34px; }
+  .site-header.is-scrolled .brand-logo img { height: 32px; }
+}
+@media (max-width: 380px) {
+  .header-inner { padding-inline: 0.85rem; gap: 0.5rem; }
+  .brand-logo img,
+  .site-header.is-scrolled .brand-logo img { height: 27px; }
+  .header-actions { gap: 0.55rem; }
+  .lang-switch { font-size: 0.66rem; letter-spacing: 0.14em; }
+  .menu-btn { width: 38px; height: 38px; }
 }
 
 .header-nav {
@@ -929,7 +937,7 @@ a { color: inherit; text-decoration: none; }
 .atelier-band {
   background: var(--dark);
   color: var(--light);
-  padding: 5.5rem 0 4rem;
+  padding: 6.75rem 0 4rem;
 }
 
 .atelier-head {
@@ -1010,7 +1018,7 @@ a { color: inherit; text-decoration: none; }
   grid-template-columns: 1fr;
   flex: 1 0 auto;
 }
-@media (min-width: 768px) {
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 1260px) {
   .atelier-split { grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.16fr); }
 }
 
@@ -1029,9 +1037,9 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 220px;
+  min-height: 210px;
 }
-@media (min-width: 768px) {
+@media (min-width: 768px) and (max-width: 1023px), (min-width: 1260px) {
   .blueprint-card { border-top: none; border-left: 1px solid rgba(231, 224, 212, 0.12); }
 }
 
@@ -1851,17 +1859,43 @@ a { color: inherit; text-decoration: none; }
   flex-wrap: wrap;
   gap: 0.55rem;
 }
+@media (max-width: 540px) {
+  .cookie-bar {
+    left: 0.65rem;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    padding: 0.85rem 1rem;
+    gap: 0.65rem;
+  }
+  .cookie-bar__text { font-size: 0.72rem; line-height: 1.45; }
+  .cookie-bar__actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .cookie-bar__actions .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.58rem 0.45rem !important;
+    font-size: 0.6rem !important;
+    letter-spacing: 0.12em;
+  }
+}
 
-/* Mobile Calculator Touch Ergonomics */
+/* Mobile Calculator Touch Ergonomics & Course Hero Stacking */
 @media (max-width: 767px) {
-  .atelier-band { padding: 4.75rem 0 3rem; }
+  .atelier-band { padding: 5.85rem 0 3.25rem; }
   .atelier-toolbar { width: 100%; }
   .disc-tabs { width: 100%; grid-template-columns: repeat(3, 1fr); }
   .disc-tab { justify-content: center; padding: 0.65rem 0.45rem; gap: 0.3rem; }
   .disc-tab__num { display: none; }
-  .disc-tab__lbl { font-size: 0.68rem; letter-spacing: 0.12em; }
+  .disc-tab__lbl { font-size: 0.66rem; letter-spacing: 0.1em; }
   .arch-input--num { font-size: 1.45rem; min-height: 44px; }
   .arch-input { min-height: 38px; font-size: 16px; }
+  .course-hero { padding: 6.5rem 0 3.5rem; }
+  .course-hero-actions { display: grid !important; grid-template-columns: 1fr; width: 100%; }
+  .course-hero-actions .btn { width: 100%; justify-content: center; }
 }
 
 /* Mid-Gallery Quiet Conversion Bridge (/projects/) */

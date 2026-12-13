@@ -239,7 +239,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=20" />
+  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=21" />
   <script type="application/ld+json">
 {json_ld}
   </script>
@@ -1599,7 +1599,7 @@ def page_kurzus_hu():
           <p style="margin-top:1.45rem; font-size:1.04rem; color:rgba(242,236,226,0.78); max-width:40rem; line-height:1.75;">
             Ismerős, amikor az ügyfél nem látja át a 2D alaprajzot, ezért hetekig húzódnak a módosítási körök — miközben te az íróasztalhoz vagy kötve? Tanuld meg Luca Thomson mobilis, stúdióban bevált rendszerét: <strong style="color:#f4efe6; font-weight:500;">helyszíni iPad modellezés + élő 1:1 VR bemutatás</strong>, hogy az ügyfél már az első találkozón magabiztosan mondjon igent.
           </p>
-          <div style="margin-top:2rem; display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center;">
+          <div class="course-hero-actions" style="margin-top:2rem; display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center;">
             <a href="#vip-waitlist" class="btn btn--sand" data-track="course_cta_click" data-track-label="kurzus_hero_cta">Kérem az ingyenes 10 oldalas Gyorspuskát + próbaórát →</a>
             <a href="#ido-szimulator" class="btn btn--outline-white">Mennyi időt nyerhetsz? ↓</a>
           </div>
