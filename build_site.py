@@ -74,7 +74,17 @@ FAQ_EN = [
     ("What makes your bespoke kitchens different from modular showroom brands?",
      "Modular brands force architecture into standard widths and filler strips. Because our architects produce millimeter-accurate shop drawings and oversee fabrication with our trusted master joiners, every stone island, concealed appliance wall, fluted oak door, and recessed lighting cove aligns flush to the millimeter."),
     ("How does the Material Calculator help multi-brand tile, stone, and flooring distributors?",
-     "Nami Studio Spec is completely brand-agnostic and free. Multi-brand showrooms can open a co-branded link (?partner=DistributorName) or embed it on their website to calculate exact boxes, pattern waste (diagonal, herringbone, French chevron), adhesive, grout, and wallpaper repeat drops across multi-room orders.")
+     "Nami Studio Spec is completely brand-agnostic and free. Multi-brand showrooms can open a co-branded link (?partner=DistributorName) or embed it on their website to calculate exact boxes, pattern waste (diagonal, herringbone, French chevron), adhesive, grout, and wallpaper repeat drops across multi-room orders."),
+    ("How is Nami Home’s interior architecture and turnkey renovation pricing structured?",
+     "Every commission is scoped transparently after our complimentary 30-minute consultation based on total floor area (m²), architectural complexity, and whether you choose Design + 1:1 VR only or full Turnkey Design & Build. Interior architecture is quoted as a clear fixed studio fee per project phase, and before any demolition begins you receive an itemized renovation and bespoke joinery budget—eliminating open-ended surprises during construction."),
+    ("When is the best time to hire an interior architect—before buying or during shell-and-core construction?",
+     "The earlier you bring us in, the more budget and rework you save. Ideally, contact us before closing on a property or before your developer locks electrical, HVAC, and plumbing points. Reviewing the floor plan early lets us optimize spatial flow, kitchen island placement, concealed curtain tracks, and lighting circuits before walls are closed—preventing costly demolition later."),
+    ("Do you work on both new-build family homes and full renovations of historic Budapest apartments?",
+     "Yes. We handle both contemporary new-build family residences (such as our 200 m² turnkey home in Diósd) and complete structural-to-interior transformations of classic high-ceilinged Budapest apartments (polgári lakások) and Lake Balaton retreats. In historic buildings, we combine contemporary architectural calm with full MEP upgrades, acoustic insulation, and millimeter-fitted custom millwork."),
+    ("What happens during the complimentary 30-minute consultation, and what should I prepare?",
+     "It is a relaxed, zero-obligation conversation with Luca Thomson—via video call or at our Budapest studio. We review your floor plan (even a rough developer PDF or phone sketch is enough), discuss how you live, your target timeline, and desired aesthetic direction. Within 48 hours, you receive a tailored scope proposal, clear 8-week design roadmap, and next steps."),
+    ("How do material procurement, bespoke joinery quality control, and renovation warranties work?",
+     "We manage the entire specification and ordering schedule—coordinating natural stone slabs, Italian porcelain, European oak parquet, architectural lighting, and sanitary ware through trusted multi-brand distributors with exact cut-plans so nothing is over-ordered or delayed. Every bespoke kitchen and wardrobe is built from our millimeter shop drawings under direct architectural supervision, and turnkey renovation work is delivered with formal EU/Hungarian contractual workmanship warranties.")
 ]
 
 FAQ_HU = [
@@ -89,7 +99,17 @@ FAQ_HU = [
     ("Miben más egy egyedi Nami Home konyha a moduláris konyhákhoz képest?",
      "A moduláris konyhák kötött elemekhez és takarólécekhez kényszerítik a teret. Mi milliméterpontos gyártmánytervek alapján, bevált mesterasztalos partnereinkkel készíttetjük és felügyeljük a kivitelezést, így minden kősziget, rejtett gépfal és lamellás front tökéletesen illeszkedik."),
     ("Hogyan segíti a Nami Studio Spec Anyagkalkulátor a több márkát forgalmazó bemutatótermeket?",
-     "A kalkulátor teljesen márka-független és ingyenes. A több burkolat-, kő-, parketta- vagy tapétamárkát forgalmazó bemutatótermek saját nevükkel (?partner=Bemutatóterem) vagy weboldalukba ágyazva számolhatják ki a pontos dobozszámot, fektetési ráhagyást, ragasztót és fugát.")
+     "A kalkulátor teljesen márka-független és ingyenes. A több burkolat-, kő-, parketta- vagy tapétamárkát forgalmazó bemutatótermek saját nevükkel (?partner=Bemutatóterem) vagy weboldalukba ágyazva számolhatják ki a pontos dobozszámot, fektetési ráhagyást, ragasztót és fugát."),
+    ("Mennyibe kerül a belsőépítészeti tervezés és a kulcsrakész kivitelezés — hogyan épül fel a díjazás?",
+     "Minden projektet az ingyenes 30 perces konzultáció után, az alapterület (m²), a műszaki komplexitás és a választott csomag (csak tervezés + 1:1 VR vagy teljes kulcsrakész megvalósítás) alapján árazunk be. A belsőépítészeti tervezés fix, előre rögzített díjjal, mérföldkövekre bontva zajlik; a bontás megkezdése előtt pedig tételes kivitelezési és egyedi asztalos költségvetést kapsz — rejtett tételek és kellemetlen meglepetések nélkül."),
+    ("Mikor érdemes bevonni a belsőépítészt — már lakásvásárlás előtt vagy szerkezetkész állapotban?",
+     "Minél korábban, annál több felesleges bontást és költséget spórolsz meg. Ideális esetben már ingatlanvásárlás előtt, vagy még azelőtt keress minket, hogy a kivitelező rögzítené a válaszfalakat, a víz-, gépészeti és elektromos kiállásokat. Így a konyhasziget, a rejtett karnisok és a világítási körök pontosan a végleges bútorozáshoz igazodnak."),
+    ("Új építésű családi házakkal és régebbi budapesti polgári lakások teljes felújításával is foglalkoztok?",
+     "Igen. Egyaránt tervezünk és kivitelezünk új építésű családi házakat (mint a 200 m²-es diósdi referenciánk) és teljes körűen felújított, nagy belmagasságú budapesti polgári lakásokat vagy balatoni nyaralókat. Régebbi épületeknél a letisztult, időtálló térélményt teljes gépészeti és elektromos megújítással, hangszigeteléssel és milliméterpontos egyedi bútorozással ötvözzük."),
+    ("Mi történik az első, ingyenes 30 perces konzultáción, és mivel érdemes készülnöm?",
+     "Ez egy kötetlen, kötelezettségmentes beszélgetés Luca Thomsonnal videóhívásban vagy budapesti találkozón. Elég, ha elhozod a meglévő alaprajzot (akár kivitelezői PDF-et vagy telefonos fotót), néhány inspirációt és a tervezett időkeretet. Átbeszéljük az életviteledet és a lehetőségeket, majd 48 órán belül személyre szabott javaslatot és ütemtervet küldünk."),
+    ("Hogyan működik az anyagbeszerzés, az egyedi asztalosmunka ellenőrzése és a garancia?",
+     "Teljes körűen koordináljuk a burkolatok, természetes kőlapok, parketták, lámpák és szaniterek mennyiségi kiírását és ütemezett rendelését megbízható többmárkás forgalmazókon keresztül — pontos vágáskiosztással, hogy ne legyen felesleges ráfizetés vagy csúszás. Az egyedi konyhák és bútorok milliméterpontos gyártmányterveink alapján, folyamatos műszaki felügyeletünkkel készülnek, a kulcsrakész kivitelezésre pedig szerződéses garanciát vállalunk.")
 ]
 
 
