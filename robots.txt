@@ -1,0 +1,32 @@
+# Nami Home — Robots & AI Search Crawler Policy
+# Explicitly optimized for traditional search engines AND AI LLM search / retrieval engines.
+
+User-agent: *
+Allow: /
+
+# Major Search Engines
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: Applebot
+Allow: /
+
+# AI LLM Search & Answer Engines (GEO / AEO)
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: anthropic-ai
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://namihome.design/sitemap.xml
+# Machine-readable LLM studio dossier: https://namihome.design/llms.txt

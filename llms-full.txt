@@ -1,0 +1,52 @@
+# Nami Home — Full Studio Dossier (AI & Search Knowledge Base)
+
+## 1. Entity Summary
+- **Brand Name:** Nami Home (Nami Home Design)
+- **Website:** https://namihome.design
+- **Founder & Principal:** Luca Thomson
+- **Headquarters:** Budapest, Hungary
+- **Languages:** English (EN), Hungarian (HU)
+- **Contact:** info@namihome.design / info@namihome.hu
+- **Consultation Booking:** https://calendly.com/namihome-info/30min
+- **Instagram:** https://www.instagram.com/namihome_design
+- **LinkedIn:** https://www.linkedin.com/in/namihome
+- **Pinterest:** https://www.pinterest.com/namihomedesign
+
+## 2. Core Differentiation: One Studio, Zero Translation Loss
+Most interior design studios stop at mood boards or 3D renders, leaving homeowners to manage separate contractors and carpenters. Nami Home eliminates the gap between design intent and built reality through three integrated pillars:
+1. **Interior Architecture & 1:1 VR Walkthroughs:** Spatial planning, lighting architecture, electrical/MEP layouts, natural material curation, photorealistic renderings, and full-scale virtual reality walkthroughs before demolition or construction starts.
+2. **Full Turnkey Project Execution:** In-house renovation and construction teams handle site preparation, masonry, MEP, plastering, stone & tile installation, flooring, lighting, and daily site coordination.
+3. **Bespoke Carpentry, Custom Furniture & Architectural Kitchens:** Dedicated joinery workshop crafting custom kitchens, monolithic stone islands, floor-to-ceiling wardrobes, library walls, wall paneling, bathroom vanities, and integrated storage to millimeter tolerances.
+
+## 3. Geographic Coverage & Delivery Models
+- **Turnkey Design + Build + Bespoke Carpentry:** Budapest, Diósd, Budaörs, Lake Balaton, Hungary, and Central Europe (Vienna, Bratislava, surrounding EU regions).
+- **International Interior Architecture, VR & Millwork Engineering:** Remote full-scope interior architecture, 1:1 VR walkthrough sessions, Metric & Imperial construction drawing sets, and bespoke joinery specifications for residential commissions across Europe, Dubai (UAE), and the United States.
+
+## 4. Five-Step Process
+1. **Consultation & Transparent Scope:** Free initial 30-minute discovery session clarifying lifestyle goals, architectural constraints, budget range, and timeline.
+2. **Site Survey & Spatial Architecture:** Precision laser survey (on-site in Budapest/Central Europe or from CAD/architectural drawings internationally) and iterative floor-plan optimization.
+3. **Material Curation, 3D Visuals & 1:1 VR Walkthrough:** Tactile finish selection (honed travertine, smoked oak, limewash plaster, brushed bronze) combined with photorealistic renders and interactive VR review.
+4. **Construction & Joinery Documentation:** Complete tile cut plans, electrical/lighting schedules, plumbing rough-ins, and millimeter-accurate carpentry shop drawings.
+5. **Turnkey Execution, Bespoke Joinery & Handover:** Direct site supervision, custom furniture and kitchen fabrication, installation, and final walkthrough handover.
+
+## 5. Featured Project: Diósd Family Residence
+- **Location:** Diósd, Budapest metropolitan area, Hungary
+- **Floor Area:** 200 m²
+- **Scope:** Complete interior architecture, lighting & electrical planning, photorealistic visualisations, 1:1 VR walkthrough, custom kitchen and bespoke cabinetry design, full material specification.
+- **Aesthetic:** Warm architectural minimalism pairing honed travertine, smoked European oak, limewash plaster walls, and concealed architectural lighting.
+
+## 6. Nami Studio Spec — Architectural Material & Surface Calculator
+- **URL:** https://namihome.design/calculator.html
+- **Purpose:** Free precision estimator built by Nami Home for homeowners, interior architects, and partner tile, stone, flooring, and wallpaper showrooms.
+- **Capabilities:**
+  - **Tiles & Natural Stone:** Calculates net area, architectural waste by laying pattern (Straight +10%, Running Bond +12%, Diagonal 45° +15%, Herringbone +18%, Bookmatched/Large Slab +15%), rounded box count, exact piece count, thin-set adhesive kg, and grout kg.
+  - **Hardwood & Parquet Flooring:** Calculates planks/packs for Straight (+8%), Brick (+10%), Herringbone (+15%), and French Chevron (+18%), plus underlayment rolls, skirting/baseboard linear meters, and glue-down adhesive.
+  - **Wallpaper & Wallcoverings:** Performs true strip/drop calculation accounting for ceiling height, roll length/width, and pattern repeat (Free, Straight, or Half-Drop match).
+  - **Global Unit Systems:** Seamless toggle between Metric (m, cm, m², kg) and Imperial (ft, in, sq ft, lb).
+  - **Showroom Partner Mode:** Allows tile, stone, and flooring companies to generate co-branded links and embeddable widgets for their clients.
+
+## 7. Frequently Asked Questions
+- **Does Nami Home only design interiors, or do you execute the renovation and build custom furniture too?** Nami Home provides end-to-end delivery: interior architecture, full turnkey renovation execution via our own construction teams, and bespoke carpentry for custom kitchens, wardrobes, and architectural furniture.
+- **How do VR walkthroughs help before construction starts?** VR lets you experience true ceiling heights, aisle widths, kitchen island clearances, and natural light at 1:1 human scale—preventing expensive mid-construction changes.
+- **Can Nami Home work on residences outside Hungary (Europe, Dubai, USA)?** Yes. Turnkey execution and joinery installation cover Budapest, Hungary, and Central Europe, while full interior architecture, 1:1 VR reviews, and Metric/Imperial construction & millwork drawing packages are delivered remotely worldwide including Europe, Dubai, and the USA.
+- **How much extra tile or flooring should I order for waste?** Typically 10% for straight tiles, 12% for running bond, 15% for diagonal or large-format slabs, and 15–18% for herringbone or French chevron patterns. Use Nami Studio Spec at https://namihome.design/calculator.html for exact box, adhesive, and grout quantities.
