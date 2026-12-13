@@ -239,7 +239,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=17" />
+  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=18" />
   <script type="application/ld+json">
 {json_ld}
   </script>
@@ -1279,7 +1279,7 @@ def page_calculator(lang, preset='hub'):
                   <div class="arch-row-3">
                     <div class="arch-field"><label for="dimA"><span id="lblDimA">{'Hosszúság' if is_hu else 'Length'}</span><span class="u-len" style="color:#c9ab8b;">m</span></label><input id="dimA" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0.5" value="5.2" /></div>
                     <div class="arch-field"><label for="dimB"><span id="lblDimB">{'Szélesség' if is_hu else 'Width'}</span><span class="u-len" style="color:#c9ab8b;">m</span></label><input id="dimB" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0.5" value="4.0" /></div>
-                    <div class="arch-field"><label for="dimC"><span id="lblDimC">{'Levonás' if is_hu else 'Deductions'}</span><span id="unitDimC" class="u-area" style="color:#c9ab8b;">m²</span></label><input id="dimC" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0" value="1.8" /></div>
+                    <div class="arch-field"><label for="dimC"><span class="lbl-with-tip"><span id="lblDimC">{'Levonás' if is_hu else 'Deductions'}</span><button type="button" class="info-tip" id="dimCTipBtn" aria-label="{'Magyarázat' if is_hu else 'How to calculate'}">?<span class="info-tip__pop" id="dimCTipText" role="tooltip"></span></button></span><span id="unitDimC" class="u-area" style="color:#c9ab8b;">m²</span></label><input id="dimC" class="arch-input arch-input--num tabular" type="number" step="0.1" min="0" value="1.8" /></div>
                   </div>
                 </div>
 
@@ -1549,7 +1549,7 @@ def page_calculator(lang, preset='hub'):
         'floor': '/assets/renders/oak-and-stone-modern-living-room-17.jpg',
         'wp': '/assets/renders/halo3.jpg',
     }
-    return render_shell(route_key, lang, title, desc, body, extra_graph=extra_graph, solid_header=True, extra_scripts='<script src="/calculator.min.js?v=13" defer></script>', og_image=og_map.get(preset))
+    return render_shell(route_key, lang, title, desc, body, extra_graph=extra_graph, solid_header=True, extra_scripts='<script src="/calculator.min.js?v=14" defer></script>', og_image=og_map.get(preset))
 
 
 def page_kurzus_hu():

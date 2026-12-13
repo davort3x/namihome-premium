@@ -37,7 +37,10 @@
     cutLoss: 'vágási ráhagyás', bags: 'zsák', buckets: 'vödör',
     proUnlocked: 'Nami Studio PRO aktív — saját logós PDF és teljes építési kémia feloldva.',
     proInvalid: 'Érvénytelen kód. Próbáld a kurzus kódodat (pl. SKETCHUP-2026 vagy NAMI-PRO).',
-    proBtnActive: 'PRO AKTÍV', proBtnLocked: 'PRO (Kurzus)'
+    proBtnActive: 'PRO AKTÍV', proBtnLocked: 'PRO (Kurzus)',
+    tipTile: 'Vond le a nem burkolandó fix felületeket — pl. kád (~1,4 m²), zuhanytálca (~0,8 m²), konyhasziget alapterülete vagy falon ajtó/ablak nyílás. Teljes felületnél hagyd 0-n.',
+    tipFloor: 'Az ajtók NEM a parketta m²-ét csökkentik, hanem a szegélyléc (fm) hosszából vonnak le kb. 0,9 m-t ajtónként — így pontosan annyi szegélylécet rendelsz, amennyi kell.',
+    tipWp: 'A tapétázandó falakon lévő ajtók és ablakok együttes szélessége méterben — levonjuk a falhosszból, hogy ne vegyél felesleges sávokat.'
   } : {
     tileDisc: 'Tile & Stone', floorDisc: 'Floors', wpDisc: 'Wallpaper',
     boxes: 'boxes', packs: 'packs', rolls: 'rolls', pcs: 'pcs', strips: 'strips',
@@ -53,7 +56,10 @@
     cutLoss: 'cut allowance', bags: 'bags', buckets: 'buckets',
     proUnlocked: 'Nami Studio PRO active — white-label studio PDF & full site chemistry unlocked.',
     proInvalid: 'Invalid code. Try your course code (e.g. SKETCHUP-2026 or NAMI-PRO).',
-    proBtnActive: 'PRO ACTIVE', proBtnLocked: 'PRO Mode'
+    proBtnActive: 'PRO ACTIVE', proBtnLocked: 'PRO Mode',
+    tipTile: 'Subtract fixed areas you will not tile—such as a bathtub (~1.4 m²), shower tray (~0.8 m²), island footprint, or wall door/window opening. Leave 0 for full wall-to-wall coverage.',
+    tipFloor: 'Doorways do NOT reduce parquet m²—they subtract ~0.9 m each from your room perimeter so Skirting / Baseboard length (fm / lf) is exact.',
+    tipWp: 'Combined width of doors and windows along the wallpapered walls—subtracted from total wall width so you do not over-order extra drops.'
   };
 
   const PATTERNS = {
@@ -284,6 +290,7 @@
       $('wasteRange').value = 15; $('packYield').value = unit === 'imperial' ? '15.50' : '1.44';
       $('lblExtraParam').textContent = LANG === 'hu' ? 'Fugaszélesség' : 'Grout Joint';
       if ($('unitExtraParam')) $('unitExtraParam').textContent = 'mm';
+      if ($('dimCTipText')) $('dimCTipText').textContent = T.tipTile;
       $('extraParam').value = '2.0';
       $('unitPrice').value = defaultPriceFor('tile');
     } else if (t === 'floor') {
@@ -293,6 +300,7 @@
       $('wasteRange').value = 18; $('packYield').value = unit === 'imperial' ? '23.25' : '2.16';
       $('lblExtraParam').textContent = LANG === 'hu' ? 'Fülkék (+)' : 'Alcoves (+)';
       if ($('unitExtraParam')) $('unitExtraParam').textContent = unit === 'imperial' ? 'sq ft' : 'm²';
+      if ($('dimCTipText')) $('dimCTipText').textContent = T.tipFloor;
       $('extraParam').value = '4.0';
       $('unitPrice').value = defaultPriceFor('floor');
     } else {
@@ -301,6 +309,7 @@
       $('lblDimA').textContent = T.wallW; $('lblDimB').textContent = T.ceilH; $('lblDimC').textContent = T.openW; $('unitDimC').textContent = unit === 'imperial' ? 'ft' : 'm';
       $('lblExtraParam').textContent = LANG === 'hu' ? 'Rapport' : 'Pattern Repeat';
       if ($('unitExtraParam')) $('unitExtraParam').textContent = 'cm';
+      if ($('dimCTipText')) $('dimCTipText').textContent = T.tipWp;
       $('extraParam').value = '53';
       $('unitPrice').value = defaultPriceFor('wp');
     }
@@ -540,6 +549,17 @@
   });
   if ($('postExportClose')) {
     $('postExportClose').addEventListener('click', () => { if ($('postExportTrigger')) $('postExportTrigger').hidden = true; });
+  }
+  const tipBtn = $('dimCTipBtn');
+  if (tipBtn) {
+    tipBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      tipBtn.classList.toggle('is-open');
+    });
+    document.addEventListener('click', (e) => {
+      if (!tipBtn.contains(e.target)) tipBtn.classList.remove('is-open');
+    });
   }
 
   // Nami Studio PRO Student Mode bindings
