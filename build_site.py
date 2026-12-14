@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Nami Home — Dark-Gallery Luxury Architectural Static Site Generator (18 EN/HU Pages)
+Nami Home — Dark-Gallery Luxury Architectural Static Site Generator (EN/HU)
 Combines Hungary's #1 luxury gallery choreography (gdesign.hu benchmark)
 with Nami Home's unique turnkey moat (Architecture + 1:1 VR + Execution + In-House Carpentry),
 Luca Thomson's new editorial portrait, all 46 Google Drive renders,
@@ -13,7 +13,7 @@ from PIL import Image
 import rcssmin
 import rjsmin
 
-ROOT = Path('/home/antigravity/namihome-premium')
+ROOT = Path(__file__).resolve().parent
 DOMAIN = 'https://namihome.design'
 PHONE_DISPLAY = '+36 70 232 9444'
 PHONE_HREF = 'tel:+36702329444'
