@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.min.css?v=22" />
+  <link rel="stylesheet" href="/styles.min.css?v=23" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -82,20 +82,18 @@
         "addressLocality": "Budapest",
         "addressCountry": "HU"
       },
-      "areaServed": [
-        {
-          "@type": "City",
-          "name": "Budapest"
-        },
-        {
-          "@type": "Country",
-          "name": "Hungary"
-        },
-        {
-          "@type": "Continent",
-          "name": "Europe"
-        }
-      ]
+      "areaServed": {
+        "@type": "Country",
+        "name": "Hungary"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Belsőépítészeti tervezés",
+      "provider": {
+        "@id": "https://namihome.design/#organization"
+      },
+      "areaServed": "Worldwide"
     },
     {
       "@type": "BreadcrumbList",
@@ -180,8 +178,15 @@
 
   <header class="site-header is-solid" id="siteHeader">
     <div class="header-inner">
-      <a href="/hu/" class="brand-logo" aria-label="Nami Home">
-        <picture><source srcset="/assets/brand/logo-horizontal-light.webp" type="image/webp" /><img src="/assets/brand/logo-horizontal-light.png" alt="Nami Home Design" width="146" height="44"  decoding="async" /></picture>
+      <a href="/hu/" class="brand-logo" aria-label="Nami Home Design">
+        <svg class="brand-lockup" viewBox="0 0 510.24 128" width="175.395" height="44" aria-hidden="true" focusable="false">
+          <svg width="72" height="128" viewBox="0 0 72 128" overflow="hidden">
+            <image href="/assets/brand/logo-horizontal-light.png" width="424" height="128" />
+          </svg>
+          <svg x="116" width="394.24" height="128" viewBox="116 22 308 100" overflow="hidden">
+            <image href="/assets/brand/logo-horizontal-light.png" width="424" height="128" />
+          </svg>
+        </svg>
       </a>
 
       <nav class="header-nav" aria-label="Fő navigáció">
@@ -398,7 +403,7 @@
             <p class="label-caps label-caps--dark" style="margin-bottom:0.85rem;">Az oktató · Luca Thomson · Nami Home</p>
             <h2 class="display-md">Aktív belsőépítésztől tanulsz, aki a saját terveit le is kivitelezi.</h2>
             <p style="margin-top:1.25rem; color:var(--ink-muted); font-size:0.98rem; line-height:1.8;">
-              A legtöbb szoftvertanfolyam ott ér véget, ahol a valódi projekt elkezdődik. A Nami Home-nál nemcsak megtervezzük, hanem saját kivitelező és asztalos csapatunkkal meg is építjük a belső tereket és az egyedi konyhákat.
+              A legtöbb szoftvertanfolyam ott ér véget, ahol a valódi projekt elkezdődik. A Nami Home-nál nemcsak megtervezzük, hanem Magyarországon partnereinkkel meg is valósítjuk a belső tereket és az egyedi konyhákat.
             </p>
             <p style="margin-top:1rem; color:var(--ink-muted); font-size:0.98rem; line-height:1.8;">
               Ezért a kurzusban pontosan azt a letisztult, mobilis iPad SketchUp + ingyenes Twinmotion 1:1 VR rendszert kapod meg, amivel mi magunk is nap mint nap dolgozunk a 200 m²-es budapesti és nemzetközi projekteken — nulla felesleges elmélettel.
@@ -505,7 +510,7 @@
       <div>
         <picture><source srcset="/assets/brand/logo-full-light.webp" type="image/webp" /><img src="/assets/brand/logo-full-light.png" alt="Nami Home" class="footer-logo" width="60" height="54" loading="lazy"  decoding="async" /></picture>
         <p style="margin-top:1.15rem; max-width:22rem; font-size:0.9rem; color:var(--light-55); line-height:1.7;">
-          Modern terek, kulcsrakész kivitelezés és egyedi asztalosmunkák egy kézből — Budapesten, Magyarországon és Európában.
+          Budapesti stúdiónk a világ minden táján tervez otthonokat. Kivitelezést kizárólag Magyarországon vállalunk.
         </p>
       </div>
       <div>
@@ -518,7 +523,7 @@
       <div>
         <p class="label-caps">Kapcsolat</p>
         <ul class="footer-list">
-          <li>Budapest, Magyarország & Európa</li>
+          <li>Budapest, Magyarország</li>
           <li><a href="tel:+36702329444">+36 70 232 9444</a></li>
           <li><a href="https://wa.me/36702329444?text=Szia%20Luca%2C%20bels%C5%91%C3%A9p%C3%ADt%C3%A9szeti%20projekt%20kapcs%C3%A1n%20%C3%ADrok." target="_blank" rel="noopener noreferrer">WhatsApp (Luca Thomson)</a></li>
           <li><a href="mailto:info@namihome.hu">info@namihome.hu</a></li>
@@ -555,16 +560,16 @@
 
   <!-- Fullscreen Museum Lightbox -->
   <div class="modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Gallery preview">
-    <button type="button" class="modal__close" data-close-modal aria-label="Close" style="color:var(--paper-pure); border-color:rgba(246,242,234,0.35);">×</button>
-    <button type="button" class="lb-nav lb-nav--prev" id="lbPrev" aria-label="Previous">‹</button>
+    <button type="button" class="modal__close" data-close-modal aria-label="Bezárás" style="color:var(--paper-pure); border-color:rgba(246,242,234,0.35);">×</button>
+    <button type="button" class="lb-nav lb-nav--prev" id="lbPrev" aria-label="Előző kép">‹</button>
     <div class="modal__lightbox">
-      <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Nami Home architectural preview" width="1588" height="991" style="max-height:80vh; width:auto; margin-inline:auto; object-fit:contain;" />
+      <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Villa Diósd" width="1588" height="991" style="max-height:80vh; width:auto; margin-inline:auto; object-fit:contain;" />
       <div style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-75);">
         <span id="lightboxCap"></span>
         <span id="lightboxCounter" class="tabular"></span>
       </div>
     </div>
-    <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="Next">›</button>
+    <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="Következő kép">›</button>
   </div>
 
   <script src="/app.min.js?v=13" defer></script>

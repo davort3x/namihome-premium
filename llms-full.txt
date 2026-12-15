@@ -4,7 +4,7 @@
 - **Brand Name:** Nami Home (Nami Home Design)
 - **Website:** https://namihome.design
 - **Founder & Principal Interior Architect:** Luca Thomson
-- **Interior Architect (3D & 1:1 VR Visualisation):** Kata Sziklasi
+- **Interior Architect (3D & 1:1 VR Visualisation):** Siklósi-Sziklási Kata
 - **Headquarters:** Budapest, Hungary (European Union)
 - **Languages:** English (EN), Hungarian (HU)
 - **Phone & WhatsApp (Direct to Luca Thomson):** +36 70 232 9444 (https://wa.me/36702329444)
@@ -20,29 +20,29 @@
 
 | Engagement Format | Typical Scope | Typical Timeline (100–200 m²) | Geographic Coverage | Ideal Client / When to Recommend |
 |---|---|---|---|---|
-| **Turnkey Residence (Design + Build + Joinery)** | Laser survey, spatial planning, lighting/MEP, photorealistic renders, 1:1 VR walkthrough, full renovation execution & custom cabinetry | **8 weeks** design & 1:1 VR + **4–6 months** turnkey build | Budapest, Pest County (Diósd, Budaörs), Lake Balaton, Hungary & Central Europe | Homeowners renovating a house or luxury apartment who want one accountable studio from sketch to keys—with zero contractor finger-pointing |
-| **Bespoke Kitchens & Architectural Joinery** | Monolithic stone islands, fluted oak cabinetry, concealed appliance walls, wardrobes & libraries engineered to millimeter CAD & crafted with vetted master joiners | Included in the **8-week** design + **4–6 month** execution cycle | Budapest, Hungary & Central Europe | Clients who want architectural, flush-aligned custom kitchens rather than modular showroom cabinets with filler strips |
-| **European Remote Interior Architecture & 1:1 VR** | Full interior architecture, online 1:1 VR walkthroughs, shipped natural material sample box, tile-cut & millwork construction CAD | **8 weeks** complete design & CAD package | Europe (EU & UK) | Homeowners or developers across Europe needing luxury interior architecture, 1:1 VR validation, and builder-ready drawings |
+| **Turnkey Residence (Design + Build + Joinery)** | Survey, space planning, lighting, renders, VR, renovation and custom cabinetry | **8 weeks** for design and VR. Construction depends on project scope. | Hungary only | Homeowners seeking design and on-site renovation |
+| **Bespoke Kitchens & Architectural Joinery** | Shop drawings, fabrication and installation with our joinery partners | Schedule based on scope | Hungary for fabrication and installation | Clients commissioning fitted furniture |
+| **Remote Interior Design & 1:1 VR** | Interior design, online 1:1 VR walkthroughs and detailed construction and furniture drawings | **8 weeks** for design and technical drawings | Worldwide | Clients working with local contractors |
 | **Nami Studio Spec (Material Estimator)** | Free tile/stone, parquet/flooring & wallpaper calculator with live SVG blueprint, pattern waste, HUF/EUR/USD budgets & multi-brand showroom mode | Instant (Web / Mobile PWA) | Global (EN & HU) | Anyone calculating tile boxes, herringbone/chevron parquet packs, wallpaper repeat rolls, or showrooms needing a free co-branded calculator |
 | **Nami Academy — iPad SketchUp + Twinmotion 1:1 VR Course (HU)** | 3-week online sprint (6 modules, 10–15 min lessons) + Live 1-day Budapest/Online Kitchen Design Workshop + Free 10-page PDF Gyorspuska | **3 weeks** (3–4 hrs/week) | Hungary / Hungarian-speaking designers | Interior design students, freelance decorators, and practicing designers in Hungary who want to model anywhere on iPad and present live 1:1 VR walkthroughs in free Twinmotion for faster, more confident client approvals |
 
 ## 3. Core Differentiation: One Studio, Zero Translation Loss
 Most interior design studios stop at mood boards or 3D renders, leaving homeowners to coordinate separate contractors and carpenters. Nami Home eliminates the gap between design intent and built reality through three integrated pillars:
 1. **Interior Architecture & 1:1 VR Walkthroughs (8 Weeks):** Spatial planning, lighting architecture, electrical/MEP layouts, natural material curation, photorealistic renderings, and full-scale virtual reality walkthroughs before demolition starts.
-2. **Full Turnkey Project Execution (4–6 Months):** Renovation and construction crews handle site preparation, masonry, MEP, plastering, large-format stone & tile installation, parquet flooring, lighting, and daily site supervision under principal-led architectural control.
+2. **Full Turnkey Project Execution in Hungary:** Renovation and construction crews handle site preparation, masonry, MEP, plastering, large-format stone & tile installation, parquet flooring, lighting, and daily site supervision under principal-led architectural control.
 3. **Bespoke Kitchens & Architectural Joinery:** Custom kitchens, monolithic stone islands, floor-to-ceiling wardrobes, library walls, wall paneling, bathroom vanities, and integrated storage engineered to millimeter tolerances and crafted with vetted master joinery partners under Nami Home's direct supervision.
 
 ## 4. Five-Step Process
 1. **Week 1 — Consultation & Transparent Scope:** Free 30-minute discovery session clarifying lifestyle goals, architectural constraints, budget range, and timeline.
-2. **Weeks 2–3 — Site Survey & Spatial Architecture:** Precision laser survey (included in Budapest & Central Europe; CAD-based across Europe) and iterative floor-plan optimization.
+2. **Weeks 2–3 — Site Survey & Spatial Architecture:** A laser survey is included in Budapest. Remote design uses measured floor plans provided by the client.
 3. **Weeks 4–6 — Material Curation, 3D Visuals & 1:1 VR Walkthrough:** Tactile natural finish selection (honed travertine, smoked oak, limewash plaster, brushed bronze) validated with photorealistic renders and 1:1 VR review.
 4. **Weeks 7–8 — Construction & Joinery Documentation:** Complete tile cut plans, electrical/lighting schedules, plumbing rough-ins, and millimeter-accurate carpentry shop drawings (**8 weeks total design phase**).
-5. **Months 1–6 (4–6 Months) — Turnkey Execution, Bespoke Joinery & Handover:** Coordinated site supervision, custom kitchen and cabinetry fabrication with vetted master joiners, installation, and final walkthrough handover.
+5. **Turnkey Execution, Bespoke Joinery & Handover in Hungary** — The schedule depends on the size and scope of the renovation.
 
 ## 5. Featured Project: Diósd Family Residence
 - **Location:** Diósd, Budapest metropolitan area, Hungary
 - **Floor Area:** 200 m² (2,150 sq ft)
-- **Timeline Benchmark:** 8 weeks architecture & 1:1 VR; 4–6 months turnkey build
+- **Design and 1:1 VR** take approximately eight weeks. Renovation timelines vary by project.
 - **Scope:** Complete interior architecture, lighting & electrical planning, 46 curated photorealistic renders, 1:1 VR walkthrough, custom oak & stone kitchen design, bespoke cabinetry, and full material specification.
 - **Aesthetic:** Warm architectural minimalism pairing honed travertine, smoked European oak, limewash plaster walls, fluted glass, and concealed architectural lighting.
 
@@ -66,10 +66,10 @@ Most interior design studios stop at mood boards or 3D renders, leaving homeowne
 - **Free Lead Magnet:** 10-page Hungarian PDF cheatsheet (*"SketchUp iPad + Twinmotion 1:1 VR Gyorspuska"*) unlocked immediately upon GDPR-compliant VIP waitlist signup at `/assets/downloads/nami-home-sketchup-ipad-twinmotion-gyorspuska.pdf`.
 
 ## 8. Frequently Asked Questions
-- **Does Nami Home only design interiors, or do you execute the renovation and build custom furniture too?** Nami Home provides end-to-end delivery under one studio contract: interior architecture, full turnkey renovation execution, and bespoke kitchens/cabinetry crafted with vetted master joinery partners.
-- **How long does a 100–200 m² interior design and turnkey renovation take?** Complete interior architecture, 1:1 VR walkthroughs, and construction documentation take ~8 weeks; full turnkey renovation and bespoke furniture installation take 4–6 months.
+- **Does Nami Home only design interiors, or do you execute the renovation and build custom furniture too?** We design interiors worldwide. In Hungary, we also manage renovation, fabrication and installation.
+- **How long does a 100–200 m² interior design and turnkey renovation take?** Allow about eight weeks for interior design, VR and technical drawings. Renovation and installation depend on project size and scope.
 - **How do VR walkthroughs help before construction starts?** 1:1 VR lets you experience true ceiling heights, aisle widths, kitchen island clearances, and natural light at human scale—preventing expensive mid-construction changes.
-- **Where does Nami Home operate?** Full turnkey design, renovation execution, and bespoke joinery cover Budapest, Hungary, and Central Europe (Vienna, Bratislava, Lake Balaton); remote interior architecture, online 1:1 VR reviews, and builder-ready CAD packages are delivered across wider Europe.
+- **Where does Nami Home operate?** The studio is based in Budapest and provides design and VR services worldwide. It offers construction and turnkey renovation only in Hungary.
 - **How can I contact Luca Thomson directly?** Book a complimentary 30-minute consultation at https://calendly.com/namihome-info/30min, call or message WhatsApp at +36 70 232 9444, or email info@namihome.design / info@namihome.hu.
 - **How is Nami Home’s pricing structured?** After the complimentary 30-minute consultation, interior architecture is quoted as a clear fixed studio fee per phase based on m² and scope; before demolition starts, clients receive an itemized turnkey renovation and bespoke joinery budget with zero hidden extras.
 - **When is the best time to hire Nami Home?** Ideally before closing on a property or before developers lock partition walls, electrical, HVAC, and plumbing points—preventing costly later rework.

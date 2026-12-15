@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.min.css?v=22" />
+  <link rel="stylesheet" href="/styles.min.css?v=23" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -84,20 +84,18 @@
         "addressLocality": "Budapest",
         "addressCountry": "HU"
       },
-      "areaServed": [
-        {
-          "@type": "City",
-          "name": "Budapest"
-        },
-        {
-          "@type": "Country",
-          "name": "Hungary"
-        },
-        {
-          "@type": "Continent",
-          "name": "Europe"
-        }
-      ]
+      "areaServed": {
+        "@type": "Country",
+        "name": "Hungary"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Interior Design",
+      "provider": {
+        "@id": "https://namihome.design/#organization"
+      },
+      "areaServed": "Worldwide"
     },
     {
       "@type": "BreadcrumbList",
@@ -169,8 +167,15 @@
 
   <header class="site-header is-solid" id="siteHeader">
     <div class="header-inner">
-      <a href="/" class="brand-logo" aria-label="Nami Home">
-        <picture><source srcset="/assets/brand/logo-horizontal-light.webp" type="image/webp" /><img src="/assets/brand/logo-horizontal-light.png" alt="Nami Home Design" width="146" height="44"  decoding="async" /></picture>
+      <a href="/" class="brand-logo" aria-label="Nami Home Design">
+        <svg class="brand-lockup" viewBox="0 0 510.24 128" width="175.395" height="44" aria-hidden="true" focusable="false">
+          <svg width="72" height="128" viewBox="0 0 72 128" overflow="hidden">
+            <image href="/assets/brand/logo-horizontal-light.png" width="424" height="128" />
+          </svg>
+          <svg x="116" width="394.24" height="128" viewBox="116 22 308 100" overflow="hidden">
+            <image href="/assets/brand/logo-horizontal-light.png" width="424" height="128" />
+          </svg>
+        </svg>
       </a>
 
       <nav class="header-nav" aria-label="Primary navigation">
@@ -491,7 +496,7 @@
           <p class="label-caps label-caps--dark" style="margin-bottom:0.85rem;">Architectural Estimating Standard</p>
           <h2 class="display-sm">How Architects Calculate Exact Tile, Flooring & Wallpaper Quantities</h2>
           <p style="margin-top:1rem; color:var(--ink-muted); font-size:0.96rem; line-height:1.75;">
-            Most site delays come from under-ordering (resulting in mismatched dye lots or calibers) or guessing cut-loss percentages. Below are Nami Home’s exact architectural estimating standards used across Budapest, Hungary, and Europe.
+            Most site delays come from under-ordering (resulting in mismatched dye lots or calibers) or guessing cut-loss percentages. Below are Nami Home’s exact architectural estimating standards for projects worldwide.
           </p>
           <table class="guide-table">
             <thead>
@@ -511,7 +516,7 @@
           <div style="margin-top:2rem; padding:1.5rem; background:var(--sand); border-left:2px solid var(--clay-deep);">
             <p style="font-size:0.86rem; color:var(--ink); line-height:1.65;">
               <strong>Need a millimeter tile-cut & millwork plan?</strong>
-               Nami Home delivers complete interior architecture, 1:1 VR walkthroughs, turnkey renovations, and bespoke kitchens & joinery.
+              Based in Budapest, we design interiors worldwide. We offer turnkey renovation and construction only in Hungary.
             </p>
             <button type="button" class="btn btn--dark btn--sm" style="margin-top:1rem;" data-open-booking>Book Free 30-Min Consultation</button>
           </div>
@@ -526,7 +531,7 @@
       <div>
         <picture><source srcset="/assets/brand/logo-full-light.webp" type="image/webp" /><img src="/assets/brand/logo-full-light.png" alt="Nami Home" class="footer-logo" width="60" height="54" loading="lazy"  decoding="async" /></picture>
         <p style="margin-top:1.15rem; max-width:22rem; font-size:0.9rem; color:var(--light-55); line-height:1.7;">
-          Modern interior architecture, turnkey execution, and bespoke kitchens & joinery—from Budapest across Hungary and Europe.
+          Based in Budapest, we design interiors worldwide. We offer turnkey renovation and construction only in Hungary.
         </p>
       </div>
       <div>
@@ -539,7 +544,7 @@
       <div>
         <p class="label-caps">Connect</p>
         <ul class="footer-list">
-          <li>Budapest, Hungary & Europe</li>
+          <li>Budapest, Hungary</li>
           <li><a href="tel:+36702329444">+36 70 232 9444</a></li>
           <li><a href="https://wa.me/36702329444?text=Hello%20Luca%2C%20I%20would%20like%20to%20discuss%20an%20interior%20architecture%20project." target="_blank" rel="noopener noreferrer">WhatsApp (Luca Thomson)</a></li>
           <li><a href="mailto:info@namihome.design">info@namihome.design</a></li>
@@ -579,7 +584,7 @@
     <button type="button" class="modal__close" data-close-modal aria-label="Close" style="color:var(--paper-pure); border-color:rgba(246,242,234,0.35);">×</button>
     <button type="button" class="lb-nav lb-nav--prev" id="lbPrev" aria-label="Previous">‹</button>
     <div class="modal__lightbox">
-      <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Nami Home architectural preview" width="1588" height="991" style="max-height:80vh; width:auto; margin-inline:auto; object-fit:contain;" />
+      <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Villa Diósd" width="1588" height="991" style="max-height:80vh; width:auto; margin-inline:auto; object-fit:contain;" />
       <div style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-75);">
         <span id="lightboxCap"></span>
         <span id="lightboxCounter" class="tabular"></span>

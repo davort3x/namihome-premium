@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Szolgáltatások — Belsőépítészet & Kivitelezés | Nami Home</title>
-  <meta name="description" content="Kulcsrakész belsőépítészet Budapesten és Európában: 8 hét tervezés + 1:1 VR, 4–6 hónap kivitelezés és egyedi konyhák." />
+  <meta name="description" content="Budapesti stúdiónk a világ minden táján tervez otthonokat. Kivitelezést kizárólag Magyarországon vállalunk." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#11100e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -23,7 +23,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Nami Home" />
   <meta property="og:title" content="Szolgáltatások — Belsőépítészet & Kivitelezés | Nami Home" />
-  <meta property="og:description" content="Kulcsrakész belsőépítészet Budapesten és Európában: 8 hét tervezés + 1:1 VR, 4–6 hónap kivitelezés és egyedi konyhák." />
+  <meta property="og:description" content="Budapesti stúdiónk a világ minden táján tervez otthonokat. Kivitelezést kizárólag Magyarországon vállalunk." />
   <meta property="og:url" content="https://namihome.design/hu/szolgaltatasok/" />
   <meta property="og:image" content="https://namihome.design/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg" />
   <meta property="og:locale" content="hu_HU" />
@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.min.css?v=22" />
+  <link rel="stylesheet" href="/styles.min.css?v=23" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -84,20 +84,18 @@
         "addressLocality": "Budapest",
         "addressCountry": "HU"
       },
-      "areaServed": [
-        {
-          "@type": "City",
-          "name": "Budapest"
-        },
-        {
-          "@type": "Country",
-          "name": "Hungary"
-        },
-        {
-          "@type": "Continent",
-          "name": "Europe"
-        }
-      ]
+      "areaServed": {
+        "@type": "Country",
+        "name": "Hungary"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Belsőépítészeti tervezés",
+      "provider": {
+        "@id": "https://namihome.design/#organization"
+      },
+      "areaServed": "Worldwide"
     },
     {
       "@type": "BreadcrumbList",
@@ -122,20 +120,6 @@
       "provider": {
         "@id": "https://namihome.design/#organization"
       },
-      "areaServed": [
-        {
-          "@type": "City",
-          "name": "Budapest"
-        },
-        {
-          "@type": "Country",
-          "name": "Hungary"
-        },
-        {
-          "@type": "Continent",
-          "name": "Europe"
-        }
-      ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "name": "Nami Home Szolgáltatások",
@@ -145,23 +129,32 @@
             "itemOffered": {
               "@type": "Service",
               "name": "Kulcsrakész rezidencia",
-              "description": "Teljes térszervezés, rétegzett világítás, 1:1 VR bejárás (8 hét) és kivitelező csapatunkkal megvalósított felújítás (4–6 hónap) — bontástól a kulcsátadásig Budapesten és Magyarországon."
+              "description": "Az alaprajztól a világításig minden részletet megtervezünk. A felújítás előtt VR-ban bejárhatod az otthonod. A kivitelezés ütemezését a projekt méretéhez és a feladatokhoz igazítjuk.",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Hungary"
+              }
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Egyedi konyhák & asztalosmunka",
-              "description": "Monolit kőszigetek, lamellás tölgy konyhák, rejtett gépfalak, gardróbszobák és könyvesfalak építészeink milliméterpontos gyártmánytervei alapján, bevált asztalos partnereinkkel."
+              "name": "Egyedi bútorok",
+              "description": "Magyarországon milliméterpontos gyártmányterveink alapján, bevált asztalos partnereinkkel valósítjuk meg az egyedi bútorokat.",
+              "areaServed": {
+                "@type": "Country",
+                "name": "Hungary"
+              }
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Európai távoli tervezés",
-              "description": "Távoli belsőépítészeti tervezés Európa-szerte, online 1:1 VR bejárás, postázott természetes anyagminta-doboz és kivitelezésre kész kiviteli és bútordokumentáció."
+              "name": "Online belsőépítészeti tervezés",
+              "description": "Online egyeztetünk, majd VR-ban közösen bejárjuk a megtervezett otthont. A részletes kiviteli és bútorterveket átadjuk a helyi szakembereknek.",
+              "areaServed": "Worldwide"
             }
           }
         ]
@@ -176,8 +169,15 @@
 
   <header class="site-header is-solid" id="siteHeader">
     <div class="header-inner">
-      <a href="/hu/" class="brand-logo" aria-label="Nami Home">
-        <picture><source srcset="/assets/brand/logo-horizontal-light.webp" type="image/webp" /><img src="/assets/brand/logo-horizontal-light.png" alt="Nami Home Design" width="146" height="44"  decoding="async" /></picture>
+      <a href="/hu/" class="brand-logo" aria-label="Nami Home Design">
+        <svg class="brand-lockup" viewBox="0 0 510.24 128" width="175.395" height="44" aria-hidden="true" focusable="false">
+          <svg width="72" height="128" viewBox="0 0 72 128" overflow="hidden">
+            <image href="/assets/brand/logo-horizontal-light.png" width="424" height="128" />
+          </svg>
+          <svg x="116" width="394.24" height="128" viewBox="116 22 308 100" overflow="hidden">
+            <image href="/assets/brand/logo-horizontal-light.png" width="424" height="128" />
+          </svg>
+        </svg>
       </a>
 
       <nav class="header-nav" aria-label="Fő navigáció">
@@ -213,7 +213,7 @@
           Belsőépítészet, asztalosmunka és kivitelezés — egyetlen kézben.
         </h1>
         <p style="margin-top:1.35rem; max-width:42rem; font-size:1.02rem; color:rgba(231,224,212,0.62); line-height:1.7;">
-          Három átlátható együttműködési forma: 8 hetes tervezés 1:1 VR-ral és 4–6 hónapos kulcsrakész kivitelezés Budapesten, Magyarországon és Európában.
+          Budapesti stúdiónk a világ minden táján tervez otthonokat. Kivitelezést kizárólag Magyarországon vállalunk.
         </p>
       </div>
     </section>
@@ -222,19 +222,19 @@
       <div class="wrap">
         <div class="pillars-3"><article class="pillar">
           <div class="pillar__img"><picture><source srcset="/assets/renders/open-plan-living-with-primavera-oak-5.webp" type="image/webp" /><img src="/assets/renders/open-plan-living-with-primavera-oak-5.jpg" alt="Kulcsrakész rezidencia" loading="lazy"  width="1588" height="991"  decoding="async" /></picture></div>
-          <p class="label-caps label-caps--dark">01 · 8 hét tervezés · 4–6 hó kivitelezés</p>
+          <p class="label-caps label-caps--dark">01 · Magyarország · 8 hét tervezés</p>
           <h2 class="display-sm">Kulcsrakész rezidencia</h2>
-          <p style="color:var(--ink-muted); font-size:0.95rem; line-height:1.7;">Teljes térszervezés, rétegzett világítás, 1:1 VR bejárás (8 hét) és kivitelező csapatunkkal megvalósított felújítás (4–6 hónap) — bontástól a kulcsátadásig Budapesten és Magyarországon.</p>
+          <p style="color:var(--ink-muted); font-size:0.95rem; line-height:1.7;">Az alaprajztól a világításig minden részletet megtervezünk. A felújítás előtt VR-ban bejárhatod az otthonod. A kivitelezés ütemezését a projekt méretéhez és a feladatokhoz igazítjuk.</p>
         </article><article class="pillar">
-          <div class="pillar__img"><picture><source srcset="/assets/renders/modern-oak-kitchen-with-stone-island-22.webp" type="image/webp" /><img src="/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg" alt="Egyedi konyhák & asztalosmunka" loading="lazy"  width="1590" height="989"  decoding="async" /></picture></div>
-          <p class="label-caps label-caps--dark">02 · Bevált mesterasztalos partnerekkel</p>
-          <h2 class="display-sm">Egyedi konyhák & asztalosmunka</h2>
-          <p style="color:var(--ink-muted); font-size:0.95rem; line-height:1.7;">Monolit kőszigetek, lamellás tölgy konyhák, rejtett gépfalak, gardróbszobák és könyvesfalak építészeink milliméterpontos gyártmánytervei alapján, bevált asztalos partnereinkkel.</p>
+          <div class="pillar__img"><picture><source srcset="/assets/renders/modern-oak-kitchen-with-stone-island-22.webp" type="image/webp" /><img src="/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg" alt="Egyedi bútorok" loading="lazy"  width="1590" height="989"  decoding="async" /></picture></div>
+          <p class="label-caps label-caps--dark">02 · A konyhától a gardróbig</p>
+          <h2 class="display-sm">Egyedi bútorok</h2>
+          <p style="color:var(--ink-muted); font-size:0.95rem; line-height:1.7;">Magyarországon milliméterpontos gyártmányterveink alapján, bevált asztalos partnereinkkel valósítjuk meg az egyedi bútorokat.</p>
         </article><article class="pillar">
-          <div class="pillar__img"><picture><source srcset="/assets/renders/bathroom-1.webp" type="image/webp" /><img src="/assets/renders/bathroom-1.jpg" alt="Európai távoli tervezés" loading="lazy"  width="1584" height="993"  decoding="async" /></picture></div>
-          <p class="label-caps label-caps--dark">03 · Európa · 8 hét + 1:1 VR</p>
-          <h2 class="display-sm">Európai távoli tervezés</h2>
-          <p style="color:var(--ink-muted); font-size:0.95rem; line-height:1.7;">Távoli belsőépítészeti tervezés Európa-szerte, online 1:1 VR bejárás, postázott természetes anyagminta-doboz és kivitelezésre kész kiviteli és bútordokumentáció.</p>
+          <div class="pillar__img"><picture><source srcset="/assets/renders/bathroom-1.webp" type="image/webp" /><img src="/assets/renders/bathroom-1.jpg" alt="Online belsőépítészeti tervezés" loading="lazy"  width="1584" height="993"  decoding="async" /></picture></div>
+          <p class="label-caps label-caps--dark">03 · Világszerte · 8 hét és 1:1 VR</p>
+          <h2 class="display-sm">Online belsőépítészeti tervezés</h2>
+          <p style="color:var(--ink-muted); font-size:0.95rem; line-height:1.7;">Online egyeztetünk, majd VR-ban közösen bejárjuk a megtervezett otthont. A részletes kiviteli és bútorterveket átadjuk a helyi szakembereknek.</p>
         </article></div>
       </div>
     </section>
@@ -290,7 +290,7 @@
         <p class="label-caps" style="justify-content:center; margin-bottom:1.5rem;">Kapcsolat</p>
         <h2 class="display-lg">Van egy ötleted?</h2>
         <p style="margin:1.75rem auto 0; max-width:36rem; color:var(--light-75); font-size:1.05rem;">
-          Az első 30 perces konzultáció ingyenes — 8 hét alatt 1:1 VR-ban látod otthonodat, 4–6 hónap alatt kulcsrakészen átadjuk Budapesten, Magyarországon és Európában.
+          Egy ingyenes, 30 perces konzultáción átbeszéljük az alaprajzot, az elképzeléseidet és a tervezés következő lépéseit.
         </p>
         <div class="btn-pair btn-pair--center" style="margin-top:2.75rem;">
           <button type="button" class="btn btn--white" data-open-booking>Kapcsolatfelvétel</button>
@@ -306,7 +306,7 @@
       <div>
         <picture><source srcset="/assets/brand/logo-full-light.webp" type="image/webp" /><img src="/assets/brand/logo-full-light.png" alt="Nami Home" class="footer-logo" width="60" height="54" loading="lazy"  decoding="async" /></picture>
         <p style="margin-top:1.15rem; max-width:22rem; font-size:0.9rem; color:var(--light-55); line-height:1.7;">
-          Modern terek, kulcsrakész kivitelezés és egyedi asztalosmunkák egy kézből — Budapesten, Magyarországon és Európában.
+          Budapesti stúdiónk a világ minden táján tervez otthonokat. Kivitelezést kizárólag Magyarországon vállalunk.
         </p>
       </div>
       <div>
@@ -319,7 +319,7 @@
       <div>
         <p class="label-caps">Kapcsolat</p>
         <ul class="footer-list">
-          <li>Budapest, Magyarország & Európa</li>
+          <li>Budapest, Magyarország</li>
           <li><a href="tel:+36702329444">+36 70 232 9444</a></li>
           <li><a href="https://wa.me/36702329444?text=Szia%20Luca%2C%20bels%C5%91%C3%A9p%C3%ADt%C3%A9szeti%20projekt%20kapcs%C3%A1n%20%C3%ADrok." target="_blank" rel="noopener noreferrer">WhatsApp (Luca Thomson)</a></li>
           <li><a href="mailto:info@namihome.hu">info@namihome.hu</a></li>
@@ -356,16 +356,16 @@
 
   <!-- Fullscreen Museum Lightbox -->
   <div class="modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Gallery preview">
-    <button type="button" class="modal__close" data-close-modal aria-label="Close" style="color:var(--paper-pure); border-color:rgba(246,242,234,0.35);">×</button>
-    <button type="button" class="lb-nav lb-nav--prev" id="lbPrev" aria-label="Previous">‹</button>
+    <button type="button" class="modal__close" data-close-modal aria-label="Bezárás" style="color:var(--paper-pure); border-color:rgba(246,242,234,0.35);">×</button>
+    <button type="button" class="lb-nav lb-nav--prev" id="lbPrev" aria-label="Előző kép">‹</button>
     <div class="modal__lightbox">
-      <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Nami Home architectural preview" width="1588" height="991" style="max-height:80vh; width:auto; margin-inline:auto; object-fit:contain;" />
+      <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Villa Diósd" width="1588" height="991" style="max-height:80vh; width:auto; margin-inline:auto; object-fit:contain;" />
       <div style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-75);">
         <span id="lightboxCap"></span>
         <span id="lightboxCounter" class="tabular"></span>
       </div>
     </div>
-    <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="Next">›</button>
+    <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="Következő kép">›</button>
   </div>
 
   <script src="/app.min.js?v=13" defer></script>

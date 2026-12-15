@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.min.css?v=22" />
+  <link rel="stylesheet" href="/styles.min.css?v=23" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -84,20 +84,18 @@
         "addressLocality": "Budapest",
         "addressCountry": "HU"
       },
-      "areaServed": [
-        {
-          "@type": "City",
-          "name": "Budapest"
-        },
-        {
-          "@type": "Country",
-          "name": "Hungary"
-        },
-        {
-          "@type": "Continent",
-          "name": "Europe"
-        }
-      ]
+      "areaServed": {
+        "@type": "Country",
+        "name": "Hungary"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Interior Design",
+      "provider": {
+        "@id": "https://namihome.design/#organization"
+      },
+      "areaServed": "Worldwide"
     },
     {
       "@type": "BreadcrumbList",
@@ -125,8 +123,15 @@
 
   <header class="site-header is-solid" id="siteHeader">
     <div class="header-inner">
-      <a href="/" class="brand-logo" aria-label="Nami Home">
-        <picture><source srcset="/assets/brand/logo-horizontal-light.webp" type="image/webp" /><img src="/assets/brand/logo-horizontal-light.png" alt="Nami Home Design" width="146" height="44"  decoding="async" /></picture>
+      <a href="/" class="brand-logo" aria-label="Nami Home Design">
+        <svg class="brand-lockup" viewBox="0 0 510.24 128" width="175.395" height="44" aria-hidden="true" focusable="false">
+          <svg width="72" height="128" viewBox="0 0 72 128" overflow="hidden">
+            <image href="/assets/brand/logo-horizontal-light.png" width="424" height="128" />
+          </svg>
+          <svg x="116" width="394.24" height="128" viewBox="116 22 308 100" overflow="hidden">
+            <image href="/assets/brand/logo-horizontal-light.png" width="424" height="128" />
+          </svg>
+        </svg>
       </a>
 
       <nav class="header-nav" aria-label="Primary navigation">
@@ -164,7 +169,7 @@
               Initial 30-minute consultations are complimentary. On-site laser measurement in Budapest is included with full commissions.
             </p>
             <div style="margin-top:2.5rem; padding-top:2rem; border-top:1px solid var(--rule-light); display:grid; gap:1.25rem;">
-              <div><p class="label-caps label-caps--dark">Studio & Coverage</p><p style="margin-top:0.35rem;">Budapest, Hungary · Europe</p></div>
+              <div><p class="label-caps label-caps--dark">Studio & Coverage</p><p style="margin-top:0.35rem;">Based in Budapest, we design interiors worldwide. We offer turnkey renovation and construction only in Hungary.</p></div>
               <div><p class="label-caps label-caps--dark">Phone & WhatsApp (Luca Thomson)</p><p style="margin-top:0.35rem;"><a href="tel:+36702329444" style="text-decoration:underline;">+36 70 232 9444</a> · <a href="https://wa.me/36702329444?text=Hello%20Luca%2C%20I%20would%20like%20to%20discuss%20an%20interior%20architecture%20project." target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">WhatsApp →</a></p></div>
               <div><p class="label-caps label-caps--dark">E-mail</p><p style="margin-top:0.35rem;"><a href="mailto:info@namihome.design" style="text-decoration:underline;">info@namihome.design</a></p></div>
               <div class="btn-pair">
@@ -180,11 +185,11 @@
               <div class="form-grid">
                 <div class="field"><label for="fName">Full Name</label><input id="fName" name="name" type="text" required placeholder="Anna Kovács" /></div>
                 <div class="field"><label for="fEmail">E-mail</label><input id="fEmail" name="email" type="email" required placeholder="anna@example.com" /></div>
-                <div class="field"><label for="fLoc">City / Country</label><input id="fLoc" name="location" type="text" required placeholder="Budapest / Vienna / Europe" /></div>
+                <div class="field"><label for="fLoc">City / Country</label><input id="fLoc" name="location" type="text" required placeholder="Budapest, Hungary" /></div>
                 <div class="field"><label for="fArea">Approx. Area</label><input id="fArea" name="area" type="text" placeholder="120–200 m²" /></div>
                 <div class="field form-full"><label for="fScope">Scope</label><select id="fScope" name="scope">
-                  <option>Full Turnkey: Architecture (8 wk) + Build (4–6 mo) + Bespoke Kitchen</option>
-                  <option>European Remote Interior Architecture & 1:1 VR (8 wk)</option>
+                  <option>Design and turnkey renovation · Hungary only</option>
+                  <option>Interior design and 1:1 VR · Worldwide</option>
                   <option>Multi-Brand Distributor Calculator Partnership</option>
                 </select></div>
                 <div class="field form-full"><label for="fNotes">Project Notes</label><textarea id="fNotes" name="message"></textarea></div>
@@ -207,7 +212,7 @@
       <div>
         <picture><source srcset="/assets/brand/logo-full-light.webp" type="image/webp" /><img src="/assets/brand/logo-full-light.png" alt="Nami Home" class="footer-logo" width="60" height="54" loading="lazy"  decoding="async" /></picture>
         <p style="margin-top:1.15rem; max-width:22rem; font-size:0.9rem; color:var(--light-55); line-height:1.7;">
-          Modern interior architecture, turnkey execution, and bespoke kitchens & joinery—from Budapest across Hungary and Europe.
+          Based in Budapest, we design interiors worldwide. We offer turnkey renovation and construction only in Hungary.
         </p>
       </div>
       <div>
@@ -220,7 +225,7 @@
       <div>
         <p class="label-caps">Connect</p>
         <ul class="footer-list">
-          <li>Budapest, Hungary & Europe</li>
+          <li>Budapest, Hungary</li>
           <li><a href="tel:+36702329444">+36 70 232 9444</a></li>
           <li><a href="https://wa.me/36702329444?text=Hello%20Luca%2C%20I%20would%20like%20to%20discuss%20an%20interior%20architecture%20project." target="_blank" rel="noopener noreferrer">WhatsApp (Luca Thomson)</a></li>
           <li><a href="mailto:info@namihome.design">info@namihome.design</a></li>
@@ -260,7 +265,7 @@
     <button type="button" class="modal__close" data-close-modal aria-label="Close" style="color:var(--paper-pure); border-color:rgba(246,242,234,0.35);">×</button>
     <button type="button" class="lb-nav lb-nav--prev" id="lbPrev" aria-label="Previous">‹</button>
     <div class="modal__lightbox">
-      <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Nami Home architectural preview" width="1588" height="991" style="max-height:80vh; width:auto; margin-inline:auto; object-fit:contain;" />
+      <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Villa Diósd" width="1588" height="991" style="max-height:80vh; width:auto; margin-inline:auto; object-fit:contain;" />
       <div style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-75);">
         <span id="lightboxCap"></span>
         <span id="lightboxCounter" class="tabular"></span>
