@@ -54,6 +54,19 @@
     @media (max-width: 767px), (prefers-reduced-motion: reduce) {
       #preloader { display: none; }
     }
+    @media (max-width: 520px) {
+      .split-50 { grid-template-columns: minmax(0, 1fr); }
+      .split-50 > .split-50__text {
+        min-width: 0;
+        padding-inline: clamp(1.25rem, 4vw, 4rem);
+        overflow-wrap: anywhere;
+      }
+      .split-50 .split-50__caption {
+        padding-inline: clamp(1.25rem, 4vw, 4rem);
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+      }
+    }
   </style>
   <link rel="preload" as="image" href="/assets/renders/open-plan-living-with-primavera-oak-5.webp" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="/styles.min.css?v=24" />
