@@ -30,9 +30,32 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://namihome.design/assets/renders/open-plan-living-with-primavera-oak-5.jpg" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtqUYLknw.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJuktqUYLkn8BJ.woff2" crossorigin />
+  <style>
+    /* Outfit v15. Match the Latin and extended Latin subsets used by both homepages. */
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 200 600;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJuktqUYLkn8BJ.woff2) format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 200 600;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v15/QGYvz_MVcBeNP4NJtEtqUYLknw.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    /* Show the hero directly on phones. Keep the desktop introduction. */
+    @media (max-width: 767px), (prefers-reduced-motion: reduce) {
+      #preloader { display: none; }
+    }
+  </style>
   <link rel="preload" as="image" href="/assets/renders/open-plan-living-with-primavera-oak-5.webp" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="/styles.min.css?v=24" />
   <script type="application/ld+json">
@@ -161,13 +184,13 @@
           <picture><source srcset="/assets/renders/open-plan-living-with-primavera-oak-5.webp" type="image/webp" /><img src="/assets/renders/open-plan-living-with-primavera-oak-5.jpg" alt="Egybenyitott nappali és étkező — Villa Diósd" fetchpriority="high" decoding="sync"  width="1588" height="991" /></picture>
         </div>
         <div class="hero-slide" data-slide-title="Villa Diósd · Egyedi konyha">
-          <picture><source srcset="/assets/renders/modern-oak-kitchen-with-stone-island-22.webp" type="image/webp" /><img src="/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg" alt="Konyha rejtett kamrával — Villa Diósd" loading="lazy" decoding="async"  width="1590" height="989" /></picture>
+          <picture><source srcset="/assets/renders/modern-oak-kitchen-with-stone-island-22.webp" type="image/webp" /><img src="/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg" alt="Konyha rejtett kamrával — Villa Diósd" loading="lazy" fetchpriority="low" decoding="async"  width="1590" height="989" /></picture>
         </div>
         <div class="hero-slide" data-slide-title="Villa Diósd · Lépcsőház">
-          <picture><source srcset="/assets/renders/floating-staircase-with-mirror-and-glass-rail-11.webp" type="image/webp" /><img src="/assets/renders/floating-staircase-with-mirror-and-glass-rail-11.jpg" alt="Lépcső beépített világítással — Villa Diósd" loading="lazy" decoding="async"  width="1585" height="992" /></picture>
+          <picture><source srcset="/assets/renders/floating-staircase-with-mirror-and-glass-rail-11.webp" type="image/webp" /><img src="/assets/renders/floating-staircase-with-mirror-and-glass-rail-11.jpg" alt="Lépcső beépített világítással — Villa Diósd" loading="lazy" fetchpriority="low" decoding="async"  width="1585" height="992" /></picture>
         </div>
         <div class="hero-slide" data-slide-title="Villa Diósd · Fürdőszoba">
-          <picture><source srcset="/assets/renders/bathroom-1.webp" type="image/webp" /><img src="/assets/renders/bathroom-1.jpg" alt="Kétszemélyes walk-in zuhanyzó — Villa Diósd" loading="lazy" decoding="async"  width="1584" height="993" /></picture>
+          <picture><source srcset="/assets/renders/bathroom-1.webp" type="image/webp" /><img src="/assets/renders/bathroom-1.jpg" alt="Kétszemélyes walk-in zuhanyzó — Villa Diósd" loading="lazy" fetchpriority="low" decoding="async"  width="1584" height="993" /></picture>
         </div>
       </div>
       <div class="hero-vignette" aria-hidden="true"></div>
