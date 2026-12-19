@@ -1400,7 +1400,7 @@ def page_calculator(lang, preset='hub'):
               </div>
 
               <div style="padding:0.9rem 0 0.85rem;">
-                <h2 id="dosRoom" style="font-size:1.3rem; font-weight:300; letter-spacing:-0.015em; color:#e7e0d4;"></h2>
+                <h2 id="dosRoom" style="font-size:1.3rem; font-weight:300; letter-spacing:-0.015em; color:#e7e0d4;">{'Anyagszükséglet' if is_hu else 'Material estimate'}</h2>
                 <p id="dosSku" style="font-size:0.74rem; color:rgba(231,224,212,0.5); margin-top:0.2rem;"></p>
               </div>
 
