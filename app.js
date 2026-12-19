@@ -487,3 +487,20 @@
     });
   }
 })();
+
+;(() => {
+  const footer = document.querySelector('footer.site-footer');
+  if (!footer || footer.querySelector('a[href^="https://tett.digital/"]')) return;
+  const hu = document.documentElement.lang.startsWith('hu');
+  const credit = document.createElement('div');
+  credit.className = 'wrap';
+  credit.style.cssText = 'font-size:13px;text-align:center;letter-spacing:.02em';
+  const link = document.createElement('a');
+  link.href = hu ? 'https://tett.digital/' : 'https://tett.digital/en/';
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.style.cssText = 'color:inherit;display:inline-block;padding:12px 0;text-decoration:underline;text-underline-offset:3px';
+  link.textContent = 'TETT.digital';
+  credit.append(hu ? 'Webdesign és fejlesztés ' : 'Website by ', link);
+  footer.append(credit);
+})();
