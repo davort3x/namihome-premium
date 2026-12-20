@@ -429,8 +429,8 @@
     });
   }
 
-  // 8. GDPR Cookie Consent + GTM Consent Mode v2 (GTM-PPBFZ5LK loaded in <head> with default denied)
-  const NAMI_GTM_ID = window.NAMI_GTM_ID || 'GTM-PPBFZ5LK';
+  // 8. GDPR Cookie Consent + GTM Consent Mode v2 (GTM-5SL4BLJM loaded in <head> with default denied)
+  const NAMI_GTM_ID = window.NAMI_GTM_ID || 'GTM-5SL4BLJM';
   const NAMI_GA4_ID = window.NAMI_GA4_ID || 'G-XXXXXXXXXX';
   const NAMI_META_PIXEL_ID = window.NAMI_META_PIXEL_ID || '000000000000000';
   let analyticsLoaded = false;
