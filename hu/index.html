@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="/assets/renders/open-plan-living-with-primavera-oak-5.webp" type="image/webp" fetchpriority="high" />
-  <link rel="stylesheet" href="/styles.min.css?v=25" />
+  <link rel="stylesheet" href="/styles.min.css?v=26" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -144,13 +144,19 @@
 
   <main id="main">
 
-    <!-- Ceremonial Preloader (Official 3.png Emblem — Once Per Session) -->
+    <!-- Ceremonial Architectural Double-Door Preloader (Nami Emblem Parts Left & Right) -->
     <div class="preloader" id="preloader" aria-hidden="true">
-      <div class="preloader__frame">
-        <div class="preloader__ring"></div>
-        <div class="preloader__ring preloader__ring--outer"></div>
-        <picture><source srcset="/assets/brand/logo-mark-light.webp" type="image/webp" /><img src="/assets/brand/logo-mark-light.png" alt="Nami Home" class="preloader__mark"  width="144" height="260"  decoding="async" /></picture>
+      <div class="preloader__door preloader__door--left">
+        <span class="preloader__half preloader__half--left">
+          <picture><source srcset="/assets/brand/logo-mark-light.webp" type="image/webp" /><img src="/assets/brand/logo-mark-light.png" alt="Nami Home" class="preloader__mark" fetchpriority="high" decoding="sync"  width="144" height="260" /></picture>
+        </span>
       </div>
+      <div class="preloader__door preloader__door--right">
+        <span class="preloader__half preloader__half--right">
+          <picture><source srcset="/assets/brand/logo-mark-light.webp" type="image/webp" /><img src="/assets/brand/logo-mark-light.png" alt="" class="preloader__mark" fetchpriority="high" decoding="sync"  width="144" height="260" /></picture>
+        </span>
+      </div>
+      <div class="preloader__seam"></div>
       <span class="preloader__word">NAMI HOME DESIGN</span>
     </div>
 
@@ -635,7 +641,7 @@
     <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="Következő kép">›</button>
   </div>
 
-  <script src="/app.min.js?v=17" defer></script>
+  <script src="/app.min.js?v=18" defer></script>
   
 </body>
 </html>

@@ -1545,62 +1545,114 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ==========================================================================
-   Ceremonial Brand Preloader (Authentic 3.png Emblem — Once Per Session)
+   Ceremonial Double-Door Brand Preloader (Nami Emblem Parts Left & Right)
    ========================================================================== */
 .preloader {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: var(--dark);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-  transition: opacity 0.65s var(--ease-expo), visibility 0.65s ease;
+  pointer-events: auto;
+  overflow: hidden;
+  --emblem-w: 62px;
+  --emblem-h: 112px;
+}
+.preloader.is-opening {
+  pointer-events: none;
 }
 .preloader.is-done {
-  opacity: 0;
+  display: none;
   visibility: hidden;
   pointer-events: none;
 }
-.preloader__frame {
-  position: relative;
-  width: 140px;
-  height: 140px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.preloader__ring {
+.preloader__door {
   position: absolute;
-  inset: 0;
-  border: 1px solid rgba(246, 242, 234, 0.14);
-  transform: rotate(45deg);
-  animation: preRing 1.4s var(--ease-expo) forwards;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: var(--dark);
+  overflow: hidden;
+  will-change: transform;
+  transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
 }
-.preloader__ring--outer {
-  inset: -24px;
-  border-color: rgba(168, 138, 109, 0.22);
+.preloader__door--left {
+  left: 0;
+  border-right: 1px solid rgba(200, 178, 149, 0.16);
 }
+.preloader__door--right {
+  right: 0;
+  border-left: 1px solid rgba(200, 178, 149, 0.16);
+}
+.preloader.is-opening .preloader__door--left {
+  transform: translate3d(-100%, 0, 0);
+}
+.preloader.is-opening .preloader__door--right {
+  transform: translate3d(100%, 0, 0);
+}
+.preloader__half {
+  position: absolute;
+  top: 50%;
+  width: var(--emblem-w);
+  height: var(--emblem-h);
+  margin-top: calc(var(--emblem-h) * -0.5 - 14px);
+  display: block;
+  animation: preReveal 0.65s var(--ease-expo) forwards;
+}
+.preloader__half--left {
+  right: calc(var(--emblem-w) * -0.5);
+  clip-path: inset(0 50% 0 0);
+}
+.preloader__half--right {
+  left: calc(var(--emblem-w) * -0.5);
+  clip-path: inset(0 0 0 50%);
+}
+.preloader__half picture,
 .preloader__mark {
-  height: 62px;
-  width: auto;
-  animation: preReveal 0.8s var(--ease-expo) forwards;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.preloader__seam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 170px;
+  transform: translate(-50%, -56%) scaleY(0);
+  background: linear-gradient(to bottom, transparent, rgba(200, 178, 149, 0.55), transparent);
+  animation: preSeam 0.65s var(--ease-expo) forwards;
+  transition: opacity 0.28s ease;
+}
+.preloader.is-opening .preloader__seam {
+  opacity: 0;
 }
 .preloader__word {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 66px);
+  transform: translateX(-50%);
   font-size: 0.7rem;
   letter-spacing: 0.36em;
   text-transform: uppercase;
   color: var(--light-55);
+  white-space: nowrap;
+  animation: preReveal 0.7s var(--ease-expo) forwards;
+  transition: opacity 0.32s ease, transform 0.4s ease;
 }
-@keyframes preRing {
-  from { opacity: 0; transform: rotate(25deg) scale(0.86); }
-  to { opacity: 1; transform: rotate(45deg) scale(1); }
+.preloader.is-opening .preloader__word {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+}
+@keyframes preSeam {
+  from { opacity: 0; transform: translate(-50%, -56%) scaleY(0); }
+  to   { opacity: 1; transform: translate(-50%, -56%) scaleY(1); }
 }
 @keyframes preReveal {
-  from { opacity: 0; transform: translateY(10px) scale(0.94); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translateY(8px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preloader { display: none !important; }
 }
 
 /* Interactive Hero Slide Controls */

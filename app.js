@@ -11,17 +11,25 @@
 
   const isHu = document.documentElement.lang === 'hu';
 
-  // 0. Ceremonial Preloader (once per session, fast 750ms reveal)
+  // 0. Ceremonial Architectural Double-Door Preloader (Nami Emblem Parts Left & Right)
   const preloader = document.getElementById('preloader');
+  let preloaderOpenReady = Promise.resolve();
   if (preloader) {
     const seen = (() => { try { return sessionStorage.getItem('nami_pre'); } catch (_) { return null; } })();
-    if (seen) {
+    const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (seen || rm) {
       preloader.classList.add('is-done');
     } else {
-      window.setTimeout(() => {
-        preloader.classList.add('is-done');
-        try { sessionStorage.setItem('nami_pre', '1'); } catch (_) {}
-      }, 750);
+      preloaderOpenReady = new Promise((resolve) => {
+        window.setTimeout(() => {
+          preloader.classList.add('is-opening');
+          try { sessionStorage.setItem('nami_pre', '1'); } catch (_) {}
+          resolve();
+          window.setTimeout(() => {
+            preloader.classList.add('is-done');
+          }, 1120);
+        }, 650);
+      });
     }
   }
 
@@ -189,9 +197,12 @@
       };
 
       applyState(slideData[0], 0);
-      const firstReady = Promise.race([
-        Promise.all([decodeImg(slideData[0].finalEl), decodeImg(slideData[0].clay)]),
-        new Promise((r) => setTimeout(r, 450))
+      const firstReady = Promise.all([
+        preloaderOpenReady,
+        Promise.race([
+          Promise.all([decodeImg(slideData[0].finalEl), decodeImg(slideData[0].clay)]),
+          new Promise((r) => setTimeout(r, 450))
+        ])
       ]);
       firstReady.then(startLoop);
     } else {

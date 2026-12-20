@@ -272,7 +272,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=25" />
+  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=26" />
   <script type="application/ld+json">
 {json_ld}
   </script>
@@ -388,7 +388,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
     <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="{'Következő kép' if is_hu else 'Next'}">›</button>
   </div>
 
-  <script src="/app.min.js?v=17" defer></script>
+  <script src="/app.min.js?v=18" defer></script>
   {extra_scripts}
 </body>
 </html>'''
@@ -436,13 +436,19 @@ def page_home(lang):
     )
 
     body = f'''
-    <!-- Ceremonial Preloader (Official 3.png Emblem — Once Per Session) -->
+    <!-- Ceremonial Architectural Double-Door Preloader (Nami Emblem Parts Left & Right) -->
     <div class="preloader" id="preloader" aria-hidden="true">
-      <div class="preloader__frame">
-        <div class="preloader__ring"></div>
-        <div class="preloader__ring preloader__ring--outer"></div>
-        <img src="/assets/brand/logo-mark-light.png" alt="Nami Home" class="preloader__mark" />
+      <div class="preloader__door preloader__door--left">
+        <span class="preloader__half preloader__half--left">
+          <img src="/assets/brand/logo-mark-light.png" alt="Nami Home" class="preloader__mark" fetchpriority="high" decoding="sync" />
+        </span>
       </div>
+      <div class="preloader__door preloader__door--right">
+        <span class="preloader__half preloader__half--right">
+          <img src="/assets/brand/logo-mark-light.png" alt="" class="preloader__mark" fetchpriority="high" decoding="sync" />
+        </span>
+      </div>
+      <div class="preloader__seam"></div>
       <span class="preloader__word">NAMI HOME DESIGN</span>
     </div>
 
