@@ -431,23 +431,77 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   inset: 0;
   z-index: 0;
+  perspective: 1050px;
+  perspective-origin: 50% 48%;
 }
 
 .hero-slide {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transform: scale(1.06);
-  transition: opacity 1.3s ease-in-out, transform 6.5s ease-out;
-  will-change: opacity, transform;
+  transition: opacity 1.35s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity;
+  background: transparent;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.hero-slide.is-leaving {
+  opacity: 0;
+  z-index: 1;
 }
 
 .hero-slide.is-active {
-  opacity: 0.94;
-  transform: scale(1);
+  opacity: 1;
+  z-index: 2;
 }
 
-.hero-slide.is-active img {
+.hero-slide__stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.hero-slide.is-active[data-cam="a"] .hero-slide__stage,
+.hero-slide.is-leaving[data-cam="a"] .hero-slide__stage {
+  animation: heroCamA 8.8s cubic-bezier(0.22, 0.55, 0.32, 1) forwards;
+}
+
+.hero-slide.is-active[data-cam="b"] .hero-slide__stage,
+.hero-slide.is-leaving[data-cam="b"] .hero-slide__stage {
+  animation: heroCamB 8.8s cubic-bezier(0.22, 0.55, 0.32, 1) forwards;
+}
+
+@keyframes heroCamA {
+  0%   { transform: scale(1.20) rotateY(-4.6deg) rotateX(1.1deg) translate3d(2.8%, 0.7%, 0); }
+  100% { transform: scale(1.12) rotateY(4.0deg)  rotateX(-0.8deg) translate3d(-2.6%, -0.6%, 0); }
+}
+
+@keyframes heroCamB {
+  0%   { transform: scale(1.20) rotateY(4.6deg)  rotateX(-0.8deg) translate3d(-2.8%, -0.6%, 0); }
+  100% { transform: scale(1.12) rotateY(-4.0deg) rotateX(1.0deg)  translate3d(2.6%, 0.7%, 0); }
+}
+
+.hero-slide img,
+.hero-slide__stage > picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero-slide img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Non-drafting hero (e.g. /projects/ single-image hero) keeps subtle zoom */
+.hero-cinema:not(.hero-cinema--drafting) .hero-slide.is-active img {
   animation: heroDrift 8s ease-out forwards;
 }
 
@@ -456,10 +510,79 @@ a { color: inherit; text-decoration: none; }
   100% { transform: scale(1); }
 }
 
-.hero-slide img {
+.hero-draft-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(200, 178, 149, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 178, 149, 0.045) 1px, transparent 1px),
+    linear-gradient(to right, rgba(200, 178, 149, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 178, 149, 0.085) 1px, transparent 1px);
+  background-size: 36px 36px, 36px 36px, 180px 180px, 180px 180px;
+  opacity: 0.55;
+  transition: opacity 0.6s ease;
+}
+
+.hero-layer {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  pointer-events: none;
+  will-change: opacity, filter;
+}
+
+/* First <picture> = clay, second <picture> = final render */
+.hero-slide__stage > picture:nth-of-type(1) { z-index: 1; transform: translateZ(0px); }
+.hero-slide__stage > picture:nth-of-type(2) { z-index: 2; transform: translateZ(0px); }
+
+.hero-layer--clay {
+  z-index: 1;
+  opacity: 0;
+  filter: grayscale(1) contrast(0.76) brightness(0.86) sepia(0.14);
+}
+.hero-layer--final {
+  z-index: 2;
+  opacity: 0;
+}
+.hero-layer--sketch {
+  z-index: 3;
+  opacity: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform: translateZ(26px) scale(0.976);
+}
+
+.hero-layer--sketch path,
+.hero-layer--sketch line,
+.hero-layer--sketch ellipse,
+.hero-layer--sketch rect {
+  fill: none;
+  stroke: #e4d8c6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+.hero-layer--sketch .g-shell *  { stroke-width: 0.9; opacity: 0.45; }
+.hero-layer--sketch .g-arch *   { stroke-width: 1.45; opacity: 0.88; }
+.hero-layer--sketch .g-detail * { stroke-width: 1.15; opacity: 0.78; stroke: #d4bfa2; }
+.hero-layer--sketch .g-dims *   { stroke-width: 0.9; opacity: 0.62; stroke: #b89b76; }
+.hero-layer--sketch .cad-labels {
+  opacity: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  fill: #c8b295;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide.is-active .hero-slide__stage { animation: none !important; transform: none !important; }
+  .hero-layer--final { opacity: 1 !important; filter: none !important; }
+  .hero-layer--clay, .hero-layer--sketch, .hero-draft-grid { opacity: 0 !important; }
 }
 
 .hero-vignette {

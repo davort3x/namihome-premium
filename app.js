@@ -40,18 +40,82 @@
     onScroll();
   }
 
-  // 2. Interactive 100vh Cinematic Hero Slideshow with 01/04 Controls
+  // 2. Interactive 100vh SketchUp Lines -> Clay -> Render 3D Orbit Hero Slideshow
   const slides = Array.from(document.querySelectorAll('.hero-slide'));
   const dots = Array.from(document.querySelectorAll('.hero-dot'));
   const cornerLabel = document.getElementById('heroSlideLabel');
   const heroCount = document.getElementById('heroCount');
+  const heroSection = document.querySelector('.hero-cinema--drafting');
+  const draftGrid = document.querySelector('.hero-draft-grid');
+
   if (slides.length > 1) {
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ANIM_MS = 5200;
+    const HOLD_MS = 2400;
     let idx = 0;
+    let progress = 0;
+    let holdElapsed = 0;
+    let lastTs = null;
     let timer = null;
+
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const easeOut = (t) => 1 - Math.pow(1 - clamp01(t), 3);
+    const easeInOut = (t) => { t = clamp01(t); return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+
+    const slideData = slides.map((slide) => ({
+      el: slide,
+      stage: slide.querySelector('.hero-slide__stage'),
+      clay: slide.querySelector('.hero-layer--clay'),
+      finalEl: slide.querySelector('.hero-layer--final'),
+      sketch: slide.querySelector('.hero-layer--sketch'),
+      shell: Array.from(slide.querySelectorAll('.g-shell *')),
+      arch: Array.from(slide.querySelectorAll('.g-arch *')),
+      detail: Array.from(slide.querySelectorAll('.g-detail *')),
+      dims: Array.from(slide.querySelectorAll('.g-dims *')),
+      labels: slide.querySelector('.cad-labels'),
+    }));
+
+    const setGroupOffset = (els, p) => {
+      const off = (1 - easeOut(p)).toFixed(4);
+      for (let i = 0; i < els.length; i++) els[i].style.strokeDashoffset = off;
+    };
+
+    const applyState = (d, p) => {
+      if (!d.sketch || !d.finalEl) return;
+      setGroupOffset(d.shell,  p / 0.22);
+      setGroupOffset(d.arch,   (p - 0.12) / 0.24);
+      setGroupOffset(d.detail, (p - 0.24) / 0.24);
+      setGroupOffset(d.dims,   (p - 0.30) / 0.20);
+
+      const sketchOut = 1 - easeInOut((p - 0.64) / 0.30);
+      d.sketch.style.opacity = sketchOut.toFixed(3);
+      if (d.labels) d.labels.style.opacity = (easeInOut((p - 0.34) / 0.14) * sketchOut).toFixed(3);
+
+      const clayIn = easeInOut((p - 0.44) / 0.24);
+      const clayOut = 1 - easeInOut((p - 0.72) / 0.26);
+      if (d.clay) d.clay.style.opacity = (clayIn * 0.85 * Math.max(0.2, clayOut)).toFixed(3);
+
+      const finalIn = easeInOut((p - 0.60) / 0.36);
+      d.finalEl.style.opacity = finalIn.toFixed(3);
+      d.finalEl.style.filter = finalIn >= 0.99
+        ? 'none'
+        : `saturate(${(0.18 + 0.82 * finalIn).toFixed(2)}) brightness(${(0.92 + 0.08 * finalIn).toFixed(2)})`;
+
+      if (draftGrid) draftGrid.style.opacity = (0.55 * (1 - finalIn)).toFixed(3);
+    };
+
+    let leaveTimer = null;
     const goTo = (next) => {
-      slides[idx].classList.remove('is-active');
-      if (dots[idx]) dots[idx].classList.remove('is-active');
-      idx = (next + slides.length) % slides.length;
+      const prevIdx = idx;
+      const nextIdx = (next + slides.length) % slides.length;
+      if (prevIdx === nextIdx) return;
+
+      slides.forEach((s) => s.classList.remove('is-leaving'));
+      slides[prevIdx].classList.remove('is-active');
+      slides[prevIdx].classList.add('is-leaving');
+      if (dots[prevIdx]) dots[prevIdx].classList.remove('is-active');
+
+      idx = nextIdx;
       slides[idx].classList.add('is-active');
       if (dots[idx]) dots[idx].classList.add('is-active');
       if (cornerLabel && slides[idx].dataset.slideTitle) {
@@ -60,13 +124,52 @@
       if (heroCount) {
         heroCount.textContent = `0${idx + 1} / 0${slides.length}`;
       }
+      if (leaveTimer) clearTimeout(leaveTimer);
+      leaveTimer = setTimeout(() => {
+        slides[prevIdx].classList.remove('is-leaving');
+      }, 1450);
+
+      if (heroSection && !reducedMotion) {
+        const d = slideData[idx];
+        if (d.stage) {
+          d.stage.style.animation = 'none';
+          void d.stage.offsetWidth;
+          d.stage.style.animation = '';
+        }
+        progress = 0;
+        holdElapsed = 0;
+        lastTs = null;
+        applyState(d, 0);
+      }
     };
-    const resetTimer = () => {
-      if (timer) clearInterval(timer);
+
+    dots.forEach((d, i) => d.addEventListener('click', () => {
+      goTo(i);
+      if (!heroSection || reducedMotion) {
+        if (timer) clearInterval(timer);
+        timer = setInterval(() => goTo(idx + 1), 4000);
+      }
+    }));
+
+    if (heroSection && !reducedMotion) {
+      applyState(slideData[0], 0);
+      const tick = (ts) => {
+        if (lastTs === null) lastTs = ts;
+        const dt = Math.min(50, ts - lastTs);
+        lastTs = ts;
+        if (progress < 1) {
+          progress = clamp01(progress + dt / ANIM_MS);
+          applyState(slideData[idx], progress);
+        } else {
+          holdElapsed += dt;
+          if (holdElapsed >= HOLD_MS) goTo(idx + 1);
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    } else {
       timer = setInterval(() => goTo(idx + 1), 4000);
-    };
-    dots.forEach((d, i) => d.addEventListener('click', () => { goTo(i); resetTimer(); }));
-    resetTimer();
+    }
   }
 
   // 3. Gentle Scroll Reveals (content always remains in DOM for SEO/AI crawlers)
