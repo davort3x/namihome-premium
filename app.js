@@ -429,8 +429,8 @@
     });
   }
 
-  // 8. GDPR Cookie Consent + GA4 & Meta Pixel (Strict Consent-First Loading)
-  // Replace these two IDs with your live GA4 Measurement ID & Meta Pixel ID when going live on namihome.design
+  // 8. GDPR Cookie Consent + GTM / GA4 & Meta Pixel (Strict Consent-First Loading)
+  const NAMI_GTM_ID = window.NAMI_GTM_ID || 'GTM-N4RHH277';
   const NAMI_GA4_ID = window.NAMI_GA4_ID || 'G-XXXXXXXXXX';
   const NAMI_META_PIXEL_ID = window.NAMI_META_PIXEL_ID || '000000000000000';
   let analyticsLoaded = false;
@@ -438,18 +438,29 @@
   function initAnalytics() {
     if (analyticsLoaded) return;
     analyticsLoaded = true;
-    // GA4
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== 'function') {
+      window.gtag = function () { window.dataLayer.push(arguments); };
+    }
+    // Google Tag Manager (GTM-N4RHH277)
+    if (NAMI_GTM_ID && !NAMI_GTM_ID.includes('XXXX')) {
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      window.gtag('js', new Date());
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(NAMI_GTM_ID)}`;
+      document.head.appendChild(s);
+    }
+    // Optional direct GA4 (if configured outside GTM)
     if (NAMI_GA4_ID && !NAMI_GA4_ID.includes('XXXX')) {
       const s = document.createElement('script');
       s.async = true;
       s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(NAMI_GA4_ID)}`;
       document.head.appendChild(s);
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { window.dataLayer.push(arguments); };
       window.gtag('js', new Date());
       window.gtag('config', NAMI_GA4_ID, { anonymize_ip: true });
     }
-    // Meta Pixel
+    // Optional Meta Pixel (if configured outside GTM)
     if (NAMI_META_PIXEL_ID && !/^0+$/.test(NAMI_META_PIXEL_ID)) {
       !(function (f, b, e, v, n, t, s) {
         if (f.fbq) return;
@@ -467,6 +478,9 @@
     const p = Object.assign({ page: window.location.pathname, lang: isHu ? 'hu' : 'en' }, params || {});
     const consent = (() => { try { return localStorage.getItem('nami_cookie_consent'); } catch (_) { return null; } })();
     if (consent !== 'granted') return;
+    if (Array.isArray(window.dataLayer)) {
+      window.dataLayer.push(Object.assign({ event: eventName }, p));
+    }
     if (typeof window.gtag === 'function') window.gtag('event', eventName, p);
     if (typeof window.fbq === 'function') {
       if (eventName === 'waitlist_submit' || eventName === 'contact_submit') window.fbq('track', 'Lead', p);
@@ -484,12 +498,12 @@
     bar.setAttribute('role', 'dialog');
     bar.setAttribute('aria-label', isHu ? 'Süti beállítások' : 'Cookie preferences');
     bar.innerHTML = isHu
-      ? `<p class="cookie-bar__text">A weboldal sütiket használ a látogatottság mérésére (GA4, Meta Pixel), csak hozzájárulásoddal. <a href="${privacyUrl}" style="color:#b5987a; text-decoration:underline; text-underline-offset:3px;">Adatkezelési tájékoztató</a></p>
+      ? `<p class="cookie-bar__text">A weboldal opcionális analitikai sütiket használ (Google Tag Manager / GA4), csak hozzájárulásoddal. <a href="${privacyUrl}" style="color:#b5987a; text-decoration:underline; text-underline-offset:3px;">Adatkezelési tájékoztató</a></p>
          <div class="cookie-bar__actions">
            <button type="button" id="ckReject" class="btn btn--outline-white btn--sm" style="padding:0.55rem 0.95rem; font-size:0.64rem;">Csak szükségesek</button>
            <button type="button" id="ckAccept" class="btn btn--sand btn--sm" style="padding:0.55rem 1.05rem; font-size:0.64rem;">Elfogadom</button>
          </div>`
-      : `<p class="cookie-bar__text">We use optional analytics cookies (GA4, Meta Pixel) strictly with your consent. <a href="${privacyUrl}" style="color:#b5987a; text-decoration:underline; text-underline-offset:3px;">Privacy Policy</a></p>
+      : `<p class="cookie-bar__text">We use optional analytics cookies (Google Tag Manager / GA4) strictly with your consent. <a href="${privacyUrl}" style="color:#b5987a; text-decoration:underline; text-underline-offset:3px;">Privacy Policy</a></p>
          <div class="cookie-bar__actions">
            <button type="button" id="ckReject" class="btn btn--outline-white btn--sm" style="padding:0.55rem 0.95rem; font-size:0.64rem;">Essential Only</button>
            <button type="button" id="ckAccept" class="btn btn--sand btn--sm" style="padding:0.55rem 1.05rem; font-size:0.64rem;">Accept</button>
@@ -508,6 +522,7 @@
 
   // Show GDPR Cookie Banner only when a real analytics ID is configured (skip inside partner iframes)
   const hasRealAnalytics =
+    (NAMI_GTM_ID && !NAMI_GTM_ID.includes('XXXX')) ||
     (NAMI_GA4_ID && !NAMI_GA4_ID.includes('XXXX')) ||
     (NAMI_META_PIXEL_ID && !/^0+$/.test(NAMI_META_PIXEL_ID));
   const inIframe = (() => { try { return window.self !== window.top; } catch (_) { return true; } })();
