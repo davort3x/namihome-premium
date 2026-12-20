@@ -273,6 +273,20 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
   {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=26" />
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){{dataLayer.push(arguments);}}
+    gtag('consent', 'default', {{
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      wait_for_update: 500
+    }});
+    gtag('js', new Date());
+    dataLayer.push({{'gtm.start': new Date().getTime(), event: 'gtm.js'}});
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PPBFZ5LK"></script>
   <script type="application/ld+json">
 {json_ld}
   </script>
@@ -388,7 +402,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
     <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="{'Következő kép' if is_hu else 'Next'}">›</button>
   </div>
 
-  <script src="/app.min.js?v=20" defer></script>
+  <script src="/app.min.js?v=21" defer></script>
   {extra_scripts}
 </body>
 </html>'''

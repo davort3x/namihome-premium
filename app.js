@@ -429,8 +429,8 @@
     });
   }
 
-  // 8. GDPR Cookie Consent + GTM / GA4 & Meta Pixel (Strict Consent-First Loading)
-  const NAMI_GTM_ID = window.NAMI_GTM_ID || 'GTM-N4RHH277';
+  // 8. GDPR Cookie Consent + GTM Consent Mode v2 (GTM-PPBFZ5LK loaded in <head> with default denied)
+  const NAMI_GTM_ID = window.NAMI_GTM_ID || 'GTM-PPBFZ5LK';
   const NAMI_GA4_ID = window.NAMI_GA4_ID || 'G-XXXXXXXXXX';
   const NAMI_META_PIXEL_ID = window.NAMI_META_PIXEL_ID || '000000000000000';
   let analyticsLoaded = false;
@@ -442,15 +442,14 @@
     if (typeof window.gtag !== 'function') {
       window.gtag = function () { window.dataLayer.push(arguments); };
     }
-    // Google Tag Manager (GTM-N4RHH277)
-    if (NAMI_GTM_ID && !NAMI_GTM_ID.includes('XXXX')) {
-      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-      window.gtag('js', new Date());
-      const s = document.createElement('script');
-      s.async = true;
-      s.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(NAMI_GTM_ID)}`;
-      document.head.appendChild(s);
-    }
+    // Grant Consent Mode v2 for GTM-PPBFZ5LK (already loaded in <head>)
+    window.gtag('consent', 'update', {
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'granted',
+      analytics_storage: 'granted'
+    });
+    window.dataLayer.push({ event: 'nami_consent_granted' });
     // Optional direct GA4 (if configured outside GTM)
     if (NAMI_GA4_ID && !NAMI_GA4_ID.includes('XXXX')) {
       const s = document.createElement('script');
