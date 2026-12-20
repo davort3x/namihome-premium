@@ -429,9 +429,8 @@
     });
   }
 
-  // 8. GDPR Cookie Consent + GTM Consent Mode v2 (GTM-5SL4BLJM loaded in <head> with default denied)
-  const NAMI_GTM_ID = window.NAMI_GTM_ID || 'GTM-5SL4BLJM';
-  const NAMI_GA4_ID = window.NAMI_GA4_ID || 'G-XXXXXXXXXX';
+  // 8. GDPR Cookie Consent + GA4 Consent Mode v2 (G-CKWW4WPLB7 loaded in <head> with default denied)
+  const NAMI_GA4_ID = window.NAMI_GA4_ID || 'G-CKWW4WPLB7';
   const NAMI_META_PIXEL_ID = window.NAMI_META_PIXEL_ID || '000000000000000';
   let analyticsLoaded = false;
 
@@ -442,24 +441,14 @@
     if (typeof window.gtag !== 'function') {
       window.gtag = function () { window.dataLayer.push(arguments); };
     }
-    // Grant Consent Mode v2 for GTM-PPBFZ5LK (already loaded in <head>)
+    // Grant Consent Mode v2 for GA4 G-CKWW4WPLB7 (already loaded in <head>)
     window.gtag('consent', 'update', {
       ad_storage: 'granted',
       ad_user_data: 'granted',
       ad_personalization: 'granted',
       analytics_storage: 'granted'
     });
-    window.dataLayer.push({ event: 'nami_consent_granted' });
-    // Optional direct GA4 (if configured outside GTM)
-    if (NAMI_GA4_ID && !NAMI_GA4_ID.includes('XXXX')) {
-      const s = document.createElement('script');
-      s.async = true;
-      s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(NAMI_GA4_ID)}`;
-      document.head.appendChild(s);
-      window.gtag('js', new Date());
-      window.gtag('config', NAMI_GA4_ID, { anonymize_ip: true });
-    }
-    // Optional Meta Pixel (if configured outside GTM)
+    // Optional Meta Pixel (if configured later)
     if (NAMI_META_PIXEL_ID && !/^0+$/.test(NAMI_META_PIXEL_ID)) {
       !(function (f, b, e, v, n, t, s) {
         if (f.fbq) return;
@@ -497,12 +486,12 @@
     bar.setAttribute('role', 'dialog');
     bar.setAttribute('aria-label', isHu ? 'Süti beállítások' : 'Cookie preferences');
     bar.innerHTML = isHu
-      ? `<p class="cookie-bar__text">A weboldal opcionális analitikai sütiket használ (Google Tag Manager / GA4), csak hozzájárulásoddal. <a href="${privacyUrl}" style="color:#b5987a; text-decoration:underline; text-underline-offset:3px;">Adatkezelési tájékoztató</a></p>
+      ? `<p class="cookie-bar__text">A weboldal opcionális analitikai sütiket használ (Google Analytics), csak hozzájárulásoddal. <a href="${privacyUrl}" style="color:#b5987a; text-decoration:underline; text-underline-offset:3px;">Adatkezelési tájékoztató</a></p>
          <div class="cookie-bar__actions">
            <button type="button" id="ckReject" class="btn btn--outline-white btn--sm" style="padding:0.55rem 0.95rem; font-size:0.64rem;">Csak szükségesek</button>
            <button type="button" id="ckAccept" class="btn btn--sand btn--sm" style="padding:0.55rem 1.05rem; font-size:0.64rem;">Elfogadom</button>
          </div>`
-      : `<p class="cookie-bar__text">We use optional analytics cookies (Google Tag Manager / GA4) strictly with your consent. <a href="${privacyUrl}" style="color:#b5987a; text-decoration:underline; text-underline-offset:3px;">Privacy Policy</a></p>
+      : `<p class="cookie-bar__text">We use optional analytics cookies (Google Analytics) strictly with your consent. <a href="${privacyUrl}" style="color:#b5987a; text-decoration:underline; text-underline-offset:3px;">Privacy Policy</a></p>
          <div class="cookie-bar__actions">
            <button type="button" id="ckReject" class="btn btn--outline-white btn--sm" style="padding:0.55rem 0.95rem; font-size:0.64rem;">Essential Only</button>
            <button type="button" id="ckAccept" class="btn btn--sand btn--sm" style="padding:0.55rem 1.05rem; font-size:0.64rem;">Accept</button>
@@ -521,7 +510,6 @@
 
   // Show GDPR Cookie Banner only when a real analytics ID is configured (skip inside partner iframes)
   const hasRealAnalytics =
-    (NAMI_GTM_ID && !NAMI_GTM_ID.includes('XXXX')) ||
     (NAMI_GA4_ID && !NAMI_GA4_ID.includes('XXXX')) ||
     (NAMI_META_PIXEL_ID && !/^0+$/.test(NAMI_META_PIXEL_ID));
   const inIframe = (() => { try { return window.self !== window.top; } catch (_) { return true; } })();
