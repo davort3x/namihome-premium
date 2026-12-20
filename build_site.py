@@ -124,6 +124,32 @@ FAQ_HU = [
 ]
 
 
+GOOGLE_REVIEWS_URL = "https://share.google/bmUVHpj2d66oqykCl"
+
+CLIENT_REVIEWS = [
+    {
+        "author": "Dorka Fügedi",
+        "hu": "Nagyon elégedett vagyok a Nami Home munkájával! Már az első egyeztetéstől kezdve segítőkészek, figyelmesek és profik voltak. Minden részletre odafigyeltek, az elképzeléseimet maximálisan figyelembe vették, és rengeteg hasznos ötletet is kaptam tőlük. A végeredmény gyönyörű, igényes és praktikus lett. Jó szívvel ajánlom mindenkinek, aki megbízható belsőépítészt keres!",
+        "en": "I am thrilled with Nami Home’s work. From the very first consultation they were helpful, attentive, and professional. They paid attention to every detail, fully respected my vision, and brought so many useful ideas. The final result is beautiful, refined, and practical. I wholeheartedly recommend them to anyone looking for a reliable interior designer."
+    },
+    {
+        "author": "Zsófia Nyitrai",
+        "hu": "Nagyon örülök, hogy őt választottam. Végig kedves, türelmes és figyelmes volt, mindig meghallgatta az elképzeléseimet, és rengeteg remek ötlettel segített. Fantasztikus ízlése van, olyan otthont tervezett, ami nemcsak gyönyörű, hanem igazán tükrözi a személyiségünket is. Jó szívvel ajánlom mindenkinek!",
+        "en": "I am so glad I chose her. Throughout the entire process she was kind, patient, and attentive, always listening to my ideas and offering wonderful suggestions. She has fantastic taste and designed a home that is not only beautiful, but truly reflects our personality. I warmly recommend her to everyone."
+    },
+    {
+        "author": "Szonja Sziklási",
+        "hu": "Nagyon jó volt együtt dolgozni, együtt megálmodni a terveimet. Tele van új ötlettel, amik nekem eszembe se jutottak. Szívből ajánlom mindenkinek, aki egy klassz, stílusos és nem tucat házat szeretne. Nem mellesleg nagyon hamar elkészültek a tervek, mert ahogy ő is mondta, ilyenkor csak „rám” koncentrál.",
+        "en": "It was a joy working together and shaping my plans side by side. She is full of fresh ideas that would never have occurred to me. I wholeheartedly recommend her to anyone who wants a stylish, one-of-a-kind home rather than something cookie-cutter. The plans were also delivered remarkably quickly, because—just as she promised—she focused solely on my project."
+    },
+    {
+        "author": "Zsófi Bíró",
+        "hu": "Csak ajánlani tudom! Nagyon kreatív, igényes és figyelmes belsőépítész, aki valóban odafigyel az ügyfelei elképzeléseire. Gyönyörű, harmonikus tereket alkot, a közös munka pedig végig gördülékeny és kellemes. Szívből ajánlom mindenkinek!",
+        "en": "I cannot recommend her enough! A deeply creative, meticulous, and attentive interior designer who truly listens to her clients’ vision. She creates beautiful, harmonious spaces, and working together was seamless and pleasant from start to finish."
+    },
+]
+
+
 def base_graph(lang):
     is_hu = lang == 'hu'
     return [
@@ -154,7 +180,8 @@ def base_graph(lang):
                 "https://www.facebook.com/p/NAMI-Home-Design-61589428475579/",
                 "https://www.linkedin.com/in/namihome",
                 "https://www.pinterest.com/namihomedesign",
-                "https://namihome.hu/"
+                "https://namihome.hu/",
+                GOOGLE_REVIEWS_URL
             ]
         },
         {
@@ -167,7 +194,23 @@ def base_graph(lang):
             "telephone": "+36-70-232-9444",
             "priceRange": "$$$",
             "address": {"@type": "PostalAddress", "addressLocality": "Budapest", "addressCountry": "HU"},
-            "areaServed": {"@type": "Country", "name": "Hungary"}
+            "areaServed": {"@type": "Country", "name": "Hungary"},
+            "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "5.0",
+                "reviewCount": str(len(CLIENT_REVIEWS)),
+                "bestRating": "5",
+                "worstRating": "1"
+            },
+            "review": [
+                {
+                    "@type": "Review",
+                    "author": {"@type": "Person", "name": r["author"]},
+                    "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5", "worstRating": "1"},
+                    "reviewBody": r["hu"] if is_hu else r["en"]
+                }
+                for r in CLIENT_REVIEWS
+            ]
         },
         {
             "@type": "Service",
@@ -272,7 +315,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=26" />
+  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=27" />
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
@@ -406,6 +449,42 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   {extra_scripts}
 </body>
 </html>'''
+
+
+def reviews_band(is_hu):
+    stars_label = '5 csillag az 5-ből' if is_hu else '5 out of 5 stars'
+    source_label = 'Google · 5.0' if is_hu else 'Google · Translated'
+    cards = []
+    for r in CLIENT_REVIEWS:
+        quote = r['hu'] if is_hu else r['en']
+        cards.append(f'''
+          <article class="review-card">
+            <div>
+              <p class="review-card__stars" aria-label="{stars_label}">★★★★★</p>
+              <blockquote class="review-card__quote">“{quote}”</blockquote>
+            </div>
+            <div class="review-card__meta">
+              <p class="review-card__author">{r['author']}</p>
+              <span class="review-card__source">{source_label}</span>
+            </div>
+          </article>''')
+    cards_html = "".join(cards)
+    return f'''
+    <!-- 6. Quiet-Luxury Verified Google Client Reviews -->
+    <section class="band-dark reveal" aria-label="{'Ügyfeleink értékelései' if is_hu else 'Client Reviews'}" style="border-bottom:1px solid var(--rule-dark);">
+      <div class="wrap">
+        <div class="reviews-head">
+          <div>
+            <p class="label-caps" style="margin-bottom:0.85rem;">{'Google Értékelések · 5.0 ★' if is_hu else 'Google Reviews · 5.0 ★'}</p>
+            <h2 class="display-md">{'Ügyfeleink mondták.' if is_hu else 'Client words.'}</h2>
+          </div>
+          <a href="{GOOGLE_REVIEWS_URL}" target="_blank" rel="noopener noreferrer" class="btn btn--outline-white">{'Google profil megtekintése' if is_hu else 'Read on Google'}</a>
+        </div>
+        <div class="reviews-grid">
+          {cards_html}
+        </div>
+      </div>
+    </section>'''
 
 
 def closing_cta_band(is_hu):
@@ -820,6 +899,8 @@ def page_home(lang):
         </div>
       </div>
     </section>
+
+    {reviews_band(is_hu)}
 
     {closing_cta_band(is_hu)}
     '''
@@ -2249,7 +2330,7 @@ def page_404():
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.min.css?v=26" />
+  <link rel="stylesheet" href="/styles.min.css?v=27" />
 </head>
 <body style="background:var(--dark); color:var(--paper-pure); min-height:100vh; display:flex; flex-direction:column;">
   <header class="site-header is-solid">
