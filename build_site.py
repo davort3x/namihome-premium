@@ -388,7 +388,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
     <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="{'Következő kép' if is_hu else 'Next'}">›</button>
   </div>
 
-  <script src="/app.min.js?v=18" defer></script>
+  <script src="/app.min.js?v=19" defer></script>
   {extra_scripts}
 </body>
 </html>'''
@@ -1047,7 +1047,11 @@ def page_services(lang):
         }
     ]
     title = "Szolgáltatások — Belsőépítészet & Kivitelezés | Nami Home" if is_hu else "Services — Interior Design & Turnkey Build | Nami Home"
-    desc = COVERAGE[lang]
+    desc = (
+        "Kulcsrakész belsőépítészet és egyedi konyhák Magyarországon, valamint távoli belsőépítészeti tervezés és 1:1 VR bejárás a világ bármely pontjára."
+        if is_hu else
+        "Turnkey interior design, renovations, and bespoke kitchens in Hungary, plus remote interior design and 1:1 VR walkthroughs for residences worldwide."
+    )
     return render_shell('services', lang, title, desc, body, extra_graph=services_graph, solid_header=True, og_image='/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg')
 
 
@@ -2218,6 +2222,82 @@ def write_page(url_path, html, base=''):
     target.write_text(apply_base_path(html, base), encoding='utf-8')
 
 
+def page_404():
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | Nami Home</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#11100e" />
+  <link rel="icon" type="image/png" href="/assets/brand/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.min.css?v=26" />
+</head>
+<body style="background:var(--dark); color:var(--paper-pure); min-height:100vh; display:flex; flex-direction:column;">
+  <header class="site-header is-solid">
+    <div class="header-inner">
+      <a href="/" class="brand-logo" id="nfBrand" aria-label="Nami Home">
+        <img src="/assets/brand/logo-horizontal-light.png" alt="Nami Home Design" width="175" height="44" />
+      </a>
+      <div class="header-right">
+        <div class="lang-switch" aria-label="Language">
+          <a href="/hu/" id="nfHu">HU</a>
+          <span class="lang-switch__sep">|</span>
+          <a href="/" id="nfEn">EN</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main style="flex:1; display:flex; align-items:center; justify-content:center; padding:8rem 1.5rem 5rem; text-align:center;">
+    <div style="max-width:38rem; width:100%;">
+      <img src="/assets/brand/logo-mark-light.png" alt="Nami Home" width="42" height="76" style="margin:0 auto 2rem; height:58px; width:auto; opacity:0.88;" />
+      <p class="label-caps" style="justify-content:center; color:#b5987a; margin-bottom:1.1rem;" id="nfKicker">404 · Page Not Found</p>
+      <h1 class="display-md" style="color:var(--paper-pure);" id="nfTitle">This space hasn’t been built yet.</h1>
+      <p style="margin-top:1.15rem; color:var(--light-75); font-size:0.98rem; line-height:1.75;" id="nfCopy">
+        The address you followed may have moved or no longer exists. Explore our projects, services, or return to the homepage.
+      </p>
+      <div class="btn-pair btn-pair--center" style="margin-top:2.4rem;">
+        <a href="/" class="btn btn--white" id="nfHome">Back to Home</a>
+        <a href="/projects/" class="btn btn--outline-white" id="nfProj">View Projects</a>
+      </div>
+      <p style="margin-top:1.75rem; font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--light-55);">
+        <a href="/calculator/" id="nfCalc" style="text-decoration:underline; text-underline-offset:4px;">Material Calculator</a>
+        &nbsp;·&nbsp;
+        <a href="/contact/" id="nfContact" style="text-decoration:underline; text-underline-offset:4px;">Contact Studio</a>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    (function () {{
+      var p = window.location.pathname || '';
+      var hu = p.indexOf('/hu') === 0 || (navigator.language || '').toLowerCase().indexOf('hu') === 0;
+      if (hu) {{
+        document.documentElement.lang = 'hu';
+        document.title = '404 — Az oldal nem található | Nami Home';
+        document.getElementById('nfBrand').href = '/hu/';
+        document.getElementById('nfHu').className = 'is-active';
+        document.getElementById('nfKicker').textContent = '404 · Az oldal nem található';
+        document.getElementById('nfTitle').textContent = 'Ez a tér még nem épült meg.';
+        document.getElementById('nfCopy').textContent = 'A keresett oldal áthelyezésre került vagy már nem létezik. Nézd meg referenciáinkat, vagy térj vissza a kezdőlapra.';
+        var h = document.getElementById('nfHome'); h.href = '/hu/'; h.textContent = 'Vissza a kezdőlapra';
+        var pr = document.getElementById('nfProj'); pr.href = '/hu/projektek/'; pr.textContent = 'Munkáink';
+        var c = document.getElementById('nfCalc'); c.href = '/hu/anyagkalkulator/'; c.textContent = 'Anyagkalkulátor';
+        var ct = document.getElementById('nfContact'); ct.href = '/hu/kapcsolat/'; ct.textContent = 'Kapcsolat';
+      }} else {{
+        document.getElementById('nfEn').className = 'is-active';
+      }}
+    }})();
+  </script>
+</body>
+</html>'''
+
+
 def main():
     import sys
     base = ''
@@ -2230,7 +2310,8 @@ def main():
         write_page(en_p, BUILDERS[key]('en'), base=base)
         write_page(hu_p, BUILDERS[key]('hu'), base=base)
     write_page('/hu/kurzus/', page_kurzus_hu(), base=base)
-    print(f'Rebuilt & minified all {len(ROUTES) * 2 + 1} pages ({len(ROUTES)} EN + {len(ROUTES) + 1} HU, base="{base or "/"}")!')
+    (ROOT / '404.html').write_text(apply_base_path(optimize_images_in_html(page_404()), base), encoding='utf-8')
+    print(f'Rebuilt & minified all {len(ROUTES) * 2 + 1} pages + 404.html ({len(ROUTES)} EN + {len(ROUTES) + 1} HU, base="{base or "/"}")!')
 
 
 if __name__ == '__main__':

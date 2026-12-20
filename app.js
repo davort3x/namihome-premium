@@ -506,13 +506,18 @@
     });
   }
 
-  // Show GDPR Cookie Banner if not yet decided (skip inside partner iframes)
+  // Show GDPR Cookie Banner only when a real analytics ID is configured (skip inside partner iframes)
+  const hasRealAnalytics =
+    (NAMI_GA4_ID && !NAMI_GA4_ID.includes('XXXX')) ||
+    (NAMI_META_PIXEL_ID && !/^0+$/.test(NAMI_META_PIXEL_ID));
   const inIframe = (() => { try { return window.self !== window.top; } catch (_) { return true; } })();
   const savedConsent = (() => { try { return localStorage.getItem('nami_cookie_consent'); } catch (_) { return null; } })();
-  if (savedConsent === 'granted') {
-    initAnalytics();
-  } else if (!savedConsent && !inIframe) {
-    showCookieBanner();
+  if (hasRealAnalytics) {
+    if (savedConsent === 'granted') {
+      initAnalytics();
+    } else if (!savedConsent && !inIframe) {
+      showCookieBanner();
+    }
   }
 
   // Allow resetting cookie consent from /privacy/ or /hu/adatkezeles/
