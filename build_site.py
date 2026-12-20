@@ -75,7 +75,7 @@ COVERAGE = {
 
 FAQ_EN = [
     ("Does Nami Home only design interiors, or do you execute the renovation and build custom furniture too?",
-     "We design interiors worldwide, from layouts and lighting plans to bespoke kitchens and cabinetry. In Hungary, we also manage the entire renovation and work with our joinery partners to make and install the furniture."),
+     "We design interiors worldwide, from layouts and lighting plans to bespoke kitchens and cabinetry. In Hungary, we also manage the entire turnkey renovation in dedicated partnership with TMI Kft., and work with our master joiners to build and install the custom furniture."),
     ("How long does a 100–200 m² interior design and turnkey renovation project take?",
      "Interior design, a full-scale VR walkthrough and technical drawings typically take eight weeks. The renovation schedule depends on the size of the property and the scope of the work."),
     ("How do 1:1 VR walkthroughs prevent expensive construction mistakes?",
@@ -95,12 +95,12 @@ FAQ_EN = [
     ("What happens during the complimentary 30-minute consultation, and what should I prepare?",
      "It is a relaxed, zero-obligation conversation with Luca Thomson—via video call or at our Budapest studio. We review your floor plan (even a rough developer PDF or phone sketch is enough), discuss how you live, your target timeline, and desired aesthetic direction. Within 48 hours, you receive a tailored scope proposal, clear 8-week design roadmap, and next steps."),
     ("How do material procurement, bespoke joinery quality control, and renovation warranties work?",
-     "We manage the entire specification and ordering schedule—coordinating natural stone slabs, Italian porcelain, European oak parquet, architectural lighting, and sanitary ware through trusted multi-brand distributors with exact cut-plans so nothing is over-ordered or delayed. Every bespoke kitchen and wardrobe is built from our millimeter shop drawings under direct design supervision, and turnkey renovation work is delivered with formal EU/Hungarian contractual workmanship warranties.")
+     "We manage the entire specification and ordering schedule—coordinating natural stone slabs, Italian porcelain, European oak parquet, architectural lighting, and sanitary ware through trusted multi-brand distributors with exact cut-plans so nothing is over-ordered or delayed. Every bespoke kitchen and wardrobe is built from our millimeter shop drawings under direct design supervision, and turnkey renovation work in Hungary is executed with our dedicated partner TMI Kft. (18 years of technical and facilities management experience) with formal EU/Hungarian contractual workmanship warranties.")
 ]
 
 FAQ_HU = [
     ("A Nami Home csak belsőépítészeti tervezést végez, vagy a kivitelezést és az egyedi bútorokat is vállaljátok?",
-     "Világszerte vállalunk belsőépítészeti tervezést az alaprajztól és a világítástól az egyedi bútorokig. Magyarországon a teljes felújítást is mi koordináljuk, a bútorokat pedig asztalos partnereinkkel készítjük el és építjük be."),
+     "Világszerte vállalunk belsőépítészeti tervezést az alaprajztól és a világítástól az egyedi bútorokig. Magyarországon a teljes kulcsrakész kivitelezést stratégiai partnerünkkel, a TMI Kft.-vel közösen valósítjuk meg, az egyedi bútorokat pedig bevált mesterasztalosainkkal készítjük el és építjük be."),
     ("Mennyi ideig tart egy 100–200 m²-es belsőépítészeti tervezés és kulcsrakész felújítás?",
      "A belsőépítészeti tervezés, az 1:1 arányú VR-bejárás és a kiviteli tervek elkészítése általában nyolc hetet vesz igénybe. A kivitelezés időtartama az ingatlan méretétől és a tervezett munkák összetettségétől függ."),
     ("Hogyan előzi meg az 1:1 VR bejárás a költséges helyszíni hibákat?",
@@ -120,7 +120,7 @@ FAQ_HU = [
     ("Mi történik az első, ingyenes 30 perces konzultáción, és mivel érdemes készülnöm?",
      "Ez egy kötetlen, kötelezettségmentes beszélgetés Luca Thomsonnal videóhívásban vagy budapesti találkozón. Elég, ha elhozod a meglévő alaprajzot (akár kivitelezői PDF-et vagy telefonos fotót), néhány inspirációt és a tervezett időkeretet. Átbeszéljük az életviteledet és a lehetőségeket, majd 48 órán belül személyre szabott javaslatot és ütemtervet küldünk."),
     ("Hogyan működik az anyagbeszerzés, az egyedi asztalosmunka ellenőrzése és a garancia?",
-     "Teljes körűen koordináljuk a burkolatok, természetes kőlapok, parketták, lámpák és szaniterek mennyiségi kiírását és ütemezett rendelését megbízható többmárkás forgalmazókon keresztül — pontos vágáskiosztással, hogy ne legyen felesleges ráfizetés vagy csúszás. Az egyedi konyhák és bútorok milliméterpontos gyártmányterveink alapján, folyamatos műszaki felügyeletünkkel készülnek, a kulcsrakész kivitelezésre pedig szerződéses garanciát vállalunk.")
+     "Teljes körűen koordináljuk a burkolatok, természetes kőlapok, parketták, lámpák és szaniterek mennyiségi kiírását és ütemezett rendelését megbízható többmárkás forgalmazókon keresztül — pontos vágáskiosztással, hogy ne legyen felesleges ráfizetés vagy csúszás. Az egyedi konyhák és bútorok milliméterpontos gyártmányterveink alapján, folyamatos műszaki felügyeletünkkel készülnek, a magyarországi kulcsrakész kivitelezést pedig stratégiai partnerünkkel, a 18 éves műszaki tapasztalattal rendelkező TMI Kft.-vel valósítjuk meg, szerződéses garanciával.")
 ]
 
 
@@ -315,7 +315,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=27" />
+  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=28" />
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
@@ -482,6 +482,39 @@ def reviews_band(is_hu):
         </div>
         <div class="reviews-grid">
           {cards_html}
+        </div>
+      </div>
+    </section>'''
+
+
+def tmi_partner_band(is_hu):
+    metrics = [
+        ("18", "év épületüzemeltetési és műszaki tapasztalat" if is_hu else "years in facilities & technical management"),
+        ("212 000 m²" if is_hu else "212,000 m²", "kezelt és felügyelt ingatlanterület" if is_hu else "square metres under active management"),
+        ("5 000" if is_hu else "5,000", "egyedi munkamegbízás évente" if is_hu else "individual work orders a year"),
+        ("3 000+" if is_hu else "3,000+", "műszaki javítás és karbantartás évente" if is_hu else "repairs & technical interventions a year"),
+    ]
+    cells = "".join(
+        f'''<div class="partner-metric">
+              <p class="partner-metric__num tabular">{num}</p>
+              <p class="partner-metric__lbl">{lbl}</p>
+            </div>'''
+        for num, lbl in metrics
+    )
+    return f'''
+    <section class="band-dark reveal" aria-label="{'Kivitelező partnerünk: TMI Kft.' if is_hu else 'Dedicated Execution Partner: TMI Kft.'}" style="border-bottom:1px solid var(--rule-dark);">
+      <div class="wrap grid-12" style="align-items:center;">
+        <div class="col-5">
+          <p class="label-caps" style="color:#b5987a; margin-bottom:1rem;">{'Stratégiai Kivitelező Partner · Magyarország' if is_hu else 'Dedicated Execution Partner · Hungary'}</p>
+          <h2 class="display-md">TMI Kft.</h2>
+          <p style="margin-top:1.35rem; color:var(--light-75); font-size:0.98rem; line-height:1.78; max-width:44ch;">
+            {'Magyarországi kulcsrakész kivitelezéseinket stratégiai partnerünkkel, a TMI Kft.-vel közösen valósítjuk meg. A Nami Home vezeti a tervezést, az 1:1 VR-bejárást és a művészeti felügyeletet — a TMI Kft. pedig közel két évtizedes műszaki, épületüzemeltetési és kivitelezési hátterével garantálja az iparági szintű precizitást, az átlátható ütemezést és a hosszú távú megbízhatóságot.' if is_hu else 'In Hungary, our turnkey renovations and site execution are delivered in dedicated partnership with TMI Kft. Nami Home leads the interior design, 1:1 VR walkthroughs, and creative direction—while TMI Kft. brings nearly two decades of institutional technical and facilities management discipline, rigorous scheduling, and long-term accountability.'}
+          </p>
+        </div>
+        <div class="col-7">
+          <div class="partner-metrics">
+            {cells}
+          </div>
         </div>
       </div>
     </section>'''
@@ -883,6 +916,7 @@ def page_home(lang):
             <div class="pillar__img"><img src="/assets/renders/smoky-glass-stair-in-modern-foyer-4.jpg" alt="{photo_title(PHOTOS['smoky-glass-stair-in-modern-foyer-4'], lang)} — {VILLA}" loading="lazy" /></div>
             <p class="label-caps label-caps--dark">03 · {'Kivitelezés' if is_hu else 'Turnkey Build'}</p>
             <h3 class="display-sm">{'Kulcsrakész megvalósítás' if is_hu else 'Full Site Execution'}</h3>
+            <p class="pillar__partner">{'Kivitelező partner: TMI Kft. · 18 év szakmai háttér' if is_hu else 'Execution partner: TMI Kft. · 18 years of technical expertise'}</p>
           </article>
         </div>
 
@@ -1020,6 +1054,7 @@ def page_about(lang):
         </div>
       </div>
     </section>
+    {tmi_partner_band(is_hu)}
     {closing_cta_band(is_hu)}
     '''
     about_graph = [
@@ -1041,9 +1076,9 @@ def page_services(lang):
     commissions = [
         ("01",
          "Kulcsrakész rezidencia" if is_hu else "Turnkey Residence",
-         "Magyarország · 8 hét tervezés" if is_hu else "Hungary · 8-Week Design",
+         "Magyarország · TMI Kft. partnerrel" if is_hu else "Hungary · With TMI Kft.",
          "/assets/renders/open-plan-living-with-primavera-oak-5.jpg",
-         "Az alaprajztól a világításig minden részletet megtervezünk. A felújítás előtt VR-ban bejárhatod az otthonod. A kivitelezés ütemezését a projekt méretéhez és a feladatokhoz igazítjuk." if is_hu else "We plan the layout and lighting, then walk you through your home in VR before the renovation begins. The construction schedule depends on the size and scope of your project."),
+         "Az alaprajztól a világításig minden részletet megtervezünk, majd VR-ban bejárhatod az otthonod. A magyarországi kivitelezést stratégiai partnerünkkel, a 18 éves műszaki tapasztalattal rendelkező TMI Kft.-vel valósítjuk meg." if is_hu else "We plan the layout and lighting, then walk you through your home in VR before work begins. Turnkey site execution in Hungary is delivered in dedicated partnership with TMI Kft., backed by 18 years of technical management experience."),
         ("02",
          "Egyedi bútorok" if is_hu else "Bespoke Kitchens & Joinery",
          "A konyhától a gardróbig" if is_hu else "From Kitchens to Wardrobes",
@@ -1107,6 +1142,8 @@ def page_services(lang):
         <div class="pillars-3">{comm_html}</div>
       </div>
     </section>
+
+    {tmi_partner_band(is_hu)}
 
     <section class="band-charcoal reveal" style="padding-block:5rem;">
       <div class="wrap grid-12" style="align-items:start;">
@@ -2330,7 +2367,7 @@ def page_404():
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.min.css?v=27" />
+  <link rel="stylesheet" href="/styles.min.css?v=28" />
 </head>
 <body style="background:var(--dark); color:var(--paper-pure); min-height:100vh; display:flex; flex-direction:column;">
   <header class="site-header is-solid">

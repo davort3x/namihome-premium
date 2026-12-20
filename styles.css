@@ -2227,6 +2227,46 @@ a { color: inherit; text-decoration: none; }
   }
 }
 
+/* Execution Partner Band (TMI Kft.) */
+.partner-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.4rem);
+}
+.partner-metric {
+  padding: clamp(1.4rem, 2.5vw, 2rem);
+  background: rgba(246, 242, 234, 0.024);
+  border: 1px solid var(--rule-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.partner-metric__num {
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  font-weight: 200;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  color: var(--paper-pure);
+}
+.partner-metric__lbl {
+  font-size: 0.78rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--light-55);
+}
+.pillar__partner {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--clay-deep);
+}
+@media (max-width: 560px) {
+  .partner-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Legal / GDPR Privacy Page Prose */
 .legal-prose {
   max-width: 50rem;
