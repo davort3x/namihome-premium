@@ -272,7 +272,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=24" />
+  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=25" />
   <script type="application/ld+json">
 {json_ld}
   </script>
@@ -388,7 +388,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
     <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="{'Következő kép' if is_hu else 'Next'}">›</button>
   </div>
 
-  <script src="/app.min.js?v=16" defer></script>
+  <script src="/app.min.js?v=17" defer></script>
   {extra_scripts}
 </body>
 </html>'''
@@ -507,8 +507,8 @@ def page_home(lang):
         </div>
         <div class="hero-slide" data-slide-title="{VILLA} · {lookbook[1][1]}" data-cam="b">
           <div class="hero-slide__stage">
-            <img class="hero-layer hero-layer--clay" src="/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-            <img class="hero-layer hero-layer--final" src="/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg" alt="{lookbook[1][2]} — {VILLA}" loading="lazy" decoding="async" />
+            <img class="hero-layer hero-layer--clay" src="/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg" alt="" aria-hidden="true" fetchpriority="low" decoding="async" />
+            <img class="hero-layer hero-layer--final" src="/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg" alt="{lookbook[1][2]} — {VILLA}" fetchpriority="low" decoding="async" />
             <svg class="hero-layer hero-layer--sketch" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <g class="g-shell">
                 <path pathLength="1" d="M 55 150 L 55 660 L 0 676 M 400 0 L 400 600 M 1178 0 L 1178 720" />
@@ -554,8 +554,8 @@ def page_home(lang):
         </div>
         <div class="hero-slide" data-slide-title="{VILLA} · {lookbook[2][1]}" data-cam="a">
           <div class="hero-slide__stage">
-            <img class="hero-layer hero-layer--clay" src="/assets/renders/floating-staircase-with-mirror-and-glass-rail-11.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-            <img class="hero-layer hero-layer--final" src="/assets/renders/floating-staircase-with-mirror-and-glass-rail-11.jpg" alt="{lookbook[2][2]} — {VILLA}" loading="lazy" decoding="async" />
+            <img class="hero-layer hero-layer--clay" src="/assets/renders/floating-staircase-with-mirror-and-glass-rail-11.jpg" alt="" aria-hidden="true" fetchpriority="low" decoding="async" />
+            <img class="hero-layer hero-layer--final" src="/assets/renders/floating-staircase-with-mirror-and-glass-rail-11.jpg" alt="{lookbook[2][2]} — {VILLA}" fetchpriority="low" decoding="async" />
             <svg class="hero-layer hero-layer--sketch" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <g class="g-shell">
                 <path pathLength="1" d="M 262 110 L 262 586 L 0 660" />
@@ -598,8 +598,8 @@ def page_home(lang):
         </div>
         <div class="hero-slide" data-slide-title="{VILLA} · {lookbook[3][1]}" data-cam="b">
           <div class="hero-slide__stage">
-            <img class="hero-layer hero-layer--clay" src="/assets/renders/bathroom-1.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-            <img class="hero-layer hero-layer--final" src="/assets/renders/bathroom-1.jpg" alt="{lookbook[3][2]} — {VILLA}" loading="lazy" decoding="async" />
+            <img class="hero-layer hero-layer--clay" src="/assets/renders/bathroom-1.jpg" alt="" aria-hidden="true" fetchpriority="low" decoding="async" />
+            <img class="hero-layer hero-layer--final" src="/assets/renders/bathroom-1.jpg" alt="{lookbook[3][2]} — {VILLA}" fetchpriority="low" decoding="async" />
             <svg class="hero-layer hero-layer--sketch" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <g class="g-shell">
                 <path pathLength="1" d="M 210 0 L 210 800 M 744 114 L 744 652 M 784 134 L 784 624" />

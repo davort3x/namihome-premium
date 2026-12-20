@@ -97,9 +97,6 @@
 
       const finalIn = easeInOut((p - 0.60) / 0.36);
       d.finalEl.style.opacity = finalIn.toFixed(3);
-      d.finalEl.style.filter = finalIn >= 0.99
-        ? 'none'
-        : `saturate(${(0.18 + 0.82 * finalIn).toFixed(2)}) brightness(${(0.92 + 0.08 * finalIn).toFixed(2)})`;
 
       if (draftGrid) draftGrid.style.opacity = (0.55 * (1 - finalIn)).toFixed(3);
     };
@@ -152,21 +149,51 @@
     }));
 
     if (heroSection && !reducedMotion) {
-      applyState(slideData[0], 0);
-      const tick = (ts) => {
-        if (lastTs === null) lastTs = ts;
-        const dt = Math.min(50, ts - lastTs);
-        lastTs = ts;
-        if (progress < 1) {
-          progress = clamp01(progress + dt / ANIM_MS);
-          applyState(slideData[idx], progress);
-        } else {
-          holdElapsed += dt;
-          if (holdElapsed >= HOLD_MS) goTo(idx + 1);
+      const decodeImg = (img) => {
+        if (!img || typeof img.decode !== 'function') return Promise.resolve();
+        return img.decode().catch(() => {});
+      };
+      const startLoop = () => {
+        // Restart Slide 1 camera cleanly right as animation begins (post-decode)
+        const s0 = slideData[0];
+        if (s0.stage) {
+          s0.stage.style.animation = 'none';
+          void s0.stage.offsetWidth;
+          s0.stage.style.animation = '';
         }
+        applyState(s0, 0);
+        // Pre-decode slides 2-4 quietly in background so transitions never hitch
+        slideData.slice(1).forEach((d) => {
+          decodeImg(d.finalEl);
+          decodeImg(d.clay);
+        });
+        const tick = (ts) => {
+          if (document.hidden) {
+            lastTs = null;
+            requestAnimationFrame(tick);
+            return;
+          }
+          if (lastTs === null) lastTs = ts;
+          const dt = Math.min(34, ts - lastTs);
+          lastTs = ts;
+          if (progress < 1) {
+            progress = clamp01(progress + dt / ANIM_MS);
+            applyState(slideData[idx], progress);
+          } else {
+            holdElapsed += dt;
+            if (holdElapsed >= HOLD_MS) goTo(idx + 1);
+          }
+          requestAnimationFrame(tick);
+        };
         requestAnimationFrame(tick);
       };
-      requestAnimationFrame(tick);
+
+      applyState(slideData[0], 0);
+      const firstReady = Promise.race([
+        Promise.all([decodeImg(slideData[0].finalEl), decodeImg(slideData[0].clay)]),
+        new Promise((r) => setTimeout(r, 450))
+      ]);
+      firstReady.then(startLoop);
     } else {
       timer = setInterval(() => goTo(idx + 1), 4000);
     }

@@ -431,8 +431,6 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   inset: 0;
   z-index: 0;
-  perspective: 1050px;
-  perspective-origin: 50% 48%;
 }
 
 .hero-slide {
@@ -443,7 +441,10 @@ a { color: inherit; text-decoration: none; }
   will-change: opacity;
   background: transparent;
   pointer-events: none;
-  transform-style: preserve-3d;
+  isolation: isolate;
+  overflow: hidden;
+  perspective: 1050px;
+  perspective-origin: 50% 48%;
 }
 
 .hero-slide.is-leaving {
