@@ -429,9 +429,9 @@
     });
   }
 
-  // 8. GDPR Cookie Consent + GA4 Consent Mode v2 (G-CKWW4WPLB7 loaded in <head> with default denied)
+  // 8. GDPR Cookie Consent + GA4 Consent Mode v2 (G-CKWW4WPLB7) + Meta Pixel (1130404743321892)
   const NAMI_GA4_ID = window.NAMI_GA4_ID || 'G-CKWW4WPLB7';
-  const NAMI_META_PIXEL_ID = window.NAMI_META_PIXEL_ID || '000000000000000';
+  const NAMI_META_PIXEL_ID = window.NAMI_META_PIXEL_ID || '1130404743321892';
   let analyticsLoaded = false;
 
   function initAnalytics() {
@@ -448,7 +448,7 @@
       ad_personalization: 'granted',
       analytics_storage: 'granted'
     });
-    // Optional Meta Pixel (if configured later)
+    // Meta Pixel (strictly consent-first)
     if (NAMI_META_PIXEL_ID && !/^0+$/.test(NAMI_META_PIXEL_ID)) {
       !(function (f, b, e, v, n, t, s) {
         if (f.fbq) return;
@@ -486,12 +486,12 @@
     bar.setAttribute('role', 'dialog');
     bar.setAttribute('aria-label', isHu ? 'Süti beállítások' : 'Cookie preferences');
     bar.innerHTML = isHu
-      ? `<p class="cookie-bar__text">A weboldal opcionális analitikai sütiket használ (Google Analytics), csak hozzájárulásoddal. <a href="${privacyUrl}" style="color:#b5987a; text-decoration:underline; text-underline-offset:3px;">Adatkezelési tájékoztató</a></p>
+      ? `<p class="cookie-bar__text">A weboldal opcionális analitikai sütiket használ (Google Analytics, Meta Pixel), csak hozzájárulásoddal. <a href="${privacyUrl}" style="color:#b5987a; text-decoration:underline; text-underline-offset:3px;">Adatkezelési tájékoztató</a></p>
          <div class="cookie-bar__actions">
            <button type="button" id="ckReject" class="btn btn--outline-white btn--sm" style="padding:0.55rem 0.95rem; font-size:0.64rem;">Csak szükségesek</button>
            <button type="button" id="ckAccept" class="btn btn--sand btn--sm" style="padding:0.55rem 1.05rem; font-size:0.64rem;">Elfogadom</button>
          </div>`
-      : `<p class="cookie-bar__text">We use optional analytics cookies (Google Analytics) strictly with your consent. <a href="${privacyUrl}" style="color:#b5987a; text-decoration:underline; text-underline-offset:3px;">Privacy Policy</a></p>
+      : `<p class="cookie-bar__text">We use optional analytics cookies (Google Analytics, Meta Pixel) strictly with your consent. <a href="${privacyUrl}" style="color:#b5987a; text-decoration:underline; text-underline-offset:3px;">Privacy Policy</a></p>
          <div class="cookie-bar__actions">
            <button type="button" id="ckReject" class="btn btn--outline-white btn--sm" style="padding:0.55rem 0.95rem; font-size:0.64rem;">Essential Only</button>
            <button type="button" id="ckAccept" class="btn btn--sand btn--sm" style="padding:0.55rem 1.05rem; font-size:0.64rem;">Accept</button>

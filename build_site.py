@@ -402,7 +402,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
     <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="{'Következő kép' if is_hu else 'Next'}">›</button>
   </div>
 
-  <script src="/app.min.js?v=23" defer></script>
+  <script src="/app.min.js?v=24" defer></script>
   {extra_scripts}
 </body>
 </html>'''
