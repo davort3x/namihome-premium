@@ -11,24 +11,33 @@
 
   const isHu = document.documentElement.lang === 'hu';
 
-  // 0. Ceremonial Architectural Double-Door Preloader (Fine Hairline Nami Emblem Parts Left & Right)
+  // 0. Ceremonial Architectural Double-Door Preloader (Nami Emblem Parts Left & Right)
   const preloader = document.getElementById('preloader');
   let preloaderOpenReady = Promise.resolve();
   if (preloader) {
     const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
     const isBackForward = navEntry && navEntry.type === 'back_forward';
+    const isReload = navEntry && navEntry.type === 'reload';
+    const isInternalNav = !isReload && document.referrer && document.referrer.indexOf(window.location.origin) === 0;
     const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isBackForward || rm) {
+    if (isBackForward || isInternalNav || rm) {
       preloader.classList.add('is-done');
     } else {
       preloaderOpenReady = new Promise((resolve) => {
-        window.setTimeout(() => {
+        let opened = false;
+        const openNow = () => {
+          if (opened) return;
+          opened = true;
+          window.clearTimeout(timer);
+          ['pointerdown', 'wheel', 'keydown'].forEach((ev) => window.removeEventListener(ev, openNow));
           preloader.classList.add('is-opening');
           resolve();
           window.setTimeout(() => {
             preloader.classList.add('is-done');
           }, 1120);
-        }, 650);
+        };
+        const timer = window.setTimeout(openNow, 600);
+        ['pointerdown', 'wheel', 'keydown'].forEach((ev) => window.addEventListener(ev, openNow, { passive: true, once: true }));
       });
     }
   }
