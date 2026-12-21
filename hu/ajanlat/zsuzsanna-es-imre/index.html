@@ -685,121 +685,78 @@
     <button type="button" class="deck-nav__print" onclick="window.print()">PDF / Nyomtatás</button>
   </header>
 
-  <!-- 01. COVER + PERSONAL NOTE -->
+  <!-- 01. MERGED CLIENT-FIRST COVER: PERSONAL LETTER + B5-1 FLOOR PLAN -->
   <section id="top" class="cover">
-    <div class="wrap cover__grid">
-      <div>
-        <span class="kicker">Belsőépítészeti Tervezés · B5-1 Lakás</span>
-        <h1 class="display-xl">Kedves Zsuzsanna és Imre!</h1>
+    <div class="wrap">
+      <div class="cover__grid" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center;">
+        <div>
+          <span class="kicker">Belsőépítészeti Tervezés · B5-1 Lakás</span>
+          <h1 class="display-xl">Kedves Zsuzsanna és Imre!</h1>
 
-        <div class="letter-body">
-          <p>Köszönöm, hogy rám gondoltatok ennél az izgalmas mérföldkőnél.</p>
-          <p>Egy új otthon tervezése mindig különleges időszak, és örülök, hogy már ebben a korai fázisban szeretnétek belsőépítészt bevonni a folyamatba. Meggyőződésem, hogy ilyenkor lehet a legtöbb értéket hozzáadni: még van lehetőség a terek finomhangolására, a funkciók optimalizálására és olyan döntések meghozatalára, amelyek hosszú évekre meghatározzák az otthon kényelmét és használhatóságát.</p>
-          <p>Az elképzeléseitekhez közel álló letisztult, meleg, természetes stílus nagyon közel áll hozzám, ezért örömmel vállalnám a közös munkát.</p>
+          <div class="letter-body">
+            <p>Köszönöm, hogy rám gondoltatok ennél az izgalmas mérföldkőnél.</p>
+            <p>Egy új otthon tervezése mindig különleges időszak, és örülök, hogy már ebben a korai fázisban szeretnétek belsőépítészt bevonni a folyamatba. Meggyőződésem, hogy ilyenkor lehet a legtöbb értéket hozzáadni: még van lehetőség a terek finomhangolására, a funkciók optimalizálására és olyan döntések meghozatalára, amelyek hosszú évekre meghatározzák az otthon kényelmét és használhatóságát.</p>
+            <p>Az elképzeléseitekhez közel álló letisztult, meleg, természetes stílus nagyon közel áll hozzám, ezért örömmel vállalnám a közös munkát.</p>
+          </div>
+
+          <div class="letter-sign">
+            Üdvözlettel,<br>
+            <strong style="font-weight:500;">Luca Thomson</strong>
+            <span>Nami Home Design</span>
+          </div>
         </div>
 
-        <div class="letter-sign">
-          Üdvözlettel,<br>
-          <strong style="font-weight:500;">Luca Thomson</strong>
-          <span>Nami Home Design</span>
+        <div id="alaprajz">
+          <div class="bp-frame" id="blueprint-trigger" title="Kattints a nagyításhoz">
+            <img id="img-blueprint" alt="B5-1 Lakás — Nami Home világos építészeti alaprajz" />
+            <div class="bp-caption">
+              <span>B5-1 · Méretezett alaprajz · 78,08 m² (+ 11,50 m² loggia)</span>
+              <span>Nagyítás ↗</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <aside class="cover__emblem">
-        <svg viewBox="-12 -12 168 284" fill="none" aria-hidden="true">
-          <g transform="translate(5 4)" stroke="rgba(140,112,85,0.28)" stroke-width="1.4">
-            <path d="M 3 67 A 64 64 0 0 1 67 3 L 67 89 A 64 64 0 0 1 3 153 Z"/>
-            <path d="M 76 25 A 64 64 0 0 1 140 89 L 140 153 A 64 64 0 0 1 76 89 Z"/>
-            <path d="M 3 162 A 64 64 0 0 1 67 226 L 67 256 L 3 256 Z"/>
-            <path d="M 76 226 A 64 64 0 0 1 140 162 L 140 256 L 76 256 Z"/>
-          </g>
-          <g stroke="#1e1b18" stroke-width="1.6">
-            <path d="M 3 67 A 64 64 0 0 1 67 3 L 67 89 A 64 64 0 0 1 3 153 Z"/>
-            <path d="M 76 25 A 64 64 0 0 1 140 89 L 140 153 A 64 64 0 0 1 76 89 Z"/>
-            <path d="M 3 162 A 64 64 0 0 1 67 226 L 67 256 L 3 256 Z"/>
-            <path d="M 76 226 A 64 64 0 0 1 140 162 L 140 256 L 76 256 Z"/>
-          </g>
-        </svg>
-        <div style="margin-top:1rem; font-size:0.72rem; letter-spacing:0.34em; text-transform:uppercase; color:var(--ink-55);">B5-1 · LAKÁS</div>
-
-        <div class="cover__stats">
-          <div>
-            <div class="c-stat__val">78,08 m²</div>
-            <div class="c-stat__lbl">Tervezett lakótér</div>
-          </div>
-          <div>
-            <div class="c-stat__val">11,50 m²</div>
-            <div class="c-stat__lbl">Loggia (tájékoztató)</div>
-          </div>
+      <!-- Compact Clickable Room Breakdown Strip -->
+      <div style="margin-top:2.5rem; padding-top:2rem; border-top:1px solid var(--rule);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.75rem; margin-bottom:1.1rem;">
+          <span class="kicker" style="margin-bottom:0;">Helyiséglista · 78,08 m² lakótér (kattints egy helyiségre a 3D vázlatokhoz)</span>
+          <span style="font-size:0.8rem; color:var(--ink-55);">A 11,50 m²-es loggiát nem számoljuk bele a tervezési díjba — csak a burkolatrendeléshez szerepel.</span>
         </div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- 02. LIGHT ARCHITECTURAL FLOOR PLAN -->
-  <section id="alaprajz" class="band-pure">
-    <div class="wrap">
-      <span class="kicker">01 · Alaprajz &amp; Helyiséglista</span>
-      <h2 class="display-lg">B5-1 — Méretezett alaprajz</h2>
-      <p class="lead" style="margin-top:0.85rem;">
-        A 78,08 m²-es belső lakótér középpontja a 47,89 m²-es egybefüggő nappali–konyha–előtér zóna. Kattintsatok bármelyik helyiségre a lenti 3D tértanulmány megtekintéséhez.
-      </p>
-
-      <div class="bp-grid">
-        <div class="bp-frame" id="blueprint-trigger" title="Kattints a nagyításhoz">
-          <img id="img-blueprint" alt="B5-1 Lakás — Nami Home világos építészeti alaprajz" />
-          <div class="bp-caption">
-            <span>B5-1 · Eredeti méretezett alaprajz</span>
-            <span>Nagyítás ↗</span>
-          </div>
-        </div>
-
-        <aside class="area-card">
-          <div class="area-total">
-            <span class="kicker" style="margin-bottom:0.35rem;">Lakás összesen</span>
-            <div class="area-total__num">78,08 m²</div>
-            <div class="area-total__sub">Loggia nélkül</div>
-          </div>
-
-          <ul class="room-list">
-            <li class="room-row" data-jump-room="nappali">
-              <span class="room-row__name">Nappali</span>
-              <span class="room-row__sqm">27,44 m²</span>
-            </li>
-            <li class="room-row" data-jump-room="konyha">
-              <span class="room-row__name">Konyha–étkező</span>
-              <span class="room-row__sqm">11,39 m²</span>
-            </li>
-            <li class="room-row" data-jump-room="eloter">
-              <span class="room-row__name">Előtér / folyosó</span>
-              <span class="room-row__sqm">9,06 m²</span>
-            </li>
-            <li class="room-row" data-jump-room="gyerek">
-              <span class="room-row__name">Gyerekek szobája</span>
-              <span class="room-row__sqm">12,98 m²</span>
-            </li>
-            <li class="room-row" data-jump-room="szuloi">
-              <span class="room-row__name">Szülői szoba</span>
-              <span class="room-row__sqm">10,76 m²</span>
-            </li>
-            <li class="room-row" data-jump-room="furdo">
-              <span class="room-row__name">Fürdőszoba</span>
-              <span class="room-row__sqm">4,51 m²</span>
-            </li>
-            <li class="room-row" data-jump-room="wc">
-              <span class="room-row__name">WC</span>
-              <span class="room-row__sqm">1,94 m²</span>
-            </li>
-            <li class="room-row" data-jump-room="loggia" style="border-top:1px solid var(--rule); margin-top:0.35rem; padding-top:0.8rem;">
-              <span class="room-row__name">Loggia <span style="color:var(--ink-55); font-size:0.8rem;">(külön)</span></span>
-              <span class="room-row__sqm">11,50 m²</span>
-            </li>
-          </ul>
-
-          <div class="area-note">
-            A loggia 11,50 m²-es területét nem számoljuk bele a tervezési díjba — kizárólag azért tüntettük fel pontosan, hogy könnyebb legyen a burkolatrendelés.
-          </div>
-        </aside>
+        <ul style="list-style:none; display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:0.55rem;">
+          <li class="room-row" data-jump-room="nappali" style="background:var(--paper-pure); border:1px solid var(--rule);">
+            <span class="room-row__name">Nappali</span>
+            <span class="room-row__sqm">27,44 m²</span>
+          </li>
+          <li class="room-row" data-jump-room="konyha" style="background:var(--paper-pure); border:1px solid var(--rule);">
+            <span class="room-row__name">Konyha–étkező</span>
+            <span class="room-row__sqm">11,39 m²</span>
+          </li>
+          <li class="room-row" data-jump-room="eloter" style="background:var(--paper-pure); border:1px solid var(--rule);">
+            <span class="room-row__name">Előtér / folyosó</span>
+            <span class="room-row__sqm">9,06 m²</span>
+          </li>
+          <li class="room-row" data-jump-room="gyerek" style="background:var(--paper-pure); border:1px solid var(--rule);">
+            <span class="room-row__name">Gyerekek szobája</span>
+            <span class="room-row__sqm">12,98 m²</span>
+          </li>
+          <li class="room-row" data-jump-room="szuloi" style="background:var(--paper-pure); border:1px solid var(--rule);">
+            <span class="room-row__name">Szülői szoba</span>
+            <span class="room-row__sqm">10,76 m²</span>
+          </li>
+          <li class="room-row" data-jump-room="furdo" style="background:var(--paper-pure); border:1px solid var(--rule);">
+            <span class="room-row__name">Fürdőszoba</span>
+            <span class="room-row__sqm">4,51 m²</span>
+          </li>
+          <li class="room-row" data-jump-room="wc" style="background:var(--paper-pure); border:1px solid var(--rule);">
+            <span class="room-row__name">WC</span>
+            <span class="room-row__sqm">1,94 m²</span>
+          </li>
+          <li class="room-row" data-jump-room="loggia" style="background:var(--paper-pure); border:1px solid var(--rule);">
+            <span class="room-row__name">Loggia <span style="color:var(--ink-55); font-size:0.75rem;">(külön)</span></span>
+            <span class="room-row__sqm">11,50 m²</span>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
@@ -807,7 +764,7 @@
   <!-- 03. MOOD BOARD -->
   <section id="hangulat" class="band-warm">
     <div class="wrap">
-      <span class="kicker">02 · Hangulati irány</span>
+      <span class="kicker">01 · Hangulati irány</span>
       <h2 class="display-lg">Inspirációk &amp; anyagvilág</h2>
       <p class="lead" style="margin-top:0.85rem;">
         Összeszedtem pár képet, hogy megmutassam, milyen szín- és stílusvilág van a fejemben, amit használnék a lakásotokban. Meleg tölgy felületek, finom íves asztalosrészletek, karakteres erezett márvány és meleg, rejtett fények — ezekből az inspirációkból építjük fel a közös koncepciót.
@@ -820,7 +777,7 @@
   <!-- 04. FIRST SPATIAL STUDY -->
   <section id="tertanulmany" class="band-pure">
     <div class="wrap">
-      <span class="kicker">03 · Első gondolatok az otthonotokról</span>
+      <span class="kicker">02 · Első gondolatok az otthonotokról</span>
       <h2 class="display-lg">Gyors első tértanulmány az eredeti alaprajz alapján</h2>
 
       <div class="note-box">
@@ -836,7 +793,7 @@
   <!-- 05. PROCESS -->
   <section id="folyamat" class="band-warm">
     <div class="wrap">
-      <span class="kicker">04 · Folyamat</span>
+      <span class="kicker">03 · Folyamat</span>
       <h2 class="display-lg">Így dolgozunk együtt</h2>
 
       <div class="process-list">
