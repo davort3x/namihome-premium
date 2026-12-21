@@ -30,3 +30,5 @@ Allow: /
 
 Sitemap: https://namihome.design/sitemap.xml
 # Machine-readable LLM studio dossier: https://namihome.design/llms.txt
+
+Disallow: /hu/ajanlat/
