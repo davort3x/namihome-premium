@@ -816,7 +816,8 @@ def page_home(lang):
           {'Budapesti székhelyű stúdiónkból a világ bármely pontjára tervezünk otthonokat — fotórealisztikus látványtervekkel és részletes kiviteli rajzokkal. Budapesten személyes, 1:1 méretarányú VR-bejárást, Magyarországon pedig a teljes kulcsrakész kivitelezést és az egyedi bútorok elkészítését is vállaljuk.' if is_hu else 'Based in Budapest, we design homes worldwide with photorealistic 3D visuals and builder-ready drawings. In Budapest, we also offer in-person 1:1 VR walkthroughs—and across Hungary, full turnkey renovation and bespoke furniture with our partners.'}
         </p>
         <blockquote class="split-50__quote">
-          {'„Amikor a tervezés, a kivitelezés és az egyedi bútorgyártás egyetlen kézben marad, a kész otthon pontosan olyan időtálló és nyugodt lesz, mint a terv.”' if is_hu else '“When design, site execution, and bespoke joinery are held under one studio standard, nothing is ever lost between the vision and the finished home.”'}
+          {'„A részletek nem csupán részletek — magát a designt alkotják.”' if is_hu else '“The details are not the details. They make the design.”'}
+          <cite style="display:block; margin-top:0.55rem; font-style:normal; font-size:0.72rem; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; color:var(--clay-deep);">— Charles Eames</cite>
         </blockquote>
         <div class="btn-pair" style="max-width:30rem; margin-top:0.5rem;">
           <a href="{'/hu/rolunk/' if is_hu else '/about/'}" class="btn btn--dark">{'Ismerj meg minket' if is_hu else 'Meet the Studio'}</a>
