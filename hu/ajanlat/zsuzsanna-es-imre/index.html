@@ -523,6 +523,39 @@
       font-weight: 600;
     }
 
+    .payment-list {
+      list-style: none;
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      gap: 0.75rem;
+      text-align: left;
+    }
+    .payment-row {
+      display: grid;
+      grid-template-columns: 56px 175px minmax(0, 1fr);
+      gap: 1rem;
+      align-items: baseline;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(246, 242, 234, 0.10);
+      font-size: 0.94rem;
+    }
+    .payment-row:last-child { border-bottom: none; }
+    .payment-row__pct {
+      color: var(--clay-soft);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+    }
+    .payment-row__amt {
+      color: var(--paper-pure);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .payment-row__desc {
+      color: rgba(246, 242, 234, 0.78);
+    }
+
     /* 07. Closing */
     .closing {
       text-align: center;
@@ -613,6 +646,8 @@
       .span-4, .span-3 { grid-column: span 6; }
       .process-row { grid-template-columns: 44px 1fr; }
       .process-row__desc { grid-column: 2; }
+      .payment-row { grid-template-columns: 48px 1fr; gap: 0.35rem 0.75rem; }
+      .payment-row__desc { grid-column: 2; }
       .deck-nav__links { display: none; }
     }
     @media (max-width: 580px) {
@@ -860,6 +895,26 @@
           <li>Burkolatkiosztási tervek</li>
           <li>Konszignációs lista</li>
           <li>Folyamatos szakmai támogatás</li>
+        </ul>
+
+        <div class="pricing-divider"></div>
+        <div class="pricing-includes-title">Fizetési ütemezés</div>
+        <ul class="payment-list">
+          <li class="payment-row">
+            <span class="payment-row__pct">40%</span>
+            <span class="payment-row__amt">530.944 Ft + ÁFA</span>
+            <span class="payment-row__desc">a szerződés aláírásakor</span>
+          </li>
+          <li class="payment-row">
+            <span class="payment-row__pct">30%</span>
+            <span class="payment-row__amt">398.208 Ft + ÁFA</span>
+            <span class="payment-row__desc">a végleges koncepció elfogadásakor</span>
+          </li>
+          <li class="payment-row">
+            <span class="payment-row__pct">30%</span>
+            <span class="payment-row__amt">398.208 Ft + ÁFA</span>
+            <span class="payment-row__desc">a teljes tervdokumentáció átadásakor</span>
+          </li>
         </ul>
       </div>
     </div>
