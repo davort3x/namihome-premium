@@ -1552,6 +1552,7 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 2rem 1.25rem;
   pointer-events: auto;
   overflow: hidden;
   background: rgba(12, 11, 10, 0.78);
@@ -1559,7 +1560,7 @@ a { color: inherit; text-decoration: none; }
   -webkit-backdrop-filter: blur(22px);
   opacity: 1;
   will-change: opacity;
-  transition: opacity 1.55s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 2.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .preloader.is-opening {
   pointer-events: none;
@@ -1575,15 +1576,15 @@ a { color: inherit; text-decoration: none; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: clamp(1rem, 2.4vh, 1.9rem);
   opacity: 1;
   transform: scale(1) translateY(0);
   filter: blur(0px);
   will-change: opacity, transform, filter;
   transition:
-    opacity 1.3s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 1.5s cubic-bezier(0.4, 0, 0.2, 1),
-    filter 1.35s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity 1.9s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 2.15s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 1.95s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .preloader.is-opening .preloader__stage {
   opacity: 0;
@@ -1592,14 +1593,15 @@ a { color: inherit; text-decoration: none; }
 }
 .preloader__svg {
   display: block;
-  height: clamp(360px, 75vh, 780px);
+  height: clamp(270px, 56vh, 580px);
   width: auto;
-  max-width: 92vw;
+  max-width: 88vw;
   overflow: visible;
 }
 .preloader__svg line,
 .preloader__svg circle,
-.preloader__svg path {
+.preloader__svg path,
+.preloader__wordmark path {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -1611,7 +1613,7 @@ a { color: inherit; text-decoration: none; }
 .preloader__svg .pre-guides circle {
   stroke: rgba(184, 155, 118, 0.22);
   stroke-width: 0.65;
-  animation: preDraw 0.95s var(--ease-expo) 0.05s forwards;
+  animation: preDraw 1.05s var(--ease-expo) 0.05s forwards;
 }
 .preloader__svg .pre-guides .is-faint {
   stroke: rgba(228, 216, 198, 0.11);
@@ -1651,14 +1653,50 @@ a { color: inherit; text-decoration: none; }
 .preloader__svg .pre-depth--far .s3 { animation-delay: 0.68s; }
 .preloader__svg .pre-depth--far .s4 { animation-delay: 0.90s; }
 
+/* Branded NAMI hairline wordmark + HOME DESIGN lockup */
+.preloader__lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.45rem, 1vh, 0.75rem);
+  width: clamp(210px, 34vw, 350px);
+  max-width: 82vw;
+}
+.preloader__wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.preloader__wordmark .pre-wm-depth path {
+  stroke: rgba(200, 178, 149, 0.34);
+  stroke-width: 1.0;
+}
+.preloader__wordmark .pre-wm-front path {
+  stroke: rgba(246, 242, 234, 0.92);
+  stroke-width: 1.45;
+}
+.preloader__wordmark .w1 { animation: preDraw 0.22s linear 0.50s forwards; }
+.preloader__wordmark .w2 { animation: preDraw 0.22s linear 0.60s forwards; }
+.preloader__wordmark .w3 { animation: preDraw 0.22s linear 0.70s forwards; }
+.preloader__wordmark .w4 { animation: preDraw 0.22s linear 0.80s forwards; }
+.preloader__wordmark .w5 { animation: preDraw 0.22s linear 0.90s forwards; }
+.preloader__wordmark .w6 { animation: preDraw 0.26s linear 1.00s forwards; }
+.preloader__wordmark .w7 { animation: preDraw 0.22s linear 1.12s forwards; }
+.preloader__wordmark .w8 { animation: preDraw 0.20s linear 1.22s forwards; }
+.preloader__wordmark .pre-wm-depth path { animation-delay: 0.62s; }
+
 .preloader__word {
-  font-size: 0.72rem;
-  letter-spacing: 0.38em;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.85vw, 1.38rem);
+  font-weight: 300;
+  letter-spacing: 0.44em;
+  padding-left: 0.44em;
   text-transform: uppercase;
-  color: var(--light-55);
+  color: rgba(246, 242, 234, 0.86);
   white-space: nowrap;
   opacity: 0;
-  animation: preReveal 0.7s var(--ease-expo) 0.25s forwards;
+  animation: preReveal 0.85s var(--ease-expo) 0.78s forwards;
 }
 @keyframes preDraw {
   from { stroke-dashoffset: 1; }
