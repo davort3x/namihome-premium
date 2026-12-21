@@ -1555,16 +1555,15 @@ a { color: inherit; text-decoration: none; }
   pointer-events: auto;
   overflow: hidden;
   background: rgba(12, 11, 10, 0.78);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   opacity: 1;
-  transition: opacity 0.9s var(--ease-expo), backdrop-filter 0.9s var(--ease-expo), -webkit-backdrop-filter 0.9s var(--ease-expo);
+  will-change: opacity;
+  transition: opacity 1.55s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .preloader.is-opening {
   pointer-events: none;
   opacity: 0;
-  backdrop-filter: blur(0px);
-  -webkit-backdrop-filter: blur(0px);
 }
 .preloader.is-done {
   display: none;
@@ -1576,19 +1575,26 @@ a { color: inherit; text-decoration: none; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.35rem;
-  transition: opacity 0.75s var(--ease-expo), transform 0.9s var(--ease-expo), filter 0.85s var(--ease-expo);
+  gap: 1.5rem;
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  filter: blur(0px);
+  will-change: opacity, transform, filter;
+  transition:
+    opacity 1.3s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 1.5s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 1.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .preloader.is-opening .preloader__stage {
   opacity: 0;
-  transform: scale(1.045);
-  filter: blur(10px);
+  transform: scale(1.065) translateY(-10px);
+  filter: blur(14px);
 }
 .preloader__svg {
   display: block;
-  height: clamp(260px, 50vh, 520px);
+  height: clamp(360px, 75vh, 780px);
   width: auto;
-  max-width: 82vw;
+  max-width: 92vw;
   overflow: visible;
 }
 .preloader__svg line,
