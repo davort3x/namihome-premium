@@ -523,7 +523,8 @@ def tmi_partner_band(is_hu):
 def closing_cta_band(is_hu):
     wa_href = WHATSAPP_HU if is_hu else WHATSAPP_EN
     return f'''
-    <section class="band-charcoal" style="text-align:center;">
+    <section class="band-charcoal cta-particles-band" style="text-align:center;">
+      <canvas class="cta-particles-canvas" data-nami-particles="portal" aria-hidden="true"></canvas>
       <div class="wrap">
         <p class="label-caps" style="justify-content:center; margin-bottom:1.5rem;">{'Kapcsolat' if is_hu else 'Commission'}</p>
         <h2 class="display-lg">{'Van egy ötleted?' if is_hu else 'Have a residence in mind?'}</h2>
@@ -2333,7 +2334,7 @@ def optimize_images_in_html(html):
 def minify_assets():
     css_src = (ROOT / 'styles.css').read_text(encoding='utf-8')
     (ROOT / 'styles.min.css').write_text(rcssmin.cssmin(css_src), encoding='utf-8')
-    for js_name in ('app.js', 'calculator.js'):
+    for js_name in ('app.js', 'calculator.js', 'nami-particles.js'):
         src = (ROOT / js_name).read_text(encoding='utf-8')
         out = ROOT / js_name.replace('.js', '.min.js')
         out.write_text(rjsmin.jsmin(src), encoding='utf-8')

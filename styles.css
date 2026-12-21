@@ -233,8 +233,7 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   background: linear-gradient(to bottom, rgba(12, 11, 10, 0.78) 0%, rgba(12, 11, 10, 0) 100%);
-  transition: background-color 0.4s var(--ease-expo), height 0.4s var(--ease-expo), transform 0.4s var(--ease-expo), border-color 0.4s ease;
-  border-bottom: 1px solid transparent;
+  transition: background-color 0.4s var(--ease-expo), height 0.4s var(--ease-expo), transform 0.4s var(--ease-expo);
 }
 
 .site-header.is-solid,
@@ -243,7 +242,6 @@ a { color: inherit; text-decoration: none; }
   background: rgba(14, 13, 12, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom-color: var(--rule-dark);
 }
 
 .site-header.is-hidden {
@@ -2305,5 +2303,43 @@ a { color: inherit; text-decoration: none; }
   }
   .spec-dossier *, .dossier-row span, .dossier-row strong, .dossier-kpi__big { color: #111 !important; }
 }
+
+/* ==========================================================================
+   3D Architectural Pure Hairlines Portal (Closing Commission CTA)
+   ========================================================================== */
+.cta-particles-band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.cta-particles-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(12, 11, 10, 0.22) 0%, rgba(12, 11, 10, 0.72) 74%);
+}
+.cta-particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-expo);
+}
+.cta-particles-canvas.is-ready {
+  opacity: 1;
+}
+.cta-particles-band > .wrap {
+  position: relative;
+  z-index: 2;
+}
+@media print {
+  .cta-particles-canvas { display: none !important; }
+}
+
 
 
