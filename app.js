@@ -27,8 +27,8 @@
           resolve();
           window.setTimeout(() => {
             preloader.classList.add('is-done');
-          }, 2350);
-        }, 1850);
+          }, 1120);
+        }, 650);
       });
     }
   }
