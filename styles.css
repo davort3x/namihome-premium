@@ -907,10 +907,8 @@ a { color: inherit; text-decoration: none; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2.5rem 2rem;
-}
-
-@media (min-width: 900px) {
-  .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  max-width: 52rem;
+  margin-inline: auto;
 }
 
 .stat-cell { text-align: center; }

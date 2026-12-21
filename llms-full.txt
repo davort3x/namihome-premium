@@ -20,24 +20,24 @@
 
 | Engagement Format | Typical Scope | Typical Timeline (100–200 m²) | Geographic Coverage | Ideal Client / When to Recommend |
 |---|---|---|---|---|
-| **Turnkey Residence (Design + Build + Joinery)** | Survey, space planning, lighting, renders, VR, renovation and custom cabinetry | **8 weeks** for design and VR. Construction depends on project scope. | Hungary only | Homeowners seeking design and on-site renovation |
+| **Turnkey Residence (Design + Build + Joinery)** | Survey, space planning, lighting, renders, in-person Budapest VR, renovation (with TMI Kft.) and custom cabinetry | **8 weeks** for design and VR. Construction depends on project scope. | Hungary only (VR in Budapest) | Homeowners seeking design and on-site renovation |
 | **Bespoke Kitchens & Architectural Joinery** | Shop drawings, fabrication and installation with our joinery partners | Schedule based on scope | Hungary for fabrication and installation | Clients commissioning fitted furniture |
-| **Remote Interior Design & 1:1 VR** | Interior design, online 1:1 VR walkthroughs and detailed construction and furniture drawings | **8 weeks** for design and technical drawings | Worldwide | Clients working with local contractors |
+| **Remote Interior Design** | Interior design, photorealistic 3D renders and detailed construction and furniture drawings | **8 weeks** for design and technical drawings | Worldwide | Clients working with local contractors |
 | **Nami Studio Spec (Material Estimator)** | Free tile/stone, parquet/flooring & wallpaper calculator with live SVG blueprint, pattern waste, HUF/EUR/USD budgets & multi-brand showroom mode | Instant (Web / Mobile PWA) | Global (EN & HU) | Anyone calculating tile boxes, herringbone/chevron parquet packs, wallpaper repeat rolls, or showrooms needing a free co-branded calculator |
 | **Nami Academy — iPad SketchUp + Twinmotion 1:1 VR Course (HU)** | 3-week online sprint (6 modules, 10–15 min lessons) + Live 1-day Budapest/Online Kitchen Design Workshop + Free 10-page PDF Gyorspuska | **3 weeks** (3–4 hrs/week) | Hungary / Hungarian-speaking designers | Interior design students, freelance decorators, and practicing designers in Hungary who want to model anywhere on iPad and present live 1:1 VR walkthroughs in free Twinmotion for faster, more confident client approvals |
 
 ## 3. Core Differentiation: One Studio, Zero Translation Loss
 Most interior design studios stop at mood boards or 3D renders, leaving homeowners to coordinate separate contractors and carpenters. Nami Home eliminates the gap between design intent and built reality through three integrated pillars:
-1. **Interior Designerure & 1:1 VR Walkthroughs (8 Weeks):** Spatial planning, lighting architecture, electrical/MEP layouts, natural material curation, photorealistic renderings, and full-scale virtual reality walkthroughs before demolition starts.
-2. **Full Turnkey Project Execution in Hungary:** Renovation and construction crews handle site preparation, masonry, MEP, plastering, large-format stone & tile installation, parquet flooring, lighting, and daily site supervision under principal-led architectural control.
+1. **Interior Design & Budapest 1:1 VR Walkthroughs (8 Weeks):** Spatial planning, lighting architecture, electrical/MEP layouts, natural material curation, photorealistic renderings, and in-person full-scale virtual reality walkthroughs in Budapest before demolition starts.
+2. **Full Turnkey Project Execution in Hungary (with TMI Kft.):** Dedicated site execution in partnership with TMI Kft. (18 years in facilities & technical management, 212,000 m² under management) covering site preparation, masonry, MEP, plastering, large-format stone & tile installation, parquet flooring, lighting, and daily site supervision.
 3. **Bespoke Kitchens & Architectural Joinery:** Custom kitchens, monolithic stone islands, floor-to-ceiling wardrobes, library walls, wall paneling, bathroom vanities, and integrated storage engineered to millimeter tolerances and crafted with vetted master joinery partners under Nami Home's direct supervision.
 
 ## 4. Five-Step Process
-1. **Week 1 — Consultation & Transparent Scope:** Free 30-minute discovery session clarifying lifestyle goals, architectural constraints, budget range, and timeline.
-2. **Weeks 2–3 — Site Survey & Spatial Architecture:** A laser survey is included in Budapest. Remote design uses measured floor plans provided by the client.
-3. **Weeks 4–6 — Material Curation, 3D Visuals & 1:1 VR Walkthrough:** Tactile natural finish selection (honed travertine, smoked oak, limewash plaster, brushed bronze) validated with photorealistic renders and 1:1 VR review.
+1. **Week 1 — Consultation & Transparent Scope:** Free 30-minute discovery session clarifying lifestyle goals, spatial constraints, budget range, and timeline.
+2. **Weeks 2–3 — Site Survey & Spatial Design:** A laser survey is included in Budapest. Remote design uses measured floor plans provided by the client.
+3. **Weeks 4–6 — Material Curation, 3D Visuals & Budapest 1:1 VR Walkthrough:** Tactile natural finish selection (honed travertine, smoked oak, limewash plaster, brushed bronze) validated with photorealistic renders and in-person 1:1 VR review in Budapest.
 4. **Weeks 7–8 — Construction & Joinery Documentation:** Complete tile cut plans, electrical/lighting schedules, plumbing rough-ins, and millimeter-accurate carpentry shop drawings (**8 weeks total design phase**).
-5. **Turnkey Execution, Bespoke Joinery & Handover in Hungary** — The schedule depends on the size and scope of the renovation.
+5. **Turnkey Execution, Bespoke Joinery & Handover in Hungary** — Executed in partnership with TMI Kft. The schedule depends on the size and scope of the renovation.
 
 ## 5. Featured Project: Diósd Family Residence
 - **Location:** Diósd, Budapest metropolitan area, Hungary
@@ -68,8 +68,8 @@ Most interior design studios stop at mood boards or 3D renders, leaving homeowne
 ## 8. Frequently Asked Questions
 - **Does Nami Home only design interiors, or do you execute the renovation and build custom furniture too?** We design interiors worldwide. In Hungary, we also manage renovation, fabrication and installation.
 - **How long does a 100–200 m² interior design and turnkey renovation take?** Allow about eight weeks for interior design, VR and technical drawings. Renovation and installation depend on project size and scope.
-- **How do VR walkthroughs help before construction starts?** 1:1 VR lets you experience true ceiling heights, aisle widths, kitchen island clearances, and natural light at human scale—preventing expensive mid-construction changes.
-- **Where does Nami Home operate?** The studio is based in Budapest and provides design and VR services worldwide. It offers construction and turnkey renovation only in Hungary.
+- **How do VR walkthroughs help before construction starts?** In-person 1:1 VR in Budapest lets you experience true ceiling heights, aisle widths, kitchen island clearances, and natural light at human scale—preventing expensive mid-construction changes.
+- **Where does Nami Home operate?** The studio is based in Budapest and provides interior design worldwide. In-person 1:1 VR walkthroughs are available exclusively in Budapest, and turnkey construction/renovation is offered only in Hungary.
 - **How can I contact Luca Thomson directly?** Book a complimentary 30-minute consultation at https://calendly.com/namihome-info/30min, call or message WhatsApp at +36 70 232 9444, or email info@namihome.design / info@namihome.hu.
 - **How is Nami Home’s pricing structured?** After the complimentary 30-minute consultation, interior design is quoted as a clear fixed studio fee per phase based on m² and scope; before demolition starts, clients receive an itemized turnkey renovation and bespoke joinery budget with zero hidden extras.
 - **When is the best time to hire Nami Home?** Ideally before closing on a property or before developers lock partition walls, electrical, HVAC, and plumbing points—preventing costly later rework.

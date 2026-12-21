@@ -316,7 +316,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" /><style>.preloader{{display:none!important}}</style></noscript>
-  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=34" />
+  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=35" />
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
@@ -813,7 +813,7 @@ def page_home(lang):
         <p class="label-caps label-caps--dark">{'Rólunk · Stúdió' if is_hu else 'About · The Studio'}</p>
         <h2 class="display-md">{'Minden tér egy' if is_hu else 'Every space built'} <strong style="font-weight:500;">{'teljes megvalósítás.' if is_hu else 'without compromise.'}</strong></h2>
         <p class="split-50__copy">
-          {'A világ bármely pontján legyen is az otthonod, budapesti stúdiónkban megtervezzük, és VR-ban már a kivitelezés előtt bejárhatod. Magyarországon a teljes felújítást és az egyedi bútorok elkészítését is vállaljuk.' if is_hu else 'From our Budapest studio, we design homes worldwide. Explore each room at full scale in VR before work begins. In Hungary, we also manage the renovation and make bespoke furniture with our joinery partners.'}
+          {'Budapesti székhelyű stúdiónkból a világ bármely pontjára tervezünk otthonokat — fotórealisztikus látványtervekkel és részletes kiviteli rajzokkal. Budapesten személyes, 1:1 méretarányú VR-bejárást, Magyarországon pedig a teljes kulcsrakész kivitelezést és az egyedi bútorok elkészítését is vállaljuk.' if is_hu else 'Based in Budapest, we design homes worldwide with photorealistic 3D visuals and builder-ready drawings. In Budapest, we also offer in-person 1:1 VR walkthroughs—and across Hungary, full turnkey renovation and bespoke furniture with our partners.'}
         </p>
         <blockquote class="split-50__quote">
           {'„Amikor a tervezés, a kivitelezés és az egyedi bútorgyártás egyetlen kézben marad, a kész otthon pontosan olyan időtálló és nyugodt lesz, mint a terv.”' if is_hu else '“When design, site execution, and bespoke joinery are held under one studio standard, nothing is ever lost between the vision and the finished home.”'}
@@ -849,24 +849,16 @@ def page_home(lang):
       </div>
     </section>
 
-    <!-- 4. 4-Column Obsidian Authority & Capabilities Proof Strip -->
+    <!-- 4. 2-Column Obsidian Authority & Capabilities Proof Strip -->
     <section class="stats-strip reveal" aria-label="Studio Authority">
       <div class="wrap stats-grid">
         <div class="stat-cell">
           <p class="stat-cell__num tabular">1:1</p>
-          <p class="stat-cell__lbl">{'VR Virtuális Bejárás' if is_hu else 'VR Scale Walkthrough'}</p>
+          <p class="stat-cell__lbl">{'VR Virtuális Bejárás · Budapest' if is_hu else 'VR Scale Walkthrough · Budapest'}</p>
         </div>
         <div class="stat-cell">
           <p class="stat-cell__num tabular">8 {'hét' if is_hu else 'wk'}</p>
-          <p class="stat-cell__lbl">{'Teljes Tervezés & VR' if is_hu else 'Full Design & 1:1 VR'}</p>
-        </div>
-        <div class="stat-cell">
-          <p class="stat-cell__num tabular">{len(MANIFEST)}</p>
-          <p class="stat-cell__lbl">{'Látványterv · Villa Diósd' if is_hu else 'Villa Diósd renders'}</p>
-        </div>
-        <div class="stat-cell">
-          <p class="stat-cell__num tabular">100%</p>
-          <p class="stat-cell__lbl">{'Egyedi Bútor & Konyha' if is_hu else 'Bespoke Kitchens & Joinery'}</p>
+          <p class="stat-cell__lbl">{'Teljes Tervezés' if is_hu else 'Full Interior Design'}</p>
         </div>
       </div>
     </section>
@@ -875,10 +867,10 @@ def page_home(lang):
     <section class="band-dark reveal" style="border-bottom:1px solid var(--rule-dark);">
       <div class="wrap vr-split">
         <div>
-          <p class="label-caps" style="margin-bottom:1.25rem;">{'1:1 VR Technológia' if is_hu else '1:1 VR Walkthroughs'}</p>
+          <p class="label-caps" style="margin-bottom:1.25rem;">{'1:1 VR Technológia · Budapest' if is_hu else '1:1 VR Walkthroughs · Budapest'}</p>
           <h2 class="display-md">{'A látványterv megmutatja, hogyan néz ki.' if is_hu else 'Renders show how a room looks.'} <strong style="display:block; font-weight:500; color:var(--paper-pure);">{'A VR megmutatja, milyen benne élni.' if is_hu else 'VR reveals how it feels.'}</strong></h2>
           <p style="margin-top:1.5rem; color:var(--light-75); font-size:1.02rem; line-height:1.78; max-width:46ch;">
-            {'Mielőtt egyetlen fal megmozdulna vagy kőlapot vágnánk, járd körbe otthonod valódi 1:1 méretarányban. Ellenőrizd a konyhasziget közlekedőit, a belmagasságot és a természetes fényeket — budapesti stúdiónkban vagy távolról, a világ bármely pontjáról.' if is_hu else 'Before a single wall moves or a slab of stone is cut, step inside your future residence at true 1:1 human scale. Test kitchen clearances, ceiling heights, and natural light—in our Budapest studio or online from anywhere in the world.'}
+            {'Mielőtt egyetlen fal megmozdulna vagy kőlapot vágnánk, járd körbe jövőbeli otthonod valódi 1:1 méretarányban Budapesten. Ellenőrizd a konyhasziget közlekedőit, a belmagasságot és a természetes fényeket még a kivitelezés előtt.' if is_hu else 'Before a single wall moves or a slab of stone is cut, step inside your future residence at true 1:1 human scale in Budapest. Test kitchen clearances, ceiling heights, and natural light in person before construction begins.'}
           </p>
           <div style="margin-top:2.25rem;">
             <button type="button" class="btn btn--outline-white" data-open-booking>{'VR bemutató kérése' if is_hu else 'Book a VR Preview'}</button>
@@ -1088,15 +1080,15 @@ def page_services(lang):
          "Magyarországon milliméterpontos gyártmányterveink alapján, bevált asztalos partnereinkkel valósítjuk meg az egyedi bútorokat." if is_hu else "We design each piece to fit your home. In Hungary, our joinery partners use our detailed drawings to build and install your bespoke furniture."),
         ("03",
          "Online belsőépítészeti tervezés" if is_hu else "Remote Interior Design",
-         "Világszerte · 8 hét és 1:1 VR" if is_hu else "Worldwide · 8 Weeks & 1:1 VR",
+         "Világszerte · 8 hét tervezés" if is_hu else "Worldwide · 8-Week Design",
          "/assets/renders/bathroom-1.jpg",
-         "Online egyeztetünk, majd VR-ban közösen bejárjuk a megtervezett otthont. A részletes kiviteli és bútorterveket átadjuk a helyi szakembereknek." if is_hu else "Wherever you live, we review the design with you online, walk through your home together in VR and prepare detailed construction and furniture drawings for your local team.")
+         "Online egyeztetünk, fotórealisztikus 3D látványtervekkel mutatjuk be az elképzelést, majd a részletes kiviteli és bútorterveket átadjuk a helyi szakembereknek." if is_hu else "Wherever you live, we review the design with you online through photorealistic 3D renders and prepare detailed construction and furniture drawings for your local team.")
     ]
     commitments = [
         ("Ingyenes 30 perces konzultáció" if is_hu else "Complimentary 30-Minute Discovery",
          "Átlátható szakmai egyeztetés a térről, a költségkeretről és a reális ütemtervről." if is_hu else "Direct clarity on spatial potential, budget range, and realistic timeline before committing."),
-        ("1:1 méretarányú VR bejárás" if is_hu else "True-Scale 1:1 VR Walkthrough",
-         "Valódi arányokban járod be jövőbeli otthonodat még az első fal megmozdítása előtt." if is_hu else "Experience ceiling heights, stone textures, and daylight at human scale before demolition."),
+        ("1:1 méretarányú VR bejárás · Budapest" if is_hu else "True-Scale 1:1 VR Walkthrough · Budapest",
+         "Valódi arányokban járod be jövőbeli otthonodat Budapesten, még az első fal megmozdítása előtt." if is_hu else "Experience ceiling heights, stone textures, and daylight at human scale in Budapest before demolition."),
         ("Milliméterpontos kiviteli & bútortervek" if is_hu else "Millimeter Construction & Millwork CAD",
          "Burkolatkiosztás, gépészeti és világítási tervek, valamint asztalos gyártmányrajzok." if is_hu else "Tile-cut elevations, lighting schedules, MEP rough-ins, and builder-ready joinery drawings."),
         ("Személyes vezető tervezői felügyelet" if is_hu else "Lead Designer Personal Oversight",
@@ -1182,9 +1174,9 @@ def page_services(lang):
     ]
     title = "Szolgáltatások — Belsőépítészet & Kivitelezés | Nami Home" if is_hu else "Services — Interior Design & Turnkey Build | Nami Home"
     desc = (
-        "Kulcsrakész belsőépítészet és egyedi konyhák Magyarországon, valamint távoli belsőépítészeti tervezés és 1:1 VR bejárás a világ bármely pontjára."
+        "Kulcsrakész belsőépítészet, budapesti 1:1 VR-bejárás és egyedi konyhák Magyarországon, valamint online belsőépítészeti tervezés a világ bármely pontjára."
         if is_hu else
-        "Turnkey interior design, renovations, and bespoke kitchens in Hungary, plus remote interior design and 1:1 VR walkthroughs for residences worldwide."
+        "Turnkey interior design, Budapest 1:1 VR walkthroughs, and bespoke kitchens in Hungary, plus remote interior design for residences worldwide."
     )
     return render_shell('services', lang, title, desc, body, extra_graph=services_graph, solid_header=True, og_image='/assets/renders/modern-oak-kitchen-with-stone-island-22.jpg')
 
@@ -1266,7 +1258,7 @@ def page_contact(lang):
                 <div class="field"><label for="fArea">{'Alapterület' if is_hu else 'Approx. Area'}</label><input id="fArea" name="area" type="text" placeholder="120–200 m²" /></div>
                 <div class="field form-full"><label for="fScope">{'Szolgáltatás' if is_hu else 'Scope'}</label><select id="fScope" name="scope">
                   <option>{'Tervezés és kulcsrakész kivitelezés · Csak Magyarországon' if is_hu else 'Design and turnkey renovation · Hungary only'}</option>
-                  <option>{'Belsőépítészeti tervezés és 1:1 VR · Világszerte' if is_hu else 'Interior design and 1:1 VR · Worldwide'}</option>
+                  <option>{'Online belsőépítészeti tervezés · Világszerte' if is_hu else 'Remote interior design · Worldwide'}</option>
                   <option>{'Többmárkás forgalmazói kalkulátor partnerség' if is_hu else 'Multi-Brand Distributor Calculator Partnership'}</option>
                 </select></div>
                 <div class="field form-full"><label for="fNotes">{'Részletek' if is_hu else 'Project Notes'}</label><textarea id="fNotes" name="message"></textarea></div>
@@ -2369,7 +2361,7 @@ def page_404():
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.min.css?v=34" />
+  <link rel="stylesheet" href="/styles.min.css?v=35" />
 </head>
 <body style="background:var(--dark); color:var(--paper-pure); min-height:100vh; display:flex; flex-direction:column;">
   <header class="site-header is-solid">
