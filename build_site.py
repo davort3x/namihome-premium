@@ -315,7 +315,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=29" />
+  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=30" />
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
@@ -445,7 +445,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
     <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="{'Következő kép' if is_hu else 'Next'}">›</button>
   </div>
 
-  <script src="/app.min.js?v=25" defer></script>
+  <script src="/app.min.js?v=26" defer></script>
   {extra_scripts}
 </body>
 </html>'''
@@ -563,38 +563,46 @@ def page_home(lang):
     )
 
     body = f'''
-    <!-- Ceremonial Architectural Double-Door Preloader (Fine Hairline Nami Emblem Parts Left & Right) -->
+    <!-- Ceremonial Architectural Preloader (50vh Single-Line Hairline Emblem + Frosted Blur Dissolve) -->
     <div class="preloader" id="preloader" aria-hidden="true">
-      <div class="preloader__door preloader__door--left">
-        <span class="preloader__half preloader__half--left">
-          <svg class="preloader__svg" viewBox="0 0 144 260" fill="none" aria-hidden="true">
-            <g class="pre-line pre-line--back" transform="translate(4 3)">
-              <path pathLength="1" d="M 3 67 A 64 64 0 0 1 67 3 L 67 89 A 64 64 0 0 1 3 153 Z" />
-              <path pathLength="1" d="M 3 162 A 64 64 0 0 1 67 226 L 67 256 L 3 256 Z" />
-            </g>
-            <g class="pre-line pre-line--front">
-              <path pathLength="1" d="M 3 67 A 64 64 0 0 1 67 3 L 67 89 A 64 64 0 0 1 3 153 Z" />
-              <path pathLength="1" d="M 3 162 A 64 64 0 0 1 67 226 L 67 256 L 3 256 Z" />
-            </g>
-          </svg>
-        </span>
+      <div class="preloader__stage">
+        <svg class="preloader__svg" viewBox="-36 -28 216 316" fill="none" aria-hidden="true">
+          <!-- Architectural drafting datum lines & compass arcs -->
+          <g class="pre-guides">
+            <line pathLength="1" x1="71.5" y1="-22" x2="71.5" y2="282" />
+            <line pathLength="1" x1="-30" y1="157.5" x2="174" y2="157.5" />
+            <line pathLength="1" x1="3" y1="-10" x2="3" y2="270" class="is-faint" />
+            <line pathLength="1" x1="140" y1="-10" x2="140" y2="270" class="is-faint" />
+            <line pathLength="1" x1="-18" y1="3" x2="162" y2="3" class="is-faint" />
+            <line pathLength="1" x1="-18" y1="256" x2="162" y2="256" class="is-faint" />
+            <circle pathLength="1" cx="67" cy="67" r="64" class="is-arc" />
+            <circle pathLength="1" cx="76" cy="89" r="64" class="is-arc" />
+            <circle pathLength="1" cx="3" cy="226" r="64" class="is-arc" />
+            <circle pathLength="1" cx="140" cy="226" r="64" class="is-arc" />
+          </g>
+          <!-- Secondary 3D offset architectural depth lines -->
+          <g class="pre-depth pre-depth--far" transform="translate(8 6)">
+            <path pathLength="1" class="s1" d="M 3 153 L 3 67 A 64 64 0 0 1 67 3 L 67 89 A 64 64 0 0 1 3 153 Z" />
+            <path pathLength="1" class="s2" d="M 76 25 A 64 64 0 0 1 140 89 L 140 153 A 64 64 0 0 1 76 89 Z" />
+            <path pathLength="1" class="s3" d="M 76 226 A 64 64 0 0 1 140 162 L 140 256 L 76 256 Z" />
+            <path pathLength="1" class="s4" d="M 67 256 L 3 256 L 3 162 A 64 64 0 0 1 67 226 Z" />
+          </g>
+          <g class="pre-depth pre-depth--mid" transform="translate(4 3)">
+            <path pathLength="1" class="s1" d="M 3 153 L 3 67 A 64 64 0 0 1 67 3 L 67 89 A 64 64 0 0 1 3 153 Z" />
+            <path pathLength="1" class="s2" d="M 76 25 A 64 64 0 0 1 140 89 L 140 153 A 64 64 0 0 1 76 89 Z" />
+            <path pathLength="1" class="s3" d="M 76 226 A 64 64 0 0 1 140 162 L 140 256 L 76 256 Z" />
+            <path pathLength="1" class="s4" d="M 67 256 L 3 256 L 3 162 A 64 64 0 0 1 67 226 Z" />
+          </g>
+          <!-- Primary continuous single-line architectural stroke -->
+          <g class="pre-single">
+            <path pathLength="1" class="s1" d="M 3 153 L 3 67 A 64 64 0 0 1 67 3 L 67 89 A 64 64 0 0 1 3 153 Z" />
+            <path pathLength="1" class="s2" d="M 76 25 A 64 64 0 0 1 140 89 L 140 153 A 64 64 0 0 1 76 89 Z" />
+            <path pathLength="1" class="s3" d="M 76 226 A 64 64 0 0 1 140 162 L 140 256 L 76 256 Z" />
+            <path pathLength="1" class="s4" d="M 67 256 L 3 256 L 3 162 A 64 64 0 0 1 67 226 Z" />
+          </g>
+        </svg>
+        <span class="preloader__word">NAMI HOME DESIGN</span>
       </div>
-      <div class="preloader__door preloader__door--right">
-        <span class="preloader__half preloader__half--right">
-          <svg class="preloader__svg" viewBox="0 0 144 260" fill="none" aria-hidden="true">
-            <g class="pre-line pre-line--back" transform="translate(4 3)">
-              <path pathLength="1" d="M 76 25 A 64 64 0 0 1 140 89 L 140 153 A 64 64 0 0 1 76 89 Z" />
-              <path pathLength="1" d="M 76 226 A 64 64 0 0 1 140 162 L 140 256 L 76 256 Z" />
-            </g>
-            <g class="pre-line pre-line--front">
-              <path pathLength="1" d="M 76 25 A 64 64 0 0 1 140 89 L 140 153 A 64 64 0 0 1 76 89 Z" />
-              <path pathLength="1" d="M 76 226 A 64 64 0 0 1 140 162 L 140 256 L 76 256 Z" />
-            </g>
-          </svg>
-        </span>
-      </div>
-      <div class="preloader__seam"></div>
-      <span class="preloader__word">NAMI HOME DESIGN</span>
     </div>
 
     <!-- 1. 100vh Full-Bleed SketchUp Lines -> Clay -> Render 3D Orbit Hero -->
@@ -2386,7 +2394,7 @@ def page_404():
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.min.css?v=29" />
+  <link rel="stylesheet" href="/styles.min.css?v=30" />
 </head>
 <body style="background:var(--dark); color:var(--paper-pure); min-height:100vh; display:flex; flex-direction:column;">
   <header class="site-header is-solid">

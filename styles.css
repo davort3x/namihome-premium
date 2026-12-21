@@ -1549,119 +1549,114 @@ a { color: inherit; text-decoration: none; }
   position: fixed;
   inset: 0;
   z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: auto;
   overflow: hidden;
-  --emblem-w: 76px;
-  --emblem-h: 138px;
+  background: rgba(12, 11, 10, 0.78);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  opacity: 1;
+  transition: opacity 0.9s var(--ease-expo), backdrop-filter 0.9s var(--ease-expo), -webkit-backdrop-filter 0.9s var(--ease-expo);
 }
 .preloader.is-opening {
   pointer-events: none;
+  opacity: 0;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
 }
 .preloader.is-done {
   display: none;
   visibility: hidden;
   pointer-events: none;
 }
-.preloader__door {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  background: var(--dark);
-  overflow: hidden;
-  will-change: transform;
-  transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
+.preloader__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.35rem;
+  transition: opacity 0.75s var(--ease-expo), transform 0.9s var(--ease-expo), filter 0.85s var(--ease-expo);
 }
-.preloader__door--left {
-  left: 0;
-  border-right: 1px solid rgba(200, 178, 149, 0.14);
-}
-.preloader__door--right {
-  right: 0;
-  border-left: 1px solid rgba(200, 178, 149, 0.14);
-}
-.preloader.is-opening .preloader__door--left {
-  transform: translate3d(-100%, 0, 0);
-}
-.preloader.is-opening .preloader__door--right {
-  transform: translate3d(100%, 0, 0);
-}
-.preloader__half {
-  position: absolute;
-  top: 50%;
-  width: var(--emblem-w);
-  height: var(--emblem-h);
-  margin-top: calc(var(--emblem-h) * -0.5 - 16px);
-  display: block;
-}
-.preloader__half--left {
-  right: calc(var(--emblem-w) * -0.5);
-}
-.preloader__half--right {
-  left: calc(var(--emblem-w) * -0.5);
+.preloader.is-opening .preloader__stage {
+  opacity: 0;
+  transform: scale(1.045);
+  filter: blur(10px);
 }
 .preloader__svg {
   display: block;
-  width: 100%;
-  height: 100%;
+  height: clamp(260px, 50vh, 520px);
+  width: auto;
+  max-width: 82vw;
   overflow: visible;
 }
-.preloader__svg .pre-line path {
+.preloader__svg line,
+.preloader__svg circle,
+.preloader__svg path {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
-  animation: preDraw 0.72s var(--ease-expo) forwards;
 }
-.preloader__svg .pre-line--back path {
-  stroke: rgba(184, 155, 118, 0.36);
-  stroke-width: 1.3;
-  animation-delay: 0.04s;
+/* Architectural drafting guides & compass circles */
+.preloader__svg .pre-guides line,
+.preloader__svg .pre-guides circle {
+  stroke: rgba(184, 155, 118, 0.22);
+  stroke-width: 0.65;
+  animation: preDraw 0.95s var(--ease-expo) 0.05s forwards;
 }
-.preloader__svg .pre-line--front path {
-  stroke: rgba(228, 216, 198, 0.88);
-  stroke-width: 1.75;
-  animation-delay: 0.12s;
+.preloader__svg .pre-guides .is-faint {
+  stroke: rgba(228, 216, 198, 0.11);
+  stroke-width: 0.55;
+  animation-delay: 0.14s;
 }
-.preloader__seam {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1px;
-  height: 186px;
-  transform: translate(-50%, -56%) scaleY(0);
-  background: linear-gradient(to bottom, transparent, rgba(200, 178, 149, 0.48), transparent);
-  animation: preSeam 0.65s var(--ease-expo) forwards;
-  transition: opacity 0.28s ease;
+.preloader__svg .pre-guides .is-arc {
+  stroke: rgba(184, 155, 118, 0.14);
+  stroke-width: 0.6;
+  animation-delay: 0.22s;
 }
-.preloader.is-opening .preloader__seam {
-  opacity: 0;
+/* Layered 3D architectural offset contours */
+.preloader__svg .pre-depth--far path {
+  stroke: rgba(184, 155, 118, 0.20);
+  stroke-width: 0.75;
 }
+.preloader__svg .pre-depth--mid path {
+  stroke: rgba(200, 178, 149, 0.34);
+  stroke-width: 0.95;
+}
+/* Primary continuous single-line stroke */
+.preloader__svg .pre-single path {
+  stroke: rgba(246, 242, 234, 0.90);
+  stroke-width: 1.35;
+}
+/* Sequential single-pen timing: s1 -> s2 -> s3 -> s4 */
+.preloader__svg .s1 { animation: preDraw 0.30s linear 0.02s forwards; }
+.preloader__svg .s2 { animation: preDraw 0.28s linear 0.30s forwards; }
+.preloader__svg .s3 { animation: preDraw 0.24s linear 0.56s forwards; }
+.preloader__svg .s4 { animation: preDraw 0.24s linear 0.78s forwards; }
+.preloader__svg .pre-depth--mid .s1 { animation-delay: 0.08s; }
+.preloader__svg .pre-depth--mid .s2 { animation-delay: 0.36s; }
+.preloader__svg .pre-depth--mid .s3 { animation-delay: 0.62s; }
+.preloader__svg .pre-depth--mid .s4 { animation-delay: 0.84s; }
+.preloader__svg .pre-depth--far .s1 { animation-delay: 0.14s; }
+.preloader__svg .pre-depth--far .s2 { animation-delay: 0.42s; }
+.preloader__svg .pre-depth--far .s3 { animation-delay: 0.68s; }
+.preloader__svg .pre-depth--far .s4 { animation-delay: 0.90s; }
+
 .preloader__word {
-  position: absolute;
-  left: 50%;
-  top: calc(50% + 76px);
-  transform: translateX(-50%);
-  font-size: 0.68rem;
-  letter-spacing: 0.36em;
+  font-size: 0.72rem;
+  letter-spacing: 0.38em;
   text-transform: uppercase;
   color: var(--light-55);
   white-space: nowrap;
-  animation: preReveal 0.7s var(--ease-expo) forwards;
-  transition: opacity 0.32s ease, transform 0.4s ease;
-}
-.preloader.is-opening .preloader__word {
   opacity: 0;
-  transform: translate(-50%, 8px);
+  animation: preReveal 0.7s var(--ease-expo) 0.25s forwards;
 }
 @keyframes preDraw {
-  from { stroke-dashoffset: 1; opacity: 0.25; }
-  to   { stroke-dashoffset: 0; opacity: 1; }
-}
-@keyframes preSeam {
-  from { opacity: 0; transform: translate(-50%, -56%) scaleY(0); }
-  to   { opacity: 1; transform: translate(-50%, -56%) scaleY(1); }
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
 }
 @keyframes preReveal {
   from { opacity: 0; transform: translateY(8px); }
