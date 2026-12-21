@@ -2460,6 +2460,7 @@ def main():
         write_page(en_p, BUILDERS[key]('en'), base=base)
         write_page(hu_p, BUILDERS[key]('hu'), base=base)
     write_page('/hu/kurzus/', page_kurzus_hu(), base=base)
+    write_redirect('/en/', '/', base=base)
     write_redirect('/llms/', '/llms.txt', base=base)
     write_redirect('/llms-full/', '/llms-full.txt', base=base)
     (ROOT / '404.html').write_text(apply_base_path(optimize_images_in_html(page_404()), base), encoding='utf-8')
