@@ -2430,6 +2430,24 @@ def page_404():
 </html>'''
 
 
+def write_redirect(src_path, target_path, base=''):
+    html = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Redirecting — Nami Home</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="{DOMAIN}{target_path}" />
+  <meta http-equiv="refresh" content="0; url={target_path}" />
+  <script>window.location.replace("{target_path}" + window.location.search + window.location.hash);</script>
+</head>
+<body>
+  <p>Redirecting to <a href="{target_path}">{target_path}</a>…</p>
+</body>
+</html>'''
+    write_page(src_path, html, base=base)
+
+
 def main():
     import sys
     base = ''
@@ -2442,8 +2460,10 @@ def main():
         write_page(en_p, BUILDERS[key]('en'), base=base)
         write_page(hu_p, BUILDERS[key]('hu'), base=base)
     write_page('/hu/kurzus/', page_kurzus_hu(), base=base)
+    write_redirect('/llms/', '/llms.txt', base=base)
+    write_redirect('/llms-full/', '/llms-full.txt', base=base)
     (ROOT / '404.html').write_text(apply_base_path(optimize_images_in_html(page_404()), base), encoding='utf-8')
-    print(f'Rebuilt & minified all {len(ROUTES) * 2 + 1} pages + 404.html ({len(ROUTES)} EN + {len(ROUTES) + 1} HU, base="{base or "/"}")!')
+    print(f'Rebuilt & minified all {len(ROUTES) * 2 + 1} pages + 404.html + llms redirects ({len(ROUTES)} EN + {len(ROUTES) + 1} HU, base="{base or "/"}")!')
 
 
 if __name__ == '__main__':
