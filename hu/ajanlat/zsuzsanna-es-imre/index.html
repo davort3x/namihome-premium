@@ -111,85 +111,167 @@
       max-width: 72ch;
     }
 
-    /* 01. Cover + Floor Plan */
-    .cover__grid {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.3fr);
-      gap: clamp(1.75rem, 3.5vw, 3rem);
-      align-items: center;
+    /* 01. Clean Page 1 Introduction (no logo card) */
+    .intro-wrap {
+      max-width: 720px;
+      padding-block: clamp(1.2rem, 2.8vw, 2.2rem);
     }
     .letter-body {
-      margin-top: 1.1rem;
+      margin-top: 1.4rem;
       display: grid;
-      gap: 0.75rem;
-      font-size: 0.95rem;
+      gap: 0.95rem;
+      font-size: 1.02rem;
       color: var(--ink-75);
-      line-height: 1.68;
+      line-height: 1.75;
     }
     .letter-sign {
-      margin-top: 1.25rem;
-      padding-top: 0.95rem;
+      margin-top: 1.8rem;
+      padding-top: 1.15rem;
       border-top: 1px solid var(--rule);
-      font-size: 0.88rem;
+      font-size: 0.94rem;
       color: var(--ink);
     }
     .letter-sign span {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--clay);
-      margin-top: 0.15rem;
+      margin-top: 0.2rem;
+    }
+
+    /* 02. Page 2 Floor Plan Layout (Nami-adapted from B5-1 sheet) */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.72fr) minmax(270px, 0.95fr);
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+      align-items: start;
+      margin-top: 1.4rem;
     }
     .bp-frame {
       background: var(--paper-pure);
       border: 1px solid var(--rule);
-      padding: 0.75rem;
+      padding: 0.85rem;
     }
     .bp-frame img { width: 100%; height: auto; }
-    .bp-caption {
-      margin-top: 0.55rem;
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
+    .plan-side {
+      display: grid;
+      gap: 1rem;
+    }
+    .plan-total {
+      background: var(--charcoal);
+      color: var(--paper-pure);
+      padding: 1.25rem 1.4rem;
+    }
+    .plan-total__lbl {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clay-soft);
+    }
+    .plan-total__num {
+      font-size: 2.35rem;
+      font-weight: 400;
+      line-height: 1.1;
+      margin-top: 0.25rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .plan-total__sub {
+      font-size: 0.8rem;
+      color: rgba(246, 242, 234, 0.65);
+      margin-top: 0.2rem;
+    }
+    .plan-group-lbl {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--ink-55);
+      margin-bottom: 0.5rem;
+    }
+    .plan-list {
+      list-style: none;
+      display: grid;
+      gap: 0.35rem;
+    }
+    .plan-row {
       display: flex;
       justify-content: space-between;
-      gap: 0.5rem;
+      align-items: baseline;
+      padding: 0.42rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.9rem;
     }
-
-    .rooms-strip {
-      margin-top: 1.75rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--rule);
+    .plan-row:last-child { border-bottom: none; }
+    .plan-row__name {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--ink);
     }
-    .rooms-strip__head {
+    .plan-dot {
+      width: 8px;
+      height: 8px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .plan-row__sqm {
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .plan-box-open {
+      background: var(--sand);
+      border: 1px solid rgba(140, 112, 85, 0.22);
+      padding: 1rem 1.2rem;
+    }
+    .plan-box-open .plan-row {
+      border-bottom: none;
+      padding: 0.26rem 0;
+      font-size: 0.88rem;
+    }
+    .plan-box-open__sum {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 0.55rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid rgba(30, 27, 24, 0.16);
+      font-weight: 500;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+    .plan-box-loggia {
+      background: rgba(140, 112, 85, 0.10);
+      border: 1px solid rgba(140, 112, 85, 0.28);
+      padding: 1rem 1.2rem;
+    }
+    .plan-box-loggia__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .plan-box-loggia__num {
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .plan-box-loggia__sub {
+      font-size: 0.78rem;
+      color: var(--ink-75);
+      margin-top: 0.3rem;
+      line-height: 1.45;
+    }
+    .plan-foot {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: baseline;
       gap: 0.5rem;
-      margin-bottom: 0.8rem;
-    }
-    .rooms-strip__grid {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.45rem;
-    }
-    .room-pill {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.45rem 0.7rem;
-      background: var(--paper-pure);
-      border: 1px solid var(--rule);
-      font-size: 0.85rem;
-    }
-    .room-pill__sqm {
-      color: var(--clay);
-      font-variant-numeric: tabular-nums;
-      font-weight: 400;
+      margin-top: 1.15rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.74rem;
+      color: var(--ink-55);
     }
 
     /* 02. Mood Board Grid (3-col / 4-col compact) */
@@ -421,7 +503,7 @@
     }
 
     @media (max-width: 860px) {
-      .cover__grid, .process-list, .pricing-grid { grid-template-columns: 1fr; }
+      .plan-grid, .process-list, .pricing-grid { grid-template-columns: 1fr; }
       .rooms-strip__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sketch-grid, .sketch-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .span-4, .span-3 { grid-column: span 6; }
@@ -455,54 +537,89 @@
     <button type="button" class="print-btn" onclick="window.print()">PDF mentése</button>
   </header>
 
-  <!-- 01. CLIENT-FIRST COVER + FLOOR PLAN -->
+  <!-- 01. PAGE 1: CLEAN INTRODUCTION (NO NAMI LOGO CARD) -->
   <section class="band-warm">
     <div class="wrap">
-      <div class="cover__grid">
-        <div>
-          <span class="kicker">Belsőépítészeti Tervezés · B5-1 Lakás</span>
-          <h1 class="display-xl">Kedves Zsuzsanna és Imre!</h1>
-          <div class="letter-body">
-            <p>Köszönöm, hogy rám gondoltatok ennél az izgalmas mérföldkőnél.</p>
-            <p>Egy új otthon tervezése mindig különleges időszak, és örülök, hogy már ebben a korai fázisban szeretnétek belsőépítészt bevonni a folyamatba. Meggyőződésem, hogy ilyenkor lehet a legtöbb értéket hozzáadni: még van lehetőség a terek finomhangolására, a funkciók optimalizálására és olyan döntések meghozatalára, amelyek hosszú évekre meghatározzák az otthon kényelmét és használhatóságát.</p>
-            <p>Az elképzeléseitekhez közel álló letisztult, meleg, természetes stílus nagyon közel áll hozzám, ezért örömmel vállalnám a közös munkát.</p>
-          </div>
-          <div class="letter-sign">
-            Üdvözlettel, <strong style="font-weight:500;">Luca Thomson</strong>
-            <span>Nami Home Design</span>
-          </div>
+      <div class="intro-wrap">
+        <span class="kicker">Belsőépítészeti Tervezés · B5-1 Lakás</span>
+        <h1 class="display-xl">Kedves Zsuzsanna és Imre!</h1>
+        <div class="letter-body">
+          <p>Köszönöm, hogy rám gondoltatok ennél az izgalmas mérföldkőnél.</p>
+          <p>Egy új otthon tervezése mindig különleges időszak, és örülök, hogy már ebben a korai fázisban szeretnétek belsőépítészt bevonni a folyamatba. Meggyőződésem, hogy ilyenkor lehet a legtöbb értéket hozzáadni: még van lehetőség a terek finomhangolására, a funkciók optimalizálására és olyan döntések meghozatalára, amelyek hosszú évekre meghatározzák az otthon kényelmét és használhatóságát.</p>
+          <p>Az elképzeléseitekhez közel álló letisztult, meleg, természetes stílus nagyon közel áll hozzám, ezért örömmel vállalnám a közös munkát.</p>
         </div>
-
-        <div class="bp-frame">
-          <img id="img-blueprint" alt="B5-1 Lakás — Méretezett alaprajz" />
-          <div class="bp-caption">
-            <span>B5-1 · Méretezett alaprajz</span>
-            <span>78,08 m² lakótér (+ 11,50 m² loggia)</span>
-          </div>
+        <div class="letter-sign">
+          Üdvözlettel,<br>
+          <strong style="font-weight:500;">Luca Thomson</strong>
+          <span>Nami Home Design</span>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="rooms-strip">
-        <div class="rooms-strip__head">
-          <span class="kicker" style="margin-bottom:0;">Helyiséglista · 78,08 m² lakótér</span>
-          <span style="font-size:0.78rem; color:var(--ink-55);">A 11,50 m²-es loggiát nem számoljuk bele a tervezési díjba — kizárólag a burkolatrendeléshez szerepel.</span>
+  <!-- 02. PAGE 2: NAMI-STYLED DIMENSIONED FLOOR PLAN -->
+  <section class="band-pure" style="page-break-before: always;">
+    <div class="wrap">
+      <span class="kicker">B5-1 / Lakás</span>
+      <h2 class="display-lg">Méretezett alaprajz</h2>
+      <p class="lead" style="margin-top:0.3rem; font-size:0.88rem; color:var(--ink-55);">
+        Eredeti elrendezés · belső méretek · nyílászáró- és parapetadatok
+      </p>
+
+      <div class="plan-grid">
+        <div class="bp-frame">
+          <img id="img-blueprint" alt="B5-1 Lakás — Méretezett alaprajz" />
         </div>
-        <ul class="rooms-strip__grid">
-          <li class="room-pill"><span>Nappali</span><span class="room-pill__sqm">27,44 m²</span></li>
-          <li class="room-pill"><span>Konyha–étkező</span><span class="room-pill__sqm">11,39 m²</span></li>
-          <li class="room-pill"><span>Előtér / folyosó</span><span class="room-pill__sqm">9,06 m²</span></li>
-          <li class="room-pill"><span>Gyerekek szobája</span><span class="room-pill__sqm">12,98 m²</span></li>
-          <li class="room-pill"><span>Szülői szoba</span><span class="room-pill__sqm">10,76 m²</span></li>
-          <li class="room-pill"><span>Fürdőszoba</span><span class="room-pill__sqm">4,51 m²</span></li>
-          <li class="room-pill"><span>WC</span><span class="room-pill__sqm">1,94 m²</span></li>
-          <li class="room-pill"><span>Loggia (külön)</span><span class="room-pill__sqm">11,50 m²</span></li>
-        </ul>
+
+        <aside class="plan-side">
+          <div class="plan-total">
+            <div class="plan-total__lbl">Lakás összesen</div>
+            <div class="plan-total__num">78,08 m²</div>
+            <div class="plan-total__sub">loggia nélkül</div>
+          </div>
+
+          <div>
+            <div class="plan-group-lbl">Helyiségek</div>
+            <ul class="plan-list">
+              <li class="plan-row"><span class="plan-row__name"><span class="plan-dot" style="background:#8c7055;"></span>Gyerekek szobája</span><span class="plan-row__sqm">12,98 m²</span></li>
+              <li class="plan-row"><span class="plan-row__name"><span class="plan-dot" style="background:#b69a7d;"></span>Szülői szoba</span><span class="plan-row__sqm">10,76 m²</span></li>
+              <li class="plan-row"><span class="plan-row__name"><span class="plan-dot" style="background:#c8b6a2;"></span>Fürdő</span><span class="plan-row__sqm">4,51 m²</span></li>
+              <li class="plan-row"><span class="plan-row__name"><span class="plan-dot" style="background:#dcd2c4;"></span>WC</span><span class="plan-row__sqm">1,94 m²</span></li>
+            </ul>
+          </div>
+
+          <div class="plan-box-open">
+            <div class="plan-group-lbl" style="margin-bottom:0.35rem;">Egybenyitott közösségi terek</div>
+            <ul class="plan-list">
+              <li class="plan-row"><span class="plan-row__name">Előtér / folyosó</span><span class="plan-row__sqm">9,06 m²</span></li>
+              <li class="plan-row"><span class="plan-row__name">Nappali</span><span class="plan-row__sqm">27,44 m²</span></li>
+              <li class="plan-row"><span class="plan-row__name">Konyha–étkező</span><span class="plan-row__sqm">11,39 m²</span></li>
+            </ul>
+            <div class="plan-box-open__sum">
+              <span>Együtt</span>
+              <span>47,89 m²</span>
+            </div>
+          </div>
+
+          <div class="plan-box-loggia">
+            <div class="plan-box-loggia__top">
+              <span class="plan-group-lbl" style="margin-bottom:0; color:var(--clay);">Loggia</span>
+              <span class="plan-box-loggia__num">11,50 m²</span>
+            </div>
+            <div class="plan-box-loggia__sub">Külön terület, a lakás összegén kívül. Nem számít bele a tervezési díjba — kizárólag a burkolatrendeléshez szerepel.</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="plan-foot">
+        <span>A területek az eredeti terv helyiségadatai. Burkolási ráhagyás nélkül.</span>
+        <span>Minden terület m²-ben.</span>
       </div>
     </div>
   </section>
 
   <!-- 02. MOOD BOARD -->
-  <section class="band-pure">
+  <section class="band-warm">
     <div class="wrap">
       <span class="kicker">01 · Hangulati irány</span>
       <h2 class="display-lg">Inspirációk &amp; anyagvilág</h2>
@@ -514,7 +631,7 @@
   </section>
 
   <!-- 03. ALL 26 SKETCHUP CONCEPTS (SORTED BY ROOM, ALL VISIBLE AT ONCE) -->
-  <section class="band-warm">
+  <section class="band-pure">
     <div class="wrap">
       <span class="kicker">02 · Első gondolatok az otthonotokról</span>
       <h2 class="display-lg">Gyors első tértanulmány az eredeti alaprajz alapján</h2>
@@ -526,7 +643,7 @@
   </section>
 
   <!-- 04. PROCESS -->
-  <section class="band-pure">
+  <section class="band-warm">
     <div class="wrap">
       <span class="kicker">03 · Folyamat</span>
       <h2 class="display-lg">Így dolgozunk együtt</h2>
@@ -560,7 +677,7 @@
   </section>
 
   <!-- 05. PRICING + PAYMENT SCHEDULE -->
-  <section class="band-warm">
+  <section class="band-pure">
     <div class="wrap">
       <div class="pricing-card">
         <div class="pricing-card__kicker">A projekt teljes belsőépítészeti tervezési díja</div>
@@ -606,7 +723,7 @@
   </section>
 
   <!-- 06. CLOSING -->
-  <section class="closing band-pure">
+  <section class="closing band-warm">
     <div class="wrap">
       <span class="kicker">Kapcsolat</span>
       <h2 class="display-lg">A legjobb döntések az építkezés előtt születnek.</h2>
