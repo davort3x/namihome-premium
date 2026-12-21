@@ -1094,8 +1094,8 @@ def page_services(lang):
          "Burkolatkiosztás, gépészeti és világítási tervek, valamint asztalos gyártmányrajzok." if is_hu else "Tile-cut elevations, lighting schedules, MEP rough-ins, and builder-ready joinery drawings."),
         ("Személyes vezető tervezői felügyelet" if is_hu else "Lead Designer Personal Oversight",
          "Luca Thomson és csapata végig személyesen felügyeli a minőséget az átadásig." if is_hu else "Luca Thomson leads every residence personally—no handing your home off to junior reps."),
-        ("Természetes anyagbeszerzés" if is_hu else "Curated Natural Material Sourcing",
-         "Kő, füstölt tölgy, parketta és egyedi felületek többmárkás bemutatótermi partneráron." if is_hu else "Travertine, European oak, parquet, and architectural surfaces sourced across top multi-brand showrooms."),
+        ("Vásárlólista" if is_hu else "Shopping List",
+         "Tételes, átlátható beszerzési lista minden burkolathoz, lámpatesthez, szaniterhez és bútorhoz — pontos mennyiségekkel, cikkszámokkal és beszerzési forrásokkal." if is_hu else "An itemized procurement schedule for every finish, fixture, lighting piece, and furnishing—complete with exact quantities, product codes, and suppliers."),
         ("Egyetlen felelős szerződés" if is_hu else "Single-Contract Accountability",
          "Egy ütemterv, egy minőségi mérce — nulla alvállalkozói egymásra mutogatás." if is_hu else "One studio, one schedule, one quality standard—eliminating friction between designer and builder.")
     ]
