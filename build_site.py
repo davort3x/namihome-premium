@@ -315,7 +315,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=28" />
+  {preload_tag}<link rel="stylesheet" href="/styles.min.css?v=29" />
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){{dataLayer.push(arguments);}}
@@ -445,7 +445,7 @@ def render_shell(route_key, lang, title, description, body_html, extra_graph=Non
     <button type="button" class="lb-nav lb-nav--next" id="lbNext" aria-label="{'Következő kép' if is_hu else 'Next'}">›</button>
   </div>
 
-  <script src="/app.min.js?v=24" defer></script>
+  <script src="/app.min.js?v=25" defer></script>
   {extra_scripts}
 </body>
 </html>'''
@@ -563,16 +563,34 @@ def page_home(lang):
     )
 
     body = f'''
-    <!-- Ceremonial Architectural Double-Door Preloader (Nami Emblem Parts Left & Right) -->
+    <!-- Ceremonial Architectural Double-Door Preloader (Fine Hairline Nami Emblem Parts Left & Right) -->
     <div class="preloader" id="preloader" aria-hidden="true">
       <div class="preloader__door preloader__door--left">
         <span class="preloader__half preloader__half--left">
-          <img src="/assets/brand/logo-mark-light.png" alt="Nami Home" class="preloader__mark" fetchpriority="high" decoding="sync" />
+          <svg class="preloader__svg" viewBox="0 0 144 260" fill="none" aria-hidden="true">
+            <g class="pre-line pre-line--back" transform="translate(4 3)">
+              <path pathLength="1" d="M 3 67 A 64 64 0 0 1 67 3 L 67 89 A 64 64 0 0 1 3 153 Z" />
+              <path pathLength="1" d="M 3 162 A 64 64 0 0 1 67 226 L 67 256 L 3 256 Z" />
+            </g>
+            <g class="pre-line pre-line--front">
+              <path pathLength="1" d="M 3 67 A 64 64 0 0 1 67 3 L 67 89 A 64 64 0 0 1 3 153 Z" />
+              <path pathLength="1" d="M 3 162 A 64 64 0 0 1 67 226 L 67 256 L 3 256 Z" />
+            </g>
+          </svg>
         </span>
       </div>
       <div class="preloader__door preloader__door--right">
         <span class="preloader__half preloader__half--right">
-          <img src="/assets/brand/logo-mark-light.png" alt="" class="preloader__mark" fetchpriority="high" decoding="sync" />
+          <svg class="preloader__svg" viewBox="0 0 144 260" fill="none" aria-hidden="true">
+            <g class="pre-line pre-line--back" transform="translate(4 3)">
+              <path pathLength="1" d="M 76 25 A 64 64 0 0 1 140 89 L 140 153 A 64 64 0 0 1 76 89 Z" />
+              <path pathLength="1" d="M 76 226 A 64 64 0 0 1 140 162 L 140 256 L 76 256 Z" />
+            </g>
+            <g class="pre-line pre-line--front">
+              <path pathLength="1" d="M 76 25 A 64 64 0 0 1 140 89 L 140 153 A 64 64 0 0 1 76 89 Z" />
+              <path pathLength="1" d="M 76 226 A 64 64 0 0 1 140 162 L 140 256 L 76 256 Z" />
+            </g>
+          </svg>
         </span>
       </div>
       <div class="preloader__seam"></div>
@@ -2368,7 +2386,7 @@ def page_404():
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.min.css?v=28" />
+  <link rel="stylesheet" href="/styles.min.css?v=29" />
 </head>
 <body style="background:var(--dark); color:var(--paper-pure); min-height:100vh; display:flex; flex-direction:column;">
   <header class="site-header is-solid">
