@@ -38,13 +38,35 @@ ROUTE_MAP = {k: {'en': en, 'hu': hu, 'en_nav': en_n, 'hu_nav': hu_n} for k, en, 
 
 MANIFEST = json.loads((ROOT / 'assets/renders/manifest.json').read_text(encoding='utf-8'))
 PHOTOS = {m['slug']: m for m in MANIFEST}
+
+# Owner-approved Villa Diósd gallery curation, 2027-01-01.
+# Preserve original manifest/assets and all references outside the gallery.
+GALLERY_EXCLUDED_SLUGS = {
+    'bathroom-10',
+    'bathroom-11',
+    'bathroom-2',
+    'bathroom-3',
+    'halo6',
+    'dining-room-with-ring-pendant-12',
+    'oak-dining-room-with-panoramic-windows-20',
+    'contemporary-kitchen-overlooking-the-living-room-14',
+    'oak-kitchen-with-textured-glass-pendant-10',
+    '1907df08-9750-4c42-a947-fbb0506d6f00',
+    'modern-living-room-with-tv-credits-21',
+    'refined-living-room-with-olive-accents-2',
+    'oak-and-glass-stair-landing-24',
+    'oak-foyer-with-bench-and-mirror-7',
+}
+assert GALLERY_EXCLUDED_SLUGS <= set(PHOTOS)
+GALLERY_MANIFEST = [m for m in MANIFEST if m['slug'] not in GALLERY_EXCLUDED_SLUGS]
+GALLERY_COUNT = len(GALLERY_MANIFEST)
 VILLA = 'Villa Diósd'
 
 def photo_title(photo, lang):
     return photo['title_hu'] if lang == 'hu' else photo['title']
 
 BY_CAT = {}
-for m in MANIFEST:
+for m in GALLERY_MANIFEST:
     BY_CAT.setdefault(m['category'], []).append(m)
 
 PREFERRED_ORDER = {
@@ -837,10 +859,10 @@ def page_home(lang):
     <section class="band-dark" style="padding-bottom:0;">
       <div class="wrap lookbook-head">
         <div>
-          <p class="label-caps" style="margin-bottom:0.85rem;">{'Portfólió · 46 Látványterv' if is_hu else 'Portfolio · 46 Curated Renders'}</p>
+          <p class="label-caps" style="margin-bottom:0.85rem;">{f'Portfólió · {GALLERY_COUNT} Látványterv' if is_hu else f'Portfolio · {GALLERY_COUNT} Curated Renders'}</p>
           <h2 class="display-md">{'Kiemelt tereink.' if is_hu else 'Featured spaces.'}</h2>
         </div>
-        <a href="{'/hu/projektek/' if is_hu else '/projects/'}" class="btn btn--outline-white">{'Összes kép (46)' if is_hu else 'Explore All 46 Renders'}</a>
+        <a href="{'/hu/projektek/' if is_hu else '/projects/'}" class="btn btn--outline-white">{f'Összes kép ({GALLERY_COUNT})' if is_hu else f'Explore All {GALLERY_COUNT} Renders'}</a>
       </div>
 
       <div class="wrap-gallery">
@@ -941,7 +963,7 @@ def page_home(lang):
 def page_projects(lang):
     is_hu = lang == 'hu'
     wa_href = WHATSAPP_HU if is_hu else WHATSAPP_EN
-    all_groups = [('all', f'All spaces ({len(MANIFEST)})', f'Összes tér ({len(MANIFEST)})', MANIFEST)] + ROOM_GROUPS
+    all_groups = [('all', f'All spaces ({GALLERY_COUNT})', f'Összes tér ({GALLERY_COUNT})', GALLERY_MANIFEST)] + ROOM_GROUPS
     tabs = "".join(
         f'<button type="button" class="room-tab{" is-active" if i == 0 else ""}" data-room-tab="{k}" aria-pressed="{"true" if i == 0 else "false"}">{hu_l if is_hu else en_l}</button>'
         for i, (k, en_l, hu_l, _) in enumerate(all_groups)
@@ -992,7 +1014,7 @@ def page_projects(lang):
       <div class="project-meta-cell"><p class="label-caps">{'Helyszín' if is_hu else 'Location'}</p><p style="margin-top:0.5rem;">Diósd, {'Magyarország' if is_hu else 'Hungary'}</p></div>
       <div class="project-meta-cell"><p class="label-caps">{'Alapterület' if is_hu else 'Area'}</p><p style="margin-top:0.5rem;" class="tabular">200 m² / 2,150 sq ft</p></div>
       <div class="project-meta-cell"><p class="label-caps">{'Tervezés' if is_hu else 'Design timeline'}</p><p style="margin-top:0.5rem;">{'8 hét' if is_hu else '8 weeks'}</p></div>
-      <div class="project-meta-cell"><p class="label-caps">{'Archívum' if is_hu else 'Archive'}</p><p style="margin-top:0.5rem;" class="tabular">46 {'látványterv' if is_hu else 'curated renders'}</p></div>
+      <div class="project-meta-cell"><p class="label-caps">{'Galéria' if is_hu else 'Gallery'}</p><p style="margin-top:0.5rem;" class="tabular">{GALLERY_COUNT} {'látványterv' if is_hu else 'curated renders'}</p></div>
     </div>
 
     <section class="band-dark">
@@ -1008,14 +1030,14 @@ def page_projects(lang):
     gallery_graph = [
         {
             "@type": "ImageGallery",
-            "name": "Diósd 200 m² Családi Ház — 46 Belsőépítészeti Látványterv" if is_hu else "Diósd 200 m² Residence — 46 Architectural Renders",
+            "name": f"Diósd 200 m² Családi Ház — {GALLERY_COUNT} Belsőépítészeti Látványterv" if is_hu else f"Diósd 200 m² Residence — {GALLERY_COUNT} Architectural Renders",
             "description": "Teljes belsőépítészet, 1:1 VR és egyedi konyha a Nami Home stúdiótól." if is_hu else "Complete interior design, 1:1 VR walkthrough, and bespoke kitchen joinery by Nami Home.",
             "creator": {"@id": f"{DOMAIN}/#organization"},
-            "numberOfItems": len(MANIFEST)
+            "numberOfItems": GALLERY_COUNT
         }
     ]
-    title = "Diósd 200 m² Családi Ház (46 Látványterv) | Nami Home" if is_hu else "Diósd 200 m² Residence — 46 Renders | Nami Home"
-    desc = "A Villa Diósd 46 látványterve a rejtett kamrás konyhától a beépített világítású lépcsőig." if is_hu else "Explore Villa Diósd in 46 renders, from the kitchen with a hidden pantry to the staircase with integrated lighting."
+    title = f"Diósd 200 m² Családi Ház ({GALLERY_COUNT} Látványterv) | Nami Home" if is_hu else f"Diósd 200 m² Residence — {GALLERY_COUNT} Renders | Nami Home"
+    desc = f"A Villa Diósd {GALLERY_COUNT} látványterve a rejtett kamrás konyhától a beépített világítású lépcsőig." if is_hu else f"Explore Villa Diósd in {GALLERY_COUNT} renders, from the kitchen with a hidden pantry to the staircase with integrated lighting."
     return render_shell('projects', lang, title, desc, body, extra_graph=gallery_graph, solid_header=False, og_image='/assets/renders/floating-staircase-with-mirror-and-glass-rail-11.jpg')
 
 
